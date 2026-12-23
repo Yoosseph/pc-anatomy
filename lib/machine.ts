@@ -760,7 +760,7 @@ export function buildMachine(tools: ModelTools, root: T.Group) {
     (b.max.z + b.min.z) / 2 - shell.io.z,
     (b.max.y + b.min.y) / 2 - shell.io.y,
   ]);
-  const shieldFinish = finish('steel', '#23282c');
+  const shieldFinish = finish('nickel', '#8f989d', 0.42);
   for (const [w, h, cz, cy] of plateWithHoles(
     APERTURE_H,
     APERTURE_W,

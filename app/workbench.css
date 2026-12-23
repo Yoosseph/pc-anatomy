@@ -545,6 +545,10 @@ a {
   scrollbar-width: thin;
   scrollbar-color: light-dark(var(--light-border-strong), #4c4f55) transparent;
 }
+/* Drawn inside the row: the list clips anything outside it. */
+.parts :focus-visible {
+  outline-offset: -2px;
+}
 .part-row {
   display: flex;
   align-items: center;
@@ -633,23 +637,48 @@ button.part-eye:hover {
 .product {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 10px;
   width: 100%;
-  min-height: 32px;
-  padding: 0 9px;
+  min-height: 44px;
+  padding: 0 9px 0 7px;
   border-radius: 6px;
   color: var(--ink-soft);
   font-size: 13px;
   text-align: left;
 }
-.product > span {
+/* The maker's mark, small and level with the name, so a column of near-equal
+   names can be told apart by colour. The maker is also written underneath. */
+.product-tag {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 29px;
+  height: 18px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--hue) 18%, transparent);
+  color: var(--hue);
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1;
+}
+.product > .product-tag {
+  align-self: flex-start;
+  margin-top: 5px;
+}
+.product-name {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.3;
+}
+.product-name,
+.product-name small {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .product small {
-  flex: none;
+  display: block;
   color: light-dark(var(--light-muted), #81868e);
   font-size: 12px;
 }
@@ -659,7 +688,6 @@ button.part-eye:hover {
   font-weight: 600;
 }
 .product small {
-  margin-left: auto;
   font-weight: 400;
 }
 .product > svg {

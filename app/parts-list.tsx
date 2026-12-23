@@ -7,6 +7,7 @@ import {
   ChevronDown,
   CircuitBoard,
   Cpu,
+  Droplets,
   Eye,
   EyeOff,
   Fan,
@@ -16,6 +17,7 @@ import {
   MemoryStick,
   Monitor,
   PcCase,
+  Snowflake,
   Wrench,
   X,
   Zap,
@@ -31,12 +33,13 @@ import {
   type LevelId,
 } from '@/lib/levels';
 import { categories, type Category } from '@/lib/manifest';
-import { hueOfLevel, hueOfSystem, hueStyle } from '@/lib/palette';
+import { brandStyle, hueOfLevel, hueOfSystem, hueStyle } from '@/lib/palette';
 import {
   caseSystem,
   componentsIn,
   fittedName,
   installedLevels,
+  makerTag,
   products,
   rowSystem,
   stepName,
@@ -230,8 +233,14 @@ export default function PartsList(props: Props) {
                       else onNavigate(product.root);
                     }}
                   >
-                    <span>{product.name}</span>
-                    {product.note && <small>{product.note}</small>}
+                    <ProductTag
+                      id={product.root}
+                      icon={rowIcon[branch.label]}
+                    />
+                    <span className="product-name">
+                      {product.name}
+                      <small>{product.note}</small>
+                    </span>
                     {product === current && <ChevronDown size={13} />}
                   </button>
                   {product === expanded &&
@@ -286,6 +295,34 @@ export default function PartsList(props: Props) {
         </button>
       </div>
     </>
+  );
+}
+
+/** What a product with no maker's tag shows instead, where its row has two. */
+const productIcon: Partial<Record<LevelId, typeof Box>> = {
+  cooler: Snowflake,
+  liquid: Droplets,
+  nvme: MemoryStick,
+};
+
+/** A small mark before a product's name: its maker's, or what it is. */
+function ProductTag({ id, icon }: { id: LevelId; icon?: typeof Box }) {
+  const maker = makerTag(id);
+  if (maker)
+    return (
+      <i
+        className="product-tag"
+        style={brandStyle(maker.brand)}
+        aria-hidden="true"
+      >
+        {maker.text}
+      </i>
+    );
+  const Icon = productIcon[id] ?? icon ?? Box;
+  return (
+    <i className="product-tag" aria-hidden="true">
+      <Icon size={13} />
+    </i>
   );
 }
 

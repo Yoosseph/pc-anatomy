@@ -553,7 +553,8 @@ These interaction decisions are settled, and re-opening them has been tried:
   capitals for labels and nothing under 12px. Colour is spent on three
   things: a part's icon, what is selected, and a result that needs reading
   (fits, conflicts). The Auto key is the only solid accent in the explorer, and Build a PC and
-  Compare are the only tinted buttons.
+  Compare are the only tinted buttons. A product's small tag in the parts
+  list takes its maker's colour.
   The tokens are at the top of `workbench.css`; use them rather than a new
   grey.
 - **The frame is one piece.** The header, rail, part card and bottom bar have

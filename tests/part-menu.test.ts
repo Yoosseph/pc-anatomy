@@ -12,6 +12,7 @@ import {
   caseSystem,
   fittedName,
   installedLevels,
+  makerTag,
   products,
   rowSystem,
   systemsIn,
@@ -82,4 +83,20 @@ void test('every fitted part is listed in its row', () => {
   for (const id of installedLevels(defaultBuild))
     assert.ok(listed.includes(id), id);
   assert.ok(levelIds.length > listed.length);
+});
+
+void test("a product wears its maker's tag, and none is given a wrong one", () => {
+  const tagsOf = (label: string) =>
+    products(row(label)).map((p) => makerTag(p.root)?.text ?? null);
+  assert.deepEqual(tagsOf('Motherboard'), [
+    'AS',
+    'AS',
+    'AS',
+    'MSI',
+    'GB',
+    'AR',
+  ]);
+  assert.deepEqual(tagsOf('GPU'), ['NV', 'AMD', 'IN', 'NV', 'NV']);
+  assert.deepEqual(tagsOf('Processor'), ['AMD', 'IN']);
+  assert.deepEqual(tagsOf('Cooling'), [null, null, null]);
 });

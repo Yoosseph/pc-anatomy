@@ -204,7 +204,10 @@ export default function Home() {
               onToggleAll={explorer.toggleAllCategories}
               onSetConceptVisible={explorer.setConceptVisible}
               onSelectConcept={selectResult}
-              onCompare={() => setComparing(true)}
+              onCompare={() => {
+                explorer.stopActivity();
+                setComparing(true);
+              }}
               onBuild={explorer.openBuild}
               onClose={() => explorer.setLayers(false)}
             />

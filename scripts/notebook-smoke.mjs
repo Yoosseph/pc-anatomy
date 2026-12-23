@@ -59,6 +59,15 @@ try {
       .evaluate((button) => button.click());
     await ready(destination);
   };
+  const chooseMachine = async (name) => {
+    await page
+      .getByRole('button', { name: 'Choose a machine' })
+      .evaluate((button) => button.click());
+    await page
+      .locator('.system-picker button')
+      .filter({ hasText: name })
+      .evaluate((button) => button.click());
+  };
   await page.goto(base + '/?scale=legion');
   await ready('legion');
   await capture('legion-assembled');
@@ -74,10 +83,7 @@ try {
   await phase('Dissection', 'legionpackage', 50);
   await capture('legion-package-exploded');
   console.log('Switching to Mac');
-  await page
-    .locator('.system-picker button')
-    .filter({ hasText: /^Mac$/ })
-    .evaluate((button) => button.click());
+  await chooseMachine('MacBook Pro');
   await ready('macbook');
   await capture('macbook-assembled');
   await phase('Dissection', 'macbook', 50);
@@ -89,7 +95,7 @@ try {
   assert.equal(new URL(page.url()).searchParams.get('scale'), 'macbook');
   console.log('Comparing both laptops');
   await page
-    .getByRole('button', { name: 'Compare components' })
+    .getByRole('button', { name: 'Compare', exact: true })
     .evaluate((button) => button.click());
   // Free the first slot even when entering from MacBook seeds Legion on B.
   for (const [side, level] of [
@@ -129,10 +135,7 @@ try {
     .getByRole('button', { name: 'Back to explorer' })
     .evaluate((button) => button.click());
   console.log('Checking the existing desktop explorer');
-  await page
-    .locator('.system-picker button')
-    .filter({ hasText: 'Desktop PC' })
-    .evaluate((button) => button.click());
+  await chooseMachine('Desktop PC');
   await ready('pc');
   console.log('Checking mobile navigation and deep links');
   await page.goto(base + '/?scale=maccell');
@@ -145,10 +148,7 @@ try {
   await page
     .getByRole('button', { name: 'Toggle systems' })
     .evaluate((button) => button.click());
-  await page
-    .locator('.system-picker button')
-    .filter({ hasText: 'Laptops' })
-    .evaluate((button) => button.click());
+  await chooseMachine('Lenovo Legion 5');
   await ready('legion');
   await capture('legion-mobile');
   assert.deepEqual(errors, []);

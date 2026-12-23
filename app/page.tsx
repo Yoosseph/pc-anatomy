@@ -2,15 +2,14 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { EyeOff } from 'lucide-react';
 import { airflowShown } from '@/lib/airflow-policy';
-import { levelPath } from '@/lib/levels';
+import { levelPath, levels } from '@/lib/levels';
 import { useExplorer } from './use-explorer';
 import { useFirstVisitHint } from './use-first-visit-hint';
 import { useBuildWorkspace } from './use-build-workspace';
 import Viewer from './viewer';
 import PerformanceTip from './performance-tip';
 import Topbar from './topbar';
-import ScaleNav from './scale-nav';
-import SystemsList from './systems-list';
+import PartsList from './parts-list';
 import StageHeading from './stage-heading';
 import StageTools from './stage-tools';
 import PowerControls from './power-controls';
@@ -28,6 +27,8 @@ import ComparisonWorkbench from './comparison-workbench';
  */
 const loadBuildWorkspace = () => import('./build-workspace');
 const BuildWorkspace = lazy(loadBuildWorkspace);
+/** Off the first download too: most visits never open it. */
+const FeedbackDialog = lazy(() => import('./feedback-dialog'));
 
 export default function Home() {
   const explorer = useExplorer();
@@ -36,6 +37,9 @@ export default function Home() {
   const [search, setSearch] = useState(false),
     [query, setQuery] = useState(''),
     [about, setAbout] = useState(false),
+    // `null` until the form is first asked for, which is when it is fetched.
+    // After that it stays mounted, which is what keeps an unsent draft.
+    [feedback, setFeedback] = useState<boolean | null>(null),
     [comparing, setComparing] = useState(false),
     // `null` until the viewer has reported for the first time. Zero means the
     // viewer is running and nothing is switched on, which is a different thing
@@ -83,7 +87,7 @@ export default function Home() {
         el.closest('input,textarea,[contenteditable=true]')
       )
         return;
-      if (search || about) return;
+      if (search || about || feedback) return;
       if (building) {
         if (event.key === 'Escape') pointAt(null);
         return;
@@ -108,6 +112,7 @@ export default function Home() {
     building,
     choose,
     comparing,
+    feedback,
     navigate,
     pointAt,
     search,
@@ -140,6 +145,7 @@ export default function Home() {
           : (selected ? ' has-selection' : '') + (logical ? ' logical' : ''))
       }
     >
+      <div className="stage-frame" aria-hidden="true" />
       {building ? (
         <Suspense fallback={null}>
           <BuildWorkspace
@@ -166,10 +172,10 @@ export default function Home() {
         <>
           <Topbar
             layers={layers}
-            onReset={explorer.reset}
             onToggleLayers={() => explorer.setLayers(!layers)}
             onSearch={() => setSearch(true)}
             onAbout={() => setAbout(true)}
+            onFeedback={() => setFeedback(true)}
           />
           <PerformanceTip ready={count !== null && count > 0} />
           {layers && (
@@ -184,30 +190,26 @@ export default function Home() {
           )}
           <aside
             className={'explorer' + (layers ? ' mobile-open' : '')}
-            aria-label="System visibility"
+            aria-label="Parts"
           >
-            <ScaleNav
+            <PartsList
               level={state.level}
+              build={state.build}
+              visible={state.visible}
+              hidden={state.hidden}
               shownMenu={explorer.shownMenu}
-              shownSubmenu={explorer.shownSubmenu}
               onOpenMenu={explorer.showMenu}
-              onOpenSubmenu={explorer.showSubmenu}
               onNavigate={navigate}
+              onToggleCategory={explorer.toggleCategory}
+              onToggleAll={explorer.toggleAllCategories}
+              onSetConceptVisible={explorer.setConceptVisible}
+              onSelectConcept={selectResult}
               onCompare={() => {
                 explorer.stopActivity();
                 setComparing(true);
               }}
               onBuild={explorer.openBuild}
               onClose={() => explorer.setLayers(false)}
-            />
-            <SystemsList
-              level={state.level}
-              visible={state.visible}
-              hidden={state.hidden}
-              onToggleCategory={explorer.toggleCategory}
-              onToggleAll={explorer.toggleAllCategories}
-              onSetConceptVisible={explorer.setConceptVisible}
-              onSelectConcept={selectResult}
             />
           </aside>
           <StageHeading
@@ -295,6 +297,21 @@ export default function Home() {
         </>
       )}
       <AboutDialog open={about} onOpenChange={setAbout} />
+      {feedback !== null && (
+        <Suspense fallback={null}>
+          <FeedbackDialog
+            open={feedback}
+            onOpenChange={setFeedback}
+            context={() => ({
+              page: window.location.href,
+              selection: selected
+                ? `${selected.name} (${levels[state.level].name})`
+                : levels[state.level].name,
+              language: document.documentElement.lang || 'en',
+            })}
+          />
+        </Suspense>
+      )}
     </main>
   );
 }

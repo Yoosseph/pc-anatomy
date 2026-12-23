@@ -108,7 +108,7 @@ Descending into a part rebuilds it at its own scale with its own timeline, so th
 
 ## The interface
 
-The rail on the left carries the scale tree and per-system visibility. The GPU menu holds five cards, the RTX 5090, Radeon RX 9070 XT, Arc B580, RTX 5060 Ti and RTX 5060, each with its own dropdown of scales. The Memory menu holds the installed DDR5 module and a DDR4 module from the same line, so the two generations can be taken apart side by side or compared in the comparison workbench. The Power supply menu lists five TUF Gaming units, from a 650W Bronze with fixed cables to a 1200W Gold with modular sockets; the tower carries the 1000W Gold, the supply ASUS recommends for its RTX 5090. The bar along the bottom is the disassembly timeline, with the **Auto** key at its left-hand end, the named phases above the slider, and a reset on the right. Left-click an explorable component to open it; right-click to inspect it and use the detail, hide, isolate and focus controls. On a touch screen, a tap shows the component's card and its **Take apart** button opens it. At 100% every laid-out part carries its name, and tapping a name describes it. Hidden components remain available from the stage tracker until they are restored, the scale changes, or the explorer is reset. The **Airflow** switch beside the camera views draws the path the air takes, cool where it enters and warm where it leaves, and it fades as soon as the disassembly slider moves. It starts on wherever there are fans except on the complete machine, where the case is closed and the switch is there to turn it on. The corner expand control toggles browser fullscreen. The address bar follows you: a link such as `https://pc-anatomy.com/?scale=sm` opens straight on the RTX 5090's streaming multiprocessor, `&part=` describes a part, `&open=` sets the disassembly, and the back button climbs back out.
+The rail on the left lists the machine's parts, each named by the product fitted there, with an eye that hides it from the machine. Open a part to see its products and the scales inside them; once you are inside one, the list under it hides the systems and components that part is made of. The machine at the top switches between the desktop and the two laptops. The GPU row holds five cards, the RTX 5090, Radeon RX 9070 XT, Arc B580, RTX 5060 Ti and RTX 5060, each with its own scales. The Memory row holds the installed DDR5 module and a DDR4 module from the same line, so the two generations can be taken apart side by side or compared in the comparison workbench. The Power supply row lists five TUF Gaming units, from a 650W Bronze with fixed cables to a 1200W Gold with modular sockets; the tower carries the 1000W Gold, the supply ASUS recommends for its RTX 5090. The bar along the bottom is the disassembly timeline, with the **Auto** key at its left-hand end, the named phases above the slider, and a reset on the right. Left-click an explorable component to open it; right-click to inspect it and use the detail, hide, isolate and focus controls. On a touch screen, a tap shows the component's card and its **Take apart** button opens it. At 100% every laid-out part carries its name, and tapping a name describes it. Hidden components remain available from the stage tracker until they are restored, the scale changes, or the explorer is reset. The **Airflow** switch beside the camera views draws the path the air takes, cool where it enters and warm where it leaves, and it fades as soon as the disassembly slider moves. It starts on wherever there are fans except on the complete machine, where the case is closed and the switch is there to turn it on. The corner expand control toggles browser fullscreen. The address bar follows you: a link such as `https://pc-anatomy.com/?scale=sm` opens straight on the RTX 5090's streaming multiprocessor, `&part=` describes a part, `&open=` sets the disassembly, and the back button climbs back out.
 
 | Workbench                                                                                                              | On a phone                                                                                                                                               |
 | ---------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -154,11 +154,10 @@ and red where they do not, a meter for a card's length against the case and a
 supply's rating against the draw, and why it would not work if it would not.
 Either panel folds away to a rail to give the tower the room.
 
-The colours are the whole site's, not just this page's: the explorer's scale
-menus, the visible systems, the part card, search and the comparison picker
+The colours are the whole site's, not just this page's: the explorer's parts
+list, the part card, search and the comparison picker
 give each kind of part the same one, so graphics are violet, memory lime and
-power orange wherever they appear, and each graphics card's menu is marked in
-its chip maker's colour.
+power orange wherever they appear.
 
 The compatibility panel sums the build up first: what fails, what is worth
 checking and what passes, each count a link to its checks. Problems come
@@ -203,7 +202,26 @@ npm run build
 npm start
 ```
 
-The project is entirely static. The production output is written to `dist/` and needs no backend.
+The explorer is entirely static. The production output is written to `dist/` and needs no backend.
+The one exception is the feedback form, described next, and the site works without it.
+
+## Feedback form
+
+The **Feedback / Idea / Collaboration** button at the start of the header (just **Feedback** on a phone) opens a short form: what it is about (an issue or mistake, an idea, collaboration or something else), an optional name and reply address, and the message. The page address, the current selection and the interface language go along with it. The form posts to `api/contact.ts`, a Vercel Function that emails the message through [Resend](https://resend.com), labelled `[PC Anatomy]` in the subject and tagged `source: pc-anatomy` so it stands out in a Resend account shared with other sites.
+
+No key or address is stored in this repository. They are read from environment variables set in the Vercel project, under **Settings → Environment Variables**, for both Production and Preview. A deployment only picks up new variables after a redeploy.
+
+| Variable | Required | Value |
+| --- | --- | --- |
+| `RESEND_API_KEY` | yes | A Resend API key. A sending-access key restricted to the domain is enough. |
+| `CONTACT_TO_EMAIL` | yes | The inbox that receives the messages. |
+| `CONTACT_FROM_EMAIL` | no | The sender, such as `feedback@pc-anatomy.com`; a bare address is sent as `PC Anatomy <address>`. The domain must be verified in Resend, or Resend refuses the message. Without this variable the function sends from `PC Anatomy <onboarding@resend.dev>`, which only delivers to the address the Resend account was registered with. |
+
+Never give these a `VITE_` prefix: Vite copies every `VITE_` variable into the public JavaScript.
+
+**Without them**, as in a fork, a local `npm run dev` or a static preview, the function answers `503 not_configured` (or does not exist at all) and the form says it is unavailable and links to [a new GitHub issue](https://github.com/Yoosseph/pc-anatomy/issues/new) instead, keeping what the visitor wrote. Use `vercel dev` to try the real form locally. If a message fails to send, the function logs Resend's status and reason; in Vercel that is **Logs**, filtered to `/api/contact`.
+
+The function also refuses other origins (403), anything but JSON (415), bodies over 20 KB (413) and invalid fields (400), allows five messages per address in ten minutes (429), and quietly drops anything that fills the hidden honeypot field.
 
 ## Search appearance
 
@@ -240,6 +258,7 @@ npm run check
 npm run lint
 npm test
 npm run build
+npm run test:e2e   # after the build: browser tests of the feedback form
 ```
 
 GitHub Actions runs these checks on every push and pull request using Node.js 24, the version Vercel deploys with.

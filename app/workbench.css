@@ -1,42 +1,59 @@
+html[data-theme='light'] {
+  color-scheme: light;
+}
 :root {
   font-family: 'Segoe UI', Arial, sans-serif;
-  color: #e4e7e9;
-  background: #0c0d0e;
+  color: light-dark(var(--light-ink), #e4e7e9);
+  background: light-dark(var(--light-surface), #0c0d0e);
   font-synthesis: none;
   color-scheme: dark;
-  --background: #0f1011;
-  --foreground: #eef0f1;
-  --primary: #79bfcc;
-  --accent: #79bfcc;
-  --accent-bright: #a1d9e2;
-  --accent-violet: #b497cf;
-  --accent-muted: #9dc5cc;
+  --background: light-dark(var(--light-surface), #0f1011);
+  --foreground: light-dark(var(--light-ink), #eef0f1);
+  --primary: light-dark(var(--light-blue), #79bfcc);
+  --accent: light-dark(var(--light-teal), #79bfcc);
+  --accent-bright: light-dark(var(--light-teal), #a1d9e2);
+  --accent-violet: light-dark(var(--light-purple), #b497cf);
+  --accent-muted: light-dark(var(--light-blue), #9dc5cc);
   /* One colour per kind of part, the same on every page: the scale menus,
      the visible systems, the detail panel, search, the comparison picker and
      the build workspace's slots (lib/palette.ts says which part takes which).
      Rules read them through `--hue`, set on the element a part colours. */
   --hue-system: var(--accent-bright);
-  --hue-processor: #6aa8ff;
-  --hue-cooling: #4fd1e8;
-  --hue-board: #5ed39f;
-  --hue-memory: #b9de5b;
-  --hue-storage: #f0c35a;
-  --hue-graphics: #b18cff;
-  --hue-power: #ff9b5e;
-  --hue-display: #f383c6;
-  --hue-chassis: #aeb7c1;
+  --hue-processor: light-dark(var(--light-blue), #6aa8ff);
+  --hue-cooling: light-dark(var(--light-teal), #4fd1e8);
+  --hue-board: light-dark(var(--light-green), #5ed39f);
+  --hue-memory: light-dark(var(--light-lime), #b9de5b);
+  --hue-storage: light-dark(var(--light-amber), #f0c35a);
+  --hue-graphics: light-dark(var(--light-purple), #b18cff);
+  --hue-power: light-dark(var(--light-amber), #ff9b5e);
+  --hue-display: light-dark(var(--light-pink), #f383c6);
+  --hue-chassis: light-dark(var(--light-ink), #aeb7c1);
   /* Whose silicon a product carries. */
-  --brand-nvidia: #8fd12a;
-  --brand-amd: #ff5d63;
-  --brand-intel: #4aa6f0;
+  --brand-nvidia: light-dark(var(--light-lime), #8fd12a);
+  --brand-amd: light-dark(var(--light-red), #ff5d63);
+  --brand-intel: light-dark(var(--light-blue), #4aa6f0);
   /* Whose board it is. */
-  --brand-asus: #e8b84a;
-  --brand-msi: #ff4b55;
-  --brand-gigabyte: #ff8f3f;
-  --brand-asrock: #c9d0d8;
-  --muted: #232427;
-  --muted-foreground: #b3b5ba;
-  --rail: 286px;
+  --brand-asus: light-dark(var(--light-amber), #e8b84a);
+  --brand-msi: light-dark(var(--light-red), #ff4b55);
+  --brand-gigabyte: light-dark(var(--light-amber), #ff8f3f);
+  --brand-asrock: light-dark(var(--light-ink), #c9d0d8);
+  --muted: light-dark(var(--light-panel), #232427);
+  --muted-foreground: light-dark(var(--light-secondary), #b3b5ba);
+  /* The interface's surfaces, the same on every page. The stage is the only
+     dark ground; everything around it is `--panel`. A control is a filled
+     `--raised` shape with no outline, anything floating is `--float`, and
+     what is chosen or pointed at is `--lifted`. */
+  --panel: light-dark(var(--light-panel), #181a1c);
+  --raised: light-dark(var(--light-surface), #25282c);
+  --lifted: light-dark(var(--light-hover), #30343a);
+  --float: light-dark(var(--light-panel), #222529);
+  --float-shadow: 0 14px 34px light-dark(#192c3a33, #0009);
+  --line: light-dark(var(--light-border), #2a2d31);
+  --line-strong: light-dark(var(--light-border), #3a3e44);
+  --ink: light-dark(var(--light-ink), #eceef0);
+  --ink-soft: light-dark(var(--light-secondary), #b6bac1);
+  --ink-faint: light-dark(var(--light-muted), #8f949c);
+  --rail: 300px;
   --inspect: 330px;
   /* The notch, the rounded corners and the home indicator, as four lengths.
      Every browser that does not know about them reports 0px, so the same
@@ -46,18 +63,37 @@
   --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-l: env(safe-area-inset-left, 0px);
 }
-.guide-link {
-  color: var(--accent-muted);
-  font-size: 12px;
-  padding: 8px 4px;
+/* Solid "chip" buttons in the header. Small grey text links disappear
+   against the dark scene behind the bar; a chip has its own background and
+   an icon, so it reads at a glance at any size. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s ease;
 }
-.guide-link:hover {
-  color: #fff;
+.chip:hover {
+  background: var(--lifted);
+  color: var(--ink);
 }
-@media (max-width: 600px) {
-  .guide-link {
-    display: none;
-  }
+.chip svg {
+  flex: none;
+}
+.chip-accent > svg {
+  color: var(--accent-bright);
+}
+.chip:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
 }
 * {
   box-sizing: border-box;
@@ -79,9 +115,9 @@ body {
      screen show a seam in landscape. */
   background: radial-gradient(
     ellipse at 62% 45%,
-    #1b1d1e 0%,
-    #0f1011 44%,
-    #070808 80%
+    light-dark(#fff, #1b1d1e) 0%,
+    light-dark(#fff, #0f1011) 44%,
+    light-dark(#fff, #070808) 80%
   );
 }
 button,
@@ -112,7 +148,7 @@ button:disabled {
   outline-offset: 4px;
 }
 button:hover {
-  color: #fff;
+  color: light-dark(var(--light-ink), #fff);
 }
 a {
   color: inherit;
@@ -157,13 +193,13 @@ a {
 .workbench::before {
   top: 0;
   height: var(--safe-t);
-  background: #0d0e0e;
+  background: var(--panel);
   z-index: 16;
 }
 .workbench::after {
   bottom: 0;
   height: var(--safe-b);
-  background: #0e0f10;
+  background: var(--panel);
   z-index: 9;
 }
 /* Chrome is furniture: dragging across it should orbit or do nothing, never
@@ -177,27 +213,84 @@ a {
   -webkit-user-select: none;
   user-select: none;
 }
+/* The frame. The header, the rail, the part card and the disassembly bar are
+   one surface with the stage set into it, not four panels that meet, so
+   nothing draws a line between them. This is the opening: the shadow around it
+   paints the frame, which rounds the stage's corners and also fills behind the
+   joins, where a scaled display would otherwise show a hairline of stage. */
+.workbench {
+  --well-top: 76px;
+  --well-right: 10px;
+  --well-bottom: 112px;
+  --well-left: var(--rail);
+}
+.stage-frame {
+  position: absolute;
+  inset: var(--well-top) var(--well-right) var(--well-bottom) var(--well-left);
+  z-index: 1;
+  border-radius: 14px;
+  box-shadow: 0 0 0 40px var(--panel);
+  pointer-events: none;
+}
+.workbench.has-selection {
+  --well-right: var(--inspect);
+}
 .topbar {
   position: absolute;
   inset: 0 0 auto;
   height: 76px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  /* The outer columns size to their contents and the byline is centred in
+     the space between them, so a long first button pushes it aside rather
+     than running into it. */
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 16px;
   align-items: center;
   justify-content: space-between;
   padding: 0 28px;
   z-index: 15;
-  background: #0d0e0e;
-  border-bottom: 1px solid #26272a;
+  background: var(--panel);
 }
 .brand {
   display: flex;
   align-items: center;
   gap: 12px;
   text-align: left;
-  font-size: 19px;
-  letter-spacing: 0.4px;
+  font-size: 18px;
   font-weight: 700;
+}
+/* The hat sits outside the icon, which turns over with the theme. */
+.brand-mark {
+  position: relative;
+  display: block;
+  flex: none;
+}
+/* The mark and its hat are drawn as one piece, all in proportion to
+   `--mark`: the brim is a little wider than the square and sits over its top
+   edge, and the padding is the hat's height above it. */
+.brand-mark:has(.santa-hat) {
+  --mark: 32px;
+  padding-top: calc(var(--mark) * 0.8);
+}
+.brand-mark:has(.santa-hat) > :first-child {
+  width: var(--mark);
+  height: var(--mark);
+}
+.brand-mark:has(.santa-hat) .brand-icon > svg {
+  width: 60%;
+  height: 60%;
+  margin-top: 16%;
+}
+[data-theme='light'] .brand-mark:has(.santa-hat) .brand-icon > svg {
+  margin: 0 0 16%;
+}
+.santa-hat {
+  position: absolute;
+  top: calc(var(--mark) * -0.15);
+  left: calc(var(--mark) * -0.3);
+  width: calc(var(--mark) * 1.6);
+  height: calc(var(--mark) * 1.2);
+  pointer-events: none;
 }
 .brand-icon {
   display: grid;
@@ -209,92 +302,81 @@ a {
     var(--accent-bright),
     var(--accent-violet)
   );
-  color: #191a1c;
-  border-radius: 7px;
+  color: light-dark(#fff, #191a1c);
+  border-radius: 8px;
 }
-.brand small {
-  display: block;
-  letter-spacing: 1.7px;
-  font: 9px monospace;
-  color: #8d9097;
-  margin-top: 3px;
+.brand-copy {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
 }
-.header-specimen {
-  font: 11px monospace;
-  letter-spacing: 1px;
-  color: #bbbdc1;
+.theme-action {
   display: flex;
   align-items: center;
-  gap: 13px;
+  gap: 4px;
+  font: 500 12px/1.2 'Segoe UI', sans-serif;
+  color: var(--ink-faint);
+  letter-spacing: normal;
+  white-space: nowrap;
 }
-.header-specimen > span:not(.live-dot) {
-  color: #505358;
+.brand:hover .theme-action {
+  color: var(--ink);
 }
-.live-dot {
-  display: inline-block;
-  flex-shrink: 0;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--accent);
+[data-theme='light'] .brand-icon {
+  transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand-icon {
+    transition: transform 320ms ease-in-out;
+  }
 }
 .header-actions {
   justify-self: end;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 8px;
 }
 /* A centered, readable authorship link at every screen size. */
 .byline {
+  justify-self: center;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   min-height: 30px;
   padding: 0 10px;
-  border-radius: 4px;
-  color: #bdc3cc;
-  font-size: 11.5px;
+  border-radius: 8px;
+  color: var(--ink-faint);
+  font-size: 12.5px;
   white-space: nowrap;
-  background: #1b1d22;
-  border: 1px solid #363b47;
-  letter-spacing: 0.2px;
-  transition:
-    color 0.15s ease,
-    background 0.15s ease;
+  transition: background 0.15s ease;
 }
 .byline strong {
-  color: var(--accent-bright);
+  color: var(--ink);
   font-weight: 600;
 }
 .byline:hover {
-  color: #d6d9dd;
-  background: #191a1c;
-}
-.byline:hover strong {
-  color: var(--accent-bright);
+  background: var(--raised);
+  color: var(--ink-soft);
 }
 .search-button {
-  height: 36px;
   display: flex;
   align-items: center;
   gap: 9px;
-  border: 1px solid #404246;
-  padding: 0 11px;
-  background: #161719;
-  border-radius: 5px;
-  color: #cdcfd2;
-  font-size: 12px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--ink-faint);
+  font-size: 13px;
+}
+.search-button:hover {
+  background: var(--lifted);
+  color: var(--ink);
 }
 .search-button kbd {
-  padding: 0 5px;
-  border: 1px solid #4b4e53;
-  border-radius: 3px;
-  color: #898d94;
   margin-left: 26px;
-  font: 12px monospace;
-}
-.info-button {
-  color: #aeb1b6;
+  color: var(--ink-faint);
+  font: inherit;
 }
 .mobile-layers,
 .mobile-close {
@@ -315,259 +397,422 @@ a {
   inset: 76px auto 0 0;
   width: var(--rail);
   z-index: 12;
-  /* Deliberately lighter than the stage and the header: the rail is a panel
-     you read, not part of the backdrop. Every hover, active row, divider and
-     switch inside it is keyed above this value. Drop it back towards the
-     stage colour and they invert into dark holes. */
-  background: #181a1c;
-  border-right: 1px solid #32363c;
-  box-shadow: inset -1px 0 0 #ffffff06;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #4c4f55 transparent;
-  padding: 16px 16px 14px;
+  background: var(--panel);
   display: flex;
   flex-direction: column;
 }
-.section-heading {
-  font: 600 9.5px monospace;
-  letter-spacing: 1.4px;
-  color: #848992;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 0 0 8px;
-}
-.section-heading button {
-  font:
-    500 11px 'Segoe UI',
-    sans-serif;
-  letter-spacing: 0;
-  color: #b8bdc4;
-  padding: 2px 6px;
-  margin-right: -6px;
-  border-radius: 4px;
-}
-.section-heading button:hover {
-  background: #26292e;
-  color: #fff;
-}
-.explore-section {
+/* The rail: the machine, a row per part, and two ways out of the explorer.
+   Only the rows scroll, so the other two are always in reach. Colour is kept
+   to the parts' icons and to the part you are inside. */
+.machine {
   position: relative;
-  padding: 0 0 12px;
-  border-bottom: 1px solid #2e3238;
-}
-.scale-navigation {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.compare-button + .scale-navigation {
-  margin-top: 10px;
-}
-.scale-navigation > button {
+  z-index: 1;
   display: flex;
   align-items: center;
-  gap: 10px;
-  position: relative;
-  text-align: left;
-  padding: 8px 10px;
-  margin: 0;
-  color: #b5b9c0;
-  border-radius: 6px;
-  transition:
-    background 0.14s ease,
-    color 0.14s ease;
+  gap: 6px;
+  padding: 16px 14px 0;
 }
-.scale-navigation > button > span {
-  font: 600 9.5px monospace;
-  color: color-mix(in srgb, var(--hue, #6c7078) 50%, #5f636b);
-}
-.scale-navigation > button > svg {
-  color: #9da2aa;
-}
-/* A menu's icon sits on a tile of its part colour, as a slot does in the
-   build workspace, so a subsystem is recognisable by colour before its name
-   is read. */
-.nav-tile {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 26px;
-  height: 26px;
-  border-radius: 7px;
-  color: var(--hue);
-  background: color-mix(in srgb, var(--hue) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--hue) 26%, transparent);
-  transition:
-    background 0.14s ease,
-    border-color 0.14s ease;
-}
-.scale-navigation > button:hover .nav-tile,
-.branch-head:hover .nav-tile {
-  background: color-mix(in srgb, var(--hue) 19%, transparent);
-  border-color: color-mix(in srgb, var(--hue) 40%, transparent);
-}
-.scale-navigation > button > svg:last-child {
-  margin-left: auto;
-  width: 12px;
-  opacity: 0;
-}
-.scale-navigation > button > div {
-  font-size: 12.5px;
-  font-weight: 550;
-  line-height: 1.25;
-}
-.scale-navigation small {
-  display: block;
-  font-size: 9.5px;
-  color: #7d828b;
-  margin-top: 2px;
-  font-weight: 400;
-  line-height: 1.25;
-}
-.scale-navigation > button.active {
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--hue) 13%, #1d2024) 0%,
-    #1f2329 100%
-  );
-  box-shadow:
-    inset 2.5px 0 0 var(--hue),
-    inset 0 0 0 1px color-mix(in srgb, var(--hue) 30%, #30353b);
-  color: #ebf7f9;
-}
-.scale-navigation > button.active > span,
-.scale-navigation > button.active > svg {
-  color: var(--hue);
-}
-.scale-navigation > button.active .nav-tile,
-.branch.here .nav-tile {
-  background: color-mix(in srgb, var(--hue) 22%, transparent);
-  border-color: color-mix(in srgb, var(--hue) 55%, transparent);
-}
-.scale-navigation > button.active > svg:last-child {
-  opacity: 1;
-}
-.scale-navigation > button:hover {
-  background: #25282d;
-}
-.systems-section {
-  padding: 14px 0 10px;
-  display: flex;
-  /* Takes whatever height the scale tree leaves, so the component list shows
-     as many rows as the rail can fit before it has to scroll at all. */
-  flex: 1 1 auto;
-  min-height: 0;
-  flex-direction: column;
-}
-.layer-scroll {
-  /* Grows into whatever height the scale tree leaves, so on a normal window
-     every system fits and there is nothing to scroll. Never shrinks below the
-     old fixed height, so a short window scrolls the rail instead of
-     collapsing the list to a sliver. */
-  flex: 1 1 112px;
-  width: 100%;
-  min-height: 112px;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #60636a transparent;
-  scrollbar-gutter: stable;
-  overflow-x: hidden;
-  padding: 4px 6px 4px 0;
-  border-top: 1px solid #ffffff0c;
-  border-bottom: 1px solid #ffffff0c;
-}
-.layer-row {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 29px;
-}
-.category-visibility {
+.machine-toggle {
   display: flex;
   flex: 1;
-  min-width: 0;
   align-items: center;
-  gap: 9px;
-  padding: 5px 6px;
-  border-radius: 5px;
-  color: #c7cacf;
+  gap: 12px;
+  min-width: 0;
+  height: 48px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: light-dark(var(--light-surface), #222529);
+  color: light-dark(var(--light-ink), #f3f5f6);
+  font-size: 14.5px;
+  font-weight: 600;
   text-align: left;
   transition: background 0.14s ease;
 }
-.category-visibility:hover,
-.category-expand:hover {
-  background: #26292e;
+.machine-toggle:hover,
+.machine-toggle[aria-expanded='true'] {
+  background: light-dark(var(--light-hover), #2b2f34);
+  color: light-dark(var(--light-ink), #fff);
 }
-.category-visibility > i {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  flex-shrink: 0;
-  background: var(--hue);
-  box-shadow: 0 0 6px color-mix(in srgb, var(--hue) 45%, transparent);
+.machine-toggle > span,
+.system-picker span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.category-visibility > span {
-  min-width: 0;
-  flex: 1;
-  font-size: 12px;
+.machine-toggle > svg {
+  color: light-dark(var(--light-muted), #8b9098);
 }
-.category-visibility > small {
-  font: 600 8px monospace;
-  letter-spacing: 0.5px;
-  padding: 1px 5px;
-  border-radius: 3px;
-  background: color-mix(in srgb, var(--hue) 13%, #141618);
-  border: 1px solid color-mix(in srgb, var(--hue) 38%, #2a2d32);
-  color: var(--hue);
-  text-transform: uppercase;
+.machine-toggle.active > svg:first-child {
+  color: var(--accent-bright);
 }
-.category-visibility[aria-pressed='false'] {
-  color: #7c8088;
-}
-.category-visibility[aria-pressed='false'] > i {
-  opacity: 0.35;
-  box-shadow: none;
-}
-.category-visibility[aria-pressed='false'] > small {
-  background: #151719;
-  border-color: #292c31;
-  color: #666a72;
-}
-.category-expand {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 4px;
-  color: #777b82;
-}
-.category-expand svg {
+.machine-toggle > svg:last-child {
+  margin-left: auto;
   transition: transform 0.16s;
 }
-.category-expand[aria-expanded='true'] svg {
+.machine-toggle[aria-expanded='true'] > svg:last-child {
   transform: rotate(180deg);
 }
-/* A system's parts, each switch lit in the system's colour. */
-.sublayers {
-  --primary: var(--hue);
-  margin: 2px 0 6px 9px;
-  padding: 2px 0 4px 12px;
-  border-left: 1px solid color-mix(in srgb, var(--hue) 34%, #33373e);
+.system-picker {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 14px;
+  right: 14px;
+  padding: 5px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: light-dark(var(--light-panel), #222529);
+  box-shadow: 0 14px 34px light-dark(#192c3a33, #0009);
 }
-.sublayers > div {
+.system-picker button {
   display: flex;
   align-items: center;
-  gap: 8px;
-  min-height: 29px;
-}
-.sublayers button:not([data-slot='switch']) {
-  font-size: 11px;
-  flex: 1;
+  gap: 11px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 6px;
+  color: light-dark(var(--light-ink), #d5d8dc);
+  font-size: 13px;
   text-align: left;
-  color: #a7aab0;
+}
+.system-picker button > svg:last-child:not(:first-child) {
+  margin-left: auto;
+  color: var(--accent-bright);
+}
+.system-picker button:hover {
+  background: light-dark(var(--light-hover), #2f3338);
+}
+.parts-heading,
+.in-view-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.parts-heading {
+  min-height: 24px;
+  margin: 14px 14px 6px 20px;
+}
+.parts-heading h2,
+.in-view-heading h3 {
+  margin: 0;
+  color: var(--ink-faint);
+  font-size: 12px;
+  font-weight: 400;
+}
+.toggle-all {
+  padding: 3px 8px;
+  border-radius: 5px;
+  color: light-dark(var(--light-secondary), #c0c4ca);
+  font-size: 12px;
+}
+.toggle-all:hover {
+  background: light-dark(var(--light-hover), #26292e);
+  color: light-dark(var(--light-ink), #fff);
+}
+.parts,
+.components {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.parts {
+  /* Rows share out a tall window instead of leaving it empty under the last
+     one, and keep that height when one opens so nothing jumps. 190px is the
+     machine, the heading and the two buttons. */
+  --row: clamp(
+    52px,
+    calc((100dvh - var(--well-top) - 190px) / var(--rows)),
+    74px
+  );
+  flex: 1;
+  min-height: 0;
+  padding: 0 8px 18px;
+  mask-image: linear-gradient(#000 calc(100% - 18px), transparent);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: light-dark(var(--light-border-strong), #4c4f55) transparent;
+}
+/* Drawn inside the row: the list clips anything outside it. */
+.parts :focus-visible {
+  outline-offset: -2px;
+}
+.part-row {
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  transition: background 0.14s ease;
+}
+.part-row:hover {
+  background: light-dark(var(--light-hover), #22252a);
+}
+.part.here > .part-row {
+  background: color-mix(
+    in srgb,
+    var(--hue) 14%,
+    light-dark(var(--light-panel), #1b1d20)
+  );
+}
+.part-head {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  min-height: var(--row);
+  padding: 0 0 0 12px;
+  border-radius: 8px;
+  text-align: left;
+}
+.part-head > svg {
+  width: 20px;
+  height: 20px;
+  color: var(--hue);
+}
+.part-head > span {
+  min-width: 0;
+}
+.part-head strong,
+.part-head small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.part-head strong {
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.part-head small {
+  margin-top: 1px;
+  color: var(--ink-faint);
+  font-size: 12px;
+  line-height: 1.3;
+}
+.part-eye {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin-right: 4px;
+  border-radius: 7px;
+  color: light-dark(var(--light-muted), #8b9098);
+}
+button.part-eye:hover {
+  background: light-dark(var(--light-surface), #30343a);
+  color: light-dark(var(--light-ink), #fff);
+}
+/* Built into another part: it goes when that part goes. */
+.part-eye.built-in {
+  opacity: 0.35;
+}
+.off > .part-row .part-head > *,
+.off > .in-view-row span {
+  opacity: 0.55;
+}
+.off > .part-row .part-head > svg {
+  color: inherit;
+}
+/* What a row opens to: its products, and the open one's scales. */
+.part-body {
+  margin: 4px 4px 10px 20px;
+  padding-left: 11px;
+  border-left: 1px solid light-dark(var(--light-border), #383c42);
+}
+.product {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 9px 0 7px;
+  border-radius: 6px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  text-align: left;
+}
+/* The maker's mark, small and level with the name, so a column of near-equal
+   names can be told apart by colour. The maker is also written underneath. */
+.product-tag {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 29px;
+  height: 18px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--hue) 18%, transparent);
+  color: var(--hue);
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1;
+}
+.product > .product-tag {
+  align-self: flex-start;
+  margin-top: 5px;
+}
+.product-name {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.3;
+}
+.product-name,
+.product-name small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.product small {
+  display: block;
+  color: light-dark(var(--light-muted), #81868e);
+  font-size: 12px;
+}
+.product.installed,
+.product.current {
+  color: light-dark(var(--light-ink), #fff);
+  font-weight: 600;
+}
+.product small {
+  font-weight: 400;
+}
+.product > svg {
+  color: var(--ink-faint);
+  transform: rotate(-90deg);
+  transition: transform 0.16s;
+}
+.product[aria-expanded='true'] > svg {
+  transform: none;
+}
+.product:hover,
+.steps button:hover {
+  background: light-dark(var(--light-hover), #25282d);
+  color: light-dark(var(--light-ink), #fff);
+}
+.product[aria-current] {
+  background: light-dark(var(--light-hover), #282c31);
+}
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 2px 0 8px 2px;
+}
+.steps button {
+  min-height: 26px;
+  padding: 0 7px;
+  border-radius: 6px;
+  color: light-dark(var(--light-secondary), #a5aab1);
+  font-size: 12px;
+}
+.steps button[aria-current] {
+  background: var(--hue);
+  color: light-dark(#fff, #121417);
+  font-weight: 600;
+}
+.in-view {
+  margin: 4px 0 8px;
+  padding: 6px 0 6px 9px;
+  border-block: 1px solid light-dark(var(--light-border), #2e3238);
+}
+.in-view.fitted {
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+.in-view-row {
+  display: flex;
+  align-items: center;
+}
+.in-view-row > button:first-child {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 7px;
+  min-height: 30px;
+  padding: 0;
+  color: light-dark(var(--light-ink), #c7cacf);
+  font-size: 12.5px;
+  text-align: left;
+}
+.in-view-row > button:first-child > svg {
+  color: light-dark(var(--light-muted), #81868e);
+  transform: rotate(-90deg);
+  transition: transform 0.16s;
+}
+.in-view-row > button[aria-expanded='true'] > svg {
+  transform: none;
+}
+.in-view-row > button:hover {
+  color: light-dark(var(--light-ink), #fff);
+}
+.in-view-row .part-eye {
+  width: 32px;
+  height: 28px;
+  margin: 0;
+}
+.components {
+  --primary: var(--hue);
+  padding: 2px 9px 4px;
+}
+.in-view .components {
+  padding-left: 20px;
+}
+.in-view.fitted .components {
+  padding-left: 0;
+}
+.components li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 30px;
+}
+.components button:not([data-slot='switch']) {
+  flex: 1;
+  padding: 0;
+  color: light-dark(var(--light-secondary), #a7aab0);
+  font-size: 12px;
+  text-align: left;
+}
+.components button:not([data-slot='switch']):hover {
+  color: light-dark(var(--light-ink), #fff);
+}
+.rail-actions {
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px 14px;
+}
+.rail-actions button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: var(--raised);
+  color: light-dark(var(--light-ink), #e4e7e9);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+/* The two ways out of the explorer, each lightly in a colour of its own. */
+.rail-actions .build-button {
+  --hue: var(--hue-storage);
+}
+.rail-actions .compare-button {
+  --hue: var(--hue-graphics);
+}
+.rail-actions button {
+  background: color-mix(in srgb, var(--hue) 15%, var(--panel));
+}
+.rail-actions button > svg {
+  color: var(--hue);
+}
+.rail-actions button:hover {
+  background: color-mix(in srgb, var(--hue) 24%, var(--panel));
 }
 .stage-heading {
   position: absolute;
@@ -584,12 +829,12 @@ a {
   min-width: 0;
 }
 .stage-heading h1 {
-  font-size: 28px;
-  font-weight: 400;
+  font-size: 24px;
+  font-weight: 600;
   line-height: 1.25;
   margin: 0;
-  color: #fcfcfc;
-  letter-spacing: -0.6px;
+  color: var(--ink);
+  letter-spacing: -0.3px;
 }
 .first-visit-hint {
   display: flex;
@@ -599,11 +844,11 @@ a {
   gap: 9px;
   margin: 14px 0 0;
   padding: 6px 6px 6px 11px;
-  border: 1px solid #3a4f5c;
-  border-radius: 6px;
-  background: #15202a;
-  color: #cfe3ef;
-  font-size: 12.5px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--ink-soft);
+  font-size: 13px;
   line-height: 1.4;
   animation: tip-appear 200ms ease-out;
   /* The heading is not selectable; the hint is a control row like it. */
@@ -619,12 +864,12 @@ a {
   flex-shrink: 0;
   width: 26px;
   height: 26px;
-  border-radius: 4px;
-  color: #9fb3c0;
+  border-radius: 6px;
+  color: var(--ink-faint);
 }
 .first-visit-hint > button:hover {
-  background: #22313d;
-  color: #e8ecf2;
+  background: var(--lifted);
+  color: var(--ink);
 }
 .stage-meta {
   display: flex;
@@ -637,8 +882,8 @@ a {
   display: flex;
   align-items: center;
   gap: 8px;
-  font: 11px monospace;
-  color: #7f838c;
+  font-size: 13px;
+  color: var(--ink-faint);
   margin-top: 0;
   flex-wrap: wrap;
 }
@@ -647,22 +892,24 @@ a {
   align-items: center;
   gap: 8px;
 }
-/* Each scale on the path in its part's colour, the one shown brightest. */
-.breadcrumbs > span > button {
-  color: color-mix(in srgb, var(--hue) 45%, #80848c);
-}
-.breadcrumbs > span > button:hover {
-  color: color-mix(in srgb, var(--hue) 75%, #ffffff);
+.breadcrumbs button:hover {
+  color: var(--ink);
 }
 .breadcrumbs button[aria-current] {
-  color: var(--hue);
+  color: var(--ink);
+  font-weight: 600;
+}
+.breadcrumbs:has(.crumb-selected) button[aria-current] {
+  color: var(--ink-soft);
+  font-weight: 400;
 }
 .crumb-selected {
-  color: var(--hue);
+  color: var(--ink);
   max-width: 170px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  font-weight: 600;
 }
 .viewport {
   position: absolute;
@@ -689,26 +936,26 @@ a {
   animation: tip-appear 160ms ease-out;
 }
 .part-labels button {
-  height: 22px;
+  height: 24px;
   padding: 0 9px;
-  border: 1px solid #3d4552;
-  border-radius: 11px;
-  background: #121519e6;
-  color: #d9dee5;
-  font-size: 11.5px;
-  line-height: 20px;
+  border-radius: 6px;
+  background: var(--float);
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 24px;
   white-space: nowrap;
   pointer-events: auto;
   cursor: pointer;
 }
 .part-labels button:hover,
 .part-labels button:focus-visible {
-  border-color: var(--accent-bright);
-  color: #fff;
+  background: var(--lifted);
+  color: var(--ink);
 }
 .part-labels button[aria-pressed='true'] {
-  border-color: #eab878;
-  color: #ffd790;
+  background: var(--ink);
+  color: var(--panel);
+  font-weight: 600;
 }
 .stage-tools {
   position: absolute;
@@ -723,31 +970,31 @@ a {
 .view-controls {
   display: flex;
   align-items: center;
-  gap: 3px;
-  background: #131415;
-  border: 1px solid #414347;
-  border-radius: 5px;
+  gap: 2px;
   padding: 4px;
+  border-radius: 9px;
+  background: var(--panel);
 }
 .view-controls button {
-  font: 10px monospace;
-  letter-spacing: 0.5px;
-  padding: 7px 11px;
-  border-radius: 3px;
-  color: #83878f;
-  min-height: 31px;
+  min-height: 32px;
+  padding: 0 11px;
+  border-radius: 6px;
+  color: var(--ink-faint);
+  font-size: 12.5px;
+  font-weight: 600;
 }
 .view-controls button.active {
-  background: #424448;
-  color: #e4e7e9;
+  background: var(--lifted);
+  color: var(--ink);
 }
 .view-controls button:not(:disabled):hover {
-  background: #27282b;
+  background: var(--lifted);
+  color: var(--ink);
 }
 .view-controls > span {
   height: 18px;
   width: 1px;
-  background: #414347;
+  background: var(--line-strong);
   margin: 0 5px;
 }
 /*
@@ -755,39 +1002,41 @@ a {
 
    It is the one control that starts off on the scale a viewer arrives at, so
    it cannot be an unlabelled glyph in the camera row: it says what it is,
-   says whether it is on, and carries the cool blue of the intake chevrons so
-   that "Off" reads as an invitation rather than as something disabled.
+   says whether it is on, and its icon carries the cool blue of the intake
+   chevrons. Switched on, it is tinted the way the rail tints the part you
+   are inside.
 */
 .airflow-toggle {
+  --hue: var(--hue-cooling);
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-left: 12px;
-  min-height: 41px;
+  min-height: 40px;
+  margin-left: 8px;
   padding: 0 13px;
-  background: #17191b;
-  border: 1px solid #3f6c86;
-  border-radius: 5px;
-  color: #9fd4ef;
-  font-size: 12px;
-  box-shadow: 0 8px 24px #0004;
+  border-radius: 9px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.airflow-toggle > svg {
+  color: var(--hue);
 }
 .airflow-toggle small {
-  font: 10px monospace;
-  letter-spacing: 0.5px;
-  color: #79838a;
+  color: var(--ink-faint);
+  font-size: 12px;
+  font-weight: 400;
 }
 .airflow-toggle:hover {
-  background: #1e2327;
-  border-color: #64a3c4;
+  background: var(--lifted);
+  color: var(--ink);
 }
 .airflow-toggle.active {
-  background: #16303f;
-  border-color: #5e9ec0;
-  color: #cfe9f7;
+  background: color-mix(in srgb, var(--hue) 20%, var(--panel));
 }
 .airflow-toggle.active small {
-  color: #8ccdff;
+  color: var(--ink-soft);
 }
 .hidden-tracker {
   position: relative;
@@ -797,16 +1046,7 @@ a {
 /* Power annotations use route colors; the panel is also a keyboard-accessible
    legend and entry into the existing component inspection cards. */
 .power-toggle {
-  color: #f4cd92;
-  border-color: #87683d;
-}
-.power-toggle.active {
-  color: #ffe4b9;
-  background: #382b1c;
-  border-color: #c39654;
-}
-.power-toggle.active small {
-  color: #f4bd68;
+  --hue: var(--hue-power);
 }
 .power-legend-toggle {
   display: none;
@@ -817,14 +1057,14 @@ a {
   right: 0;
   width: 302px;
   max-width: 100%;
-  max-height: min(440px, calc(100dvh - 340px));
+  max-height: min(490px, calc(100dvh - 290px));
   overflow-y: auto;
   padding: 15px;
-  border: 1px solid #62513b;
-  border-radius: 8px;
-  background: #17191bf2;
-  box-shadow: 0 12px 36px #0005;
-  color: #dfe3e6;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--float);
+  box-shadow: var(--float-shadow);
+  color: var(--ink);
 }
 .power-heading {
   display: flex;
@@ -834,12 +1074,11 @@ a {
 }
 .power-heading strong {
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
 }
 .power-heading > span {
-  font: 8px monospace;
-  color: #cba878;
-  letter-spacing: 1px;
+  font-size: 12px;
+  color: var(--ink-faint);
 }
 .power-targets {
   display: flex;
@@ -852,16 +1091,17 @@ a {
 .power-targets button {
   flex: 1;
   padding: 7px 4px;
-  border-radius: 4px;
-  font-size: 11px;
-  color: #abb1b9;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--ink-faint);
+  font-weight: 600;
 }
 .power-targets button[aria-pressed='true'] {
-  background: #3c3020;
-  color: #ffdcaa;
+  background: var(--lifted);
+  color: var(--ink);
 }
 .power-targets button:hover {
-  background: #303237;
+  color: var(--ink);
 }
 .power-legend {
   list-style: none;
@@ -872,7 +1112,7 @@ a {
   display: flex;
   align-items: center;
   gap: 9px;
-  border-top: 1px solid #ffffff0d;
+  border-top: 1px solid var(--line-strong);
 }
 .power-legend i {
   flex-shrink: 0;
@@ -896,39 +1136,40 @@ a {
   align-items: baseline;
 }
 .power-legend strong {
-  font: 11px monospace;
+  font-size: 12.5px;
+  font-weight: 600;
 }
 .power-legend small {
-  font-size: 9px;
-  color: #b3b7bf;
+  font-size: 12px;
+  color: var(--ink-faint);
 }
 .power-destination {
   display: block;
   margin-top: 3px;
-  font-size: 10px;
-  color: #969ea8;
+  font-size: 12px;
+  color: var(--ink-faint);
 }
 .power-muted {
   opacity: 0.5;
 }
 .power-panel p {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
   margin: 9px 0 0;
 }
 .power-panel .power-note {
-  font-size: 9px;
-  color: #9ea5af;
+  font-size: 12px;
+  color: var(--ink-faint);
 }
 .power-status {
   display: block;
-  color: #f4cd92;
-  font-size: 11px;
+  color: var(--ink-soft);
+  font-size: 12px;
   line-height: 1.5;
   margin: 9px 0;
 }
 .power-explanation {
-  color: #c1c7ce;
+  color: var(--ink-soft);
 }
 .stage-tools:has(.power-toggle) {
   justify-content: flex-start;
@@ -946,11 +1187,15 @@ a {
   }
   .stage-tools:has(.power-toggle) .airflow-toggle {
     margin-left: 0;
-    padding: 0 8px;
-    gap: 4px;
+    padding: 0 9px;
+    gap: 5px;
+  }
+  .stage-tools:has(.power-toggle) .view-controls > span {
+    display: none;
   }
   .stage-tools:has(.power-toggle) .view-controls button {
-    padding-inline: 7px;
+    min-width: 0;
+    padding-inline: 6px;
   }
   .power-panel {
     position: fixed;
@@ -966,8 +1211,8 @@ a {
   .power-legend-toggle {
     display: block;
     padding: 3px 6px;
-    color: #f4cd92;
-    font-size: 11px;
+    color: light-dark(var(--light-amber), #f4cd92);
+    font-size: 12px;
   }
   .power-heading > span {
     display: none;
@@ -1000,28 +1245,27 @@ a {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 41px;
-  padding: 0 11px;
-  background: #17191b;
-  border: 1px solid #51545a;
-  border-radius: 5px;
-  color: #c6c9cd;
-  font-size: 12px;
-  box-shadow: 0 8px 24px #0004;
+  min-height: 40px;
+  padding: 0 12px;
+  background: var(--panel);
+  border-radius: 9px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
 }
 .hidden-tracker-toggle > svg:first-child {
-  color: #d5aa7f;
+  color: var(--ink-faint);
 }
 .hidden-tracker-toggle > svg:last-child {
-  color: #858990;
+  color: var(--ink-faint);
   transition: transform 0.16s ease;
 }
 .hidden-tracker-toggle[aria-expanded='true'] > svg:last-child {
   transform: rotate(180deg);
 }
 .hidden-tracker-toggle:hover {
-  background: #242629;
-  border-color: #696d73;
+  background: var(--lifted);
+  color: var(--ink);
 }
 .hidden-components-menu {
   position: absolute;
@@ -1029,11 +1273,10 @@ a {
   bottom: calc(100% + 8px);
   width: min(290px, calc(100vw - 40px));
   padding: 12px;
-  background: #17191bf2;
-  border: 1px solid #565a60;
-  border-radius: 6px;
-  box-shadow: 0 18px 45px #0009;
-  backdrop-filter: blur(12px);
+  background: var(--float);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  box-shadow: var(--float-shadow);
 }
 .hidden-menu-heading {
   display: flex;
@@ -1041,16 +1284,16 @@ a {
   justify-content: space-between;
   gap: 16px;
   padding: 1px 2px 10px;
-  border-bottom: 1px solid #383b3f;
+  border-bottom: 1px solid var(--line-strong);
 }
 .hidden-menu-heading strong {
-  font-size: 12px;
-  font-weight: 550;
-  color: #e1e3e5;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
 }
 .hidden-menu-heading button {
-  font-size: 11px;
-  color: #a8d5dd;
+  font-size: 12px;
+  color: var(--ink-soft);
 }
 .hidden-components-menu ul {
   display: flex;
@@ -1075,8 +1318,8 @@ a {
 }
 .hidden-components-menu li > span {
   overflow: hidden;
-  color: #b9bdc2;
-  font-size: 12px;
+  color: var(--ink-soft);
+  font-size: 13px;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -1085,8 +1328,8 @@ a {
   align-items: center;
   gap: 5px;
   padding: 6px;
-  color: #a8d5dd;
-  font-size: 11px;
+  color: var(--ink-faint);
+  font-size: 12px;
 }
 .fullscreen-error {
   position: absolute;
@@ -1094,11 +1337,11 @@ a {
   top: calc(100% + 8px);
   max-width: 260px;
   padding: 8px 10px;
-  color: #e2c8ad;
-  background: #211b17ed;
-  border: 1px solid #665240;
-  border-radius: 4px;
-  font-size: 11px;
+  color: var(--ink);
+  background: var(--float);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  font-size: 12px;
 }
 .disassembly {
   position: absolute;
@@ -1110,9 +1353,7 @@ a {
   align-items: center;
   gap: 24px;
   padding: 20px 38px;
-  background: #0f1011;
-  border-top: 1px solid #3f4146;
-  border-bottom: 1px solid #292a2d;
+  background: var(--panel);
   z-index: 8;
 }
 .disassembly-intro,
@@ -1139,14 +1380,14 @@ a {
 .disassembly-label strong {
   display: block;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
+  color: var(--ink);
 }
 .disassembly-label span {
   display: block;
-  font: 8px monospace;
-  letter-spacing: 0.65px;
-  color: #82868e;
-  margin-top: 6px;
+  margin-top: 2px;
+  color: var(--ink-faint);
+  font-size: 12px;
 }
 .timeline {
   flex: 1;
@@ -1156,56 +1397,45 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 17px;
-  font-size: 10px;
-  color: #777b84;
+  margin-bottom: 14px;
+  font-size: 12px;
+  color: var(--ink-faint);
 }
 .phase-labels button.active {
-  color: var(--accent-bright);
+  color: var(--ink);
+  font-weight: 600;
+}
+.phase-labels button:hover {
+  color: var(--ink);
 }
 .phase-labels button {
   padding: 0;
 }
 .timeline [data-slot='slider-track'] {
   height: 6px;
-  background: #34363a;
+  background: var(--lifted);
   border-radius: 3px;
   cursor: pointer;
 }
 .timeline [data-slot='slider-range'] {
-  background: linear-gradient(90deg, var(--accent), var(--accent-violet));
+  background: var(--accent);
   border-radius: 3px;
 }
 .timeline [data-slot='slider-thumb'] {
-  width: 26px;
-  height: 30px;
+  width: 16px;
+  height: 24px;
+  border: 0;
   border-radius: 6px;
-  border: 1px solid var(--accent-bright);
-  background: linear-gradient(#3a3b3f, #202124);
-  box-shadow:
-    0 2px 7px #000000a6,
-    inset 0 1px 0 #ffffff1f;
+  background: var(--ink);
+  box-shadow: 0 0 0 4px var(--panel);
   cursor: grab;
-  transition:
-    transform 0.12s,
-    box-shadow 0.12s;
+  transition: transform 0.12s;
 }
-/* Three grip lines, the universal "pull me" marking. */
+/* A wider target than the handle that is drawn. */
 .timeline [data-slot='slider-thumb']::after {
   content: '';
   position: absolute;
-  inset: 0;
-  margin: auto;
-  width: 9px;
-  height: 12px;
-  background-image: linear-gradient(
-    90deg,
-    var(--accent-bright) 0 1px,
-    transparent 1px 4px,
-    var(--accent-bright) 4px 5px,
-    transparent 5px 8px,
-    var(--accent-bright) 8px 9px
-  );
+  inset: -8px -10px;
 }
 .timeline [data-slot='slider-thumb']:hover {
   transform: scale(1.08);
@@ -1220,169 +1450,68 @@ a {
 }
 
 /* Auto-disassembly. This is the one control a first-time visitor should reach
-   for, so it is the biggest, brightest thing on the bar: filled with the
-   accent, lit from above like a physical key, and quietly pulsing until the
-   machine has been taken apart at least once. */
+   for, so it is the only solid accent on the page. */
 .disassembly .play {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3px;
-  width: 72px;
-  height: 72px;
+  width: 64px;
+  height: 64px;
   flex: none;
-  border-radius: 13px;
-  border: 1px solid #9ccdd7;
-  background: linear-gradient(
-    168deg,
-    #9fd2dc 0%,
-    var(--accent) 34%,
-    #62a9b7 68%,
-    #3f8794 100%
-  );
-  color: #062026;
-  cursor: pointer;
-  box-shadow:
-    0 0 0 1px #0b0c0d,
-    0 6px 18px #000000a6,
-    0 0 18px #79bfcc2e,
-    inset 0 1px 0 #ffffff9e,
-    inset 0 -3px 7px #00313c47;
-  transition:
-    transform 0.14s,
-    box-shadow 0.16s,
-    filter 0.16s;
-}
-/* A single band of light across the face: the gloss that reads as "press me"
-   without spending another word of copy on it. */
-.disassembly .play::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(
-    152deg,
-    #ffffff00 34%,
-    #ffffff45 49%,
-    #ffffff00 64%
-  );
-  pointer-events: none;
+  border-radius: 12px;
+  background: var(--accent-bright);
+  color: light-dark(#fff, #121417);
+  transition: background 0.15s ease;
 }
 /* Solid glyph, not an outline: a filled triangle is the shape everyone has
    already learned to press. */
 .disassembly .play svg {
-  width: 23px;
-  height: 23px;
+  width: 21px;
+  height: 21px;
   fill: currentColor;
   stroke-width: 1.6;
   stroke-linejoin: round;
-  filter: drop-shadow(0 1px 0 #ffffff4d);
 }
 .disassembly .play span {
-  font: 700 9px monospace;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  color: #06272e;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
 }
 .disassembly .play:hover {
-  filter: brightness(1.07);
-  transform: translateY(-1px);
-  box-shadow:
-    0 0 0 1px #0b0c0d,
-    0 9px 22px #000000b3,
-    0 0 26px #79bfcc54,
-    inset 0 1px 0 #ffffffc4,
-    inset 0 -3px 7px #00313c47;
+  background: var(--accent);
+  color: light-dark(#fff, #121417);
 }
-.disassembly .play:active {
-  transform: translateY(1px);
-  filter: brightness(0.96);
-  box-shadow:
-    0 0 0 1px #0b0c0d,
-    0 3px 9px #000000a6,
-    inset 0 2px 6px #00313c73;
-}
-/* Until the specimen has been opened at all, a slow ring goes out from the
-   button so the eye lands there first. It stops the moment anything moves. */
-.disassembly .play.idle::before {
-  content: '';
-  position: absolute;
-  inset: -5px;
-  border-radius: 17px;
-  border: 1px solid var(--accent-muted);
-  opacity: 0;
-  pointer-events: none;
-  animation: play-beacon 2.9s ease-out infinite;
-}
-@keyframes play-beacon {
-  0% {
-    transform: scale(0.93);
-    opacity: 0.42;
-  }
-  70% {
-    transform: scale(1.13);
-    opacity: 0;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-/* Running, the key is pressed in: dark face, lit rim, no gloss to chase. */
+/* Running, it steps back to an ordinary control with a lit icon. */
 .disassembly .play.running {
-  border-color: var(--accent);
-  background: linear-gradient(#1b3238, #12252a);
+  background: var(--raised);
   color: var(--accent-bright);
-  box-shadow:
-    0 0 0 1px #0b0c0d,
-    0 0 18px #79bfcc3d,
-    inset 0 2px 8px #00000080;
-}
-.disassembly .play.running::after {
-  opacity: 0;
-}
-.disassembly .play.running svg {
-  filter: none;
-}
-.disassembly .play.running span {
-  color: var(--accent-bright);
-}
-.ruler {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 9px;
-  height: 9px;
-}
-.ruler i {
-  height: 4px;
-  width: 1px;
-  background: #4c4f55;
-}
-.ruler i:nth-child(5n + 1) {
-  height: 8px;
-  background: #6a6e75;
 }
 .disassembly output {
-  font: 20px monospace;
-  color: var(--accent-bright);
+  font-size: 18px;
+  color: var(--ink);
   min-width: 48px;
   text-align: right;
   letter-spacing: -0.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 .reset {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-direction: column;
-  gap: 7px;
-  border-left: 1px solid #404246;
-  padding-left: 23px;
-  color: #adb0b5;
-  font-size: 10px;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
 }
-.reset svg {
-  color: #d4d6d8;
+.reset:hover {
+  background: var(--lifted);
 }
 .empty-scene,
 .viewer-status {
@@ -1392,7 +1521,7 @@ a {
   transform: translate(-50%, -50%);
   text-align: center;
   font-size: 14px;
-  color: #b7b9be;
+  color: var(--ink-soft);
   z-index: 5;
 }
 .empty-scene svg {
@@ -1401,7 +1530,7 @@ a {
 /* The cold-load message. It is the only thing on the stage at that moment, so
    it says what is happening and offers nothing to press. */
 .empty-scene.loading h3 {
-  color: #cfd2d7;
+  color: var(--ink);
 }
 /* Announced, not drawn: the stage already shows the reader what is going on,
    and two stacked messages was the bug. */
@@ -1418,36 +1547,40 @@ a {
 }
 .empty-scene h3 {
   font-size: 18px;
-  font-weight: 400;
+  font-weight: 600;
+  color: var(--ink);
 }
 .empty-scene button,
 .viewer-status button {
   display: block;
-  margin: 15px auto;
-  border: 1px solid #568995;
-  color: var(--accent-bright);
-  padding: 9px 14px;
-  border-radius: 4px;
+  margin: 15px auto 0;
+  padding: 10px 15px;
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
 }
 .viewer-status.error {
-  background: #1c1d1f;
-  border: 1px solid #7e6650;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
   padding: 22px;
   max-width: 400px;
+  border-radius: 10px;
 }
 .hover-label {
   position: fixed;
   z-index: 40;
   pointer-events: none;
-  padding: 10px 13px;
-  background: #18191a;
-  border-left: 2px solid var(--accent);
-  box-shadow: 0 6px 30px #0004;
-  font-size: 13px;
-  color: #fcfcfc;
   max-width: 268px;
-  border-radius: 3px;
-  border-top: 1px solid #cacccf35;
+  padding: 9px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--float);
+  box-shadow: var(--float-shadow);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
   line-height: 1.4;
 }
 /* There is no cursor to follow on a touch screen: tapping a part opens its
@@ -1459,10 +1592,10 @@ a {
 }
 .hover-label span {
   display: block;
-  margin-top: 3px;
-  font: 9px monospace;
-  color: #8c9097;
-  letter-spacing: 0.5px;
+  margin-top: 1px;
+  color: var(--ink-faint);
+  font-size: 12px;
+  font-weight: 400;
 }
 [data-slot='sheet-overlay'] {
   display: none;
@@ -1478,22 +1611,14 @@ a {
   user-select: text;
   height: auto;
   border: 0;
-  border-left: 1px solid #43464b;
   border-radius: 0;
   padding: 27px 25px;
   gap: 0;
   overflow: auto;
   scrollbar-width: thin;
-  scrollbar-color: #595c63 transparent;
-  box-shadow:
-    -15px 0 45px #0002,
-    inset 0 3px 0 var(--hue, transparent);
-  /* The part's colour washes in from the top, under its kind. */
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--hue, #151618) 9%, #151618) 0,
-    #151618 220px
-  );
+  scrollbar-color: light-dark(var(--light-border-strong), #595c63) transparent;
+  box-shadow: none;
+  background: var(--panel);
   z-index: 20;
   padding-right: calc(25px + var(--safe-r));
   padding-bottom: calc(27px + var(--safe-b));
@@ -1503,74 +1628,65 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
 .detail-top > span {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 3px 8px 3px 7px;
-  border-radius: 4px;
-  font: 10px monospace;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-  color: var(--hue);
-  background: color-mix(in srgb, var(--hue) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--hue) 32%, transparent);
+  gap: 9px;
+  color: var(--ink-faint);
+  font-size: 12.5px;
 }
 .detail-top > span > i {
-  width: 7px;
-  height: 7px;
+  width: 9px;
+  height: 9px;
   border-radius: 2px;
   background: var(--hue);
 }
 .detail-top button {
   padding: 4px;
-  color: #a8abb0;
+  color: var(--ink-faint);
+  border-radius: 6px;
 }
 .detail-panel [data-slot='sheet-title'] {
-  font-size: 27px;
-  font-weight: 450;
-  letter-spacing: -0.8px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
   line-height: 1.2;
-  color: #ffffff;
+  color: var(--ink);
 }
 .instance-label {
-  font: 9px monospace;
-  letter-spacing: 1px;
-  color: color-mix(in srgb, var(--hue, #9dc5cc) 70%, #9aa1a8);
-  margin: 12px 0 25px;
+  margin: 3px 0 18px;
+  color: var(--ink-faint);
+  font-size: 12.5px;
 }
 .detail-panel [data-slot='sheet-description'] {
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.6;
-  color: #e1e2e4;
+  color: var(--ink-soft);
   margin-bottom: 15px;
 }
 .purpose {
+  margin: 0 0 18px;
+  color: var(--ink-soft);
   font-size: 14px;
-  line-height: 1.65;
-  color: #dbdcde;
-  margin: 0 0 20px;
-  border-left: 2px solid var(--hue, var(--accent));
-  padding: 2px 0 2px 14px;
+  line-height: 1.6;
 }
 .purpose h3 {
-  margin: 0 0 7px;
-  color: var(--hue, var(--accent-bright));
-  font: 10px monospace;
-  letter-spacing: 1.1px;
-  text-transform: uppercase;
+  margin: 0 0 4px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
 }
 .purpose p {
   margin: 0;
 }
 .quantity {
-  font: 12px monospace;
-  color: color-mix(in srgb, var(--hue, #b7dce1) 55%, #dfe3e6);
-  padding: 18px 0;
-  border-top: 1px solid #414348;
-  border-bottom: 1px solid #414348;
+  padding: 14px 0;
+  border-block: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
 }
 .detail-panel dl {
   margin: 12px 0 24px;
@@ -1580,31 +1696,31 @@ a {
   align-items: baseline;
   justify-content: space-between;
   gap: 14px;
-  font-size: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid #ffffff07;
+  font-size: 13px;
+  padding: 8px 0;
 }
 .detail-panel dt {
-  color: #878b93;
+  color: var(--ink-faint);
 }
 .detail-panel dd {
   text-align: right;
   margin: 0;
-  color: #dcdddf;
+  color: var(--ink);
 }
 .parent-link {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
-  color: #84888f;
+  font-size: 13px;
+  color: var(--ink-faint);
   margin-bottom: 19px;
 }
 .parent-link button {
   display: flex;
   align-items: center;
   gap: 5px;
-  color: #e2e3e4;
+  color: var(--ink);
+  font-weight: 600;
 }
 .open-component {
   display: flex;
@@ -1614,33 +1730,46 @@ a {
   padding: 13px 15px;
   font-size: 14px;
   /* In the colour of what it opens: a card's scale is violet, a board's green. */
-  background: color-mix(in srgb, var(--hue, #83c6d2) 88%, #0f1011);
-  color: #121314;
-  border-radius: 4px;
+  background: var(--hue, var(--accent-bright));
+  color: light-dark(#fff, #121417);
+  border-radius: 8px;
   font-weight: 600;
 }
 .open-component:hover {
-  color: #121314;
-  background: color-mix(in srgb, var(--hue, #afe1e8) 78%, #ffffff);
+  color: light-dark(#fff, #121417);
+  background: color-mix(
+    in srgb,
+    var(--hue, var(--accent-bright)) 85%,
+    light-dark(#000, #fff)
+  );
 }
 .detail-actions {
   display: flex;
-  gap: 12px;
+  gap: 6px;
   justify-content: space-between;
   margin: 18px 0 25px;
 }
 .detail-actions button {
   display: flex;
+  flex: 1;
   align-items: center;
-  gap: 5px;
-  font-size: 12px;
-  color: #b6b9bd;
-  padding: 6px 0;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.detail-actions button:hover {
+  background: var(--lifted);
 }
 .accuracy {
-  font-size: 11px;
-  line-height: 1.7;
-  color: #82868d;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-faint);
   margin: 0 0 22px;
 }
 .source-links {
@@ -1652,8 +1781,8 @@ a {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 11px;
-  color: #9fc8cf;
+  font-size: 12px;
+  color: light-dark(var(--light-blue), #9fc8cf);
 }
 .has-selection .viewport {
   right: calc(var(--inspect) + 18px);
@@ -1684,20 +1813,20 @@ a {
   gap: 13px;
   top: 50%;
   overflow: hidden;
-  background: #191a1c;
-  border: 1px solid #52555b;
-  border-radius: 8px;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
 }
 .search-dialog [data-slot='dialog-title'],
 .about-dialog [data-slot='dialog-title'] {
-  font-size: 22px;
-  font-weight: 500;
-  letter-spacing: -0.5px;
-  color: #ffffff;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  color: var(--ink);
 }
 .search-dialog [data-slot='dialog-description'] {
   font-size: 13px;
-  color: #b2b4b9;
+  color: var(--ink-faint);
 }
 .search-dialog [data-slot='command'] {
   background: transparent;
@@ -1706,11 +1835,17 @@ a {
 }
 .search-dialog [data-slot='input-group'] {
   height: 45px !important;
-  background: #121314;
-  border: 1px solid #5a5d64;
+  background: var(--raised);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  box-shadow: none;
+}
+.search-dialog [data-slot='input-group']:focus-within {
+  border-color: var(--accent-bright);
 }
 .search-dialog [data-slot='command-input'] {
   font-size: 15px;
+  outline: none;
 }
 .search-dialog [data-slot='command-list'] {
   max-height: 340px;
@@ -1718,13 +1853,16 @@ a {
   overflow-y: auto;
 }
 .search-dialog [data-slot='command-item'] {
-  padding: 13px 9px;
+  padding: 10px 11px;
   cursor: pointer;
   font-size: 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  background: none;
+  color: var(--ink);
 }
 .search-dialog [data-slot='command-item'][data-selected='true'] {
-  background: color-mix(in srgb, var(--hue) 10%, #2a2c2f);
-  box-shadow: inset 2.5px 0 0 var(--hue);
+  background: var(--raised);
 }
 .search-dialog [data-slot='command-item'] > i {
   width: 8px;
@@ -1733,33 +1871,33 @@ a {
   margin-right: 6px;
   border-radius: 2px;
   background: var(--hue);
-  box-shadow: 0 0 6px color-mix(in srgb, var(--hue) 45%, transparent);
 }
 .search-dialog [data-slot='command-item'] small {
   display: flex;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  font-size: 11px;
-  color: #a9acb2;
-  margin-top: 4px;
+  font-size: 12px;
+  color: var(--ink-faint);
+  margin-top: 2px;
+  font-weight: 400;
 }
 .search-dialog [data-slot='command-item'] small > span {
   padding-right: 8px;
-  border-right: 1px solid #4d5157;
-  color: var(--accent-muted);
-  font-weight: 600;
+  border-right: 1px solid var(--line-strong);
+  color: var(--ink-soft);
+  font-weight: 400;
 }
 .search-dialog [data-slot='command-item'] small > em {
   font-style: normal;
 }
 .search-dialog [data-slot='command-item'] small > em > b {
-  color: var(--hue);
-  font-weight: 600;
+  color: inherit;
+  font-weight: 400;
 }
 .search-dialog [data-slot='command-item'] > svg {
   margin-left: auto;
-  color: var(--accent-muted);
+  color: var(--ink-faint);
 }
 .search-dialog [data-slot='command-item'] > svg:last-child {
   display: none;
@@ -1767,9 +1905,9 @@ a {
 .search-hint {
   display: flex;
   justify-content: space-between;
-  font: 10px monospace;
-  color: #848890;
-  border-top: 1px solid #44474c;
+  font-size: 12px;
+  color: var(--ink-faint);
+  border-top: 1px solid var(--line);
   padding-top: 13px;
 }
 .about-dialog[data-slot='dialog-content'] {
@@ -1777,22 +1915,23 @@ a {
   max-width: calc(100vw - 32px);
   max-height: 85dvh;
   overflow: auto;
-  background: #191a1c;
+  background: var(--panel);
   padding: 30px;
-  border: 1px solid #51545a;
+  border: 1px solid var(--line-strong);
   gap: 13px;
-  border-radius: 8px;
+  border-radius: 12px;
 }
 .about-dialog p {
   font-size: 14px;
-  line-height: 1.7;
-  color: #c4c6ca;
+  line-height: 1.65;
+  color: var(--ink-soft);
   margin: 0;
 }
 .about-dialog h3 {
   font-size: 15px;
   margin: 10px 0 0;
-  color: #fafafa;
+  color: var(--ink);
+  font-weight: 600;
 }
 .about-source {
   font-size: 13px;
@@ -1800,20 +1939,20 @@ a {
   align-items: center;
   justify-content: space-between;
   padding: 10px 0;
-  border-bottom: 1px solid #46494e;
+  border-bottom: 1px solid var(--line);
 }
 .about-dialog .about-foot {
-  font-size: 11px;
-  color: #7d8189;
+  font-size: 12px;
+  color: var(--ink-faint);
   margin-top: 8px;
 }
 @media (min-width: 1600px) {
-  :root {
-    --rail: 310px;
-    --inspect: 355px;
+  .workbench {
+    --well-bottom: 124px;
   }
-  .explorer {
-    padding: 34px 28px;
+  :root {
+    --rail: 320px;
+    --inspect: 355px;
   }
   .stage-heading {
     left: calc(var(--rail) + 58px);
@@ -1832,16 +1971,9 @@ a {
   .stage-tools {
     bottom: 182px;
   }
-  .scale-navigation > button {
-    padding-top: 15px;
-    padding-bottom: 15px;
-  }
-  .layer-row {
-    min-height: 39px;
-  }
   .disassembly .play {
-    width: 76px;
-    height: 76px;
+    width: 68px;
+    height: 68px;
   }
   .disassembly .play svg {
     width: 25px;
@@ -1849,19 +1981,6 @@ a {
   }
 }
 @media (max-height: 850px) and (min-width: 1001px) {
-  .explorer {
-    padding-top: 24px;
-  }
-  .explore-section {
-    padding: 12px 0 14px;
-  }
-  .scale-navigation > button {
-    padding-top: 10px;
-    padding-bottom: 10px;
-  }
-  .systems-section {
-    padding: 16px 0;
-  }
   .stage-heading {
     top: 106px;
   }
@@ -1871,14 +1990,8 @@ a {
 }
 @media (max-width: 1100px) {
   :root {
-    --rail: 245px;
+    --rail: 260px;
     --inspect: 285px;
-  }
-  .explorer {
-    padding: 25px 17px;
-  }
-  .header-specimen {
-    display: none;
   }
   .stage-heading {
     left: calc(var(--rail) + 26px);
@@ -1886,15 +1999,6 @@ a {
   }
   .stage-heading h1 {
     font-size: 24px;
-  }
-  .scale-navigation small {
-    font-size: 9px;
-  }
-  .scale-navigation > button {
-    gap: 8px;
-  }
-  .scale-navigation > button > span {
-    display: none;
   }
   .disassembly {
     gap: 18px;
@@ -1923,7 +2027,7 @@ a {
     gap: 15px;
   }
   .phase-labels {
-    font-size: 9px;
+    font-size: 12px;
   }
   .has-selection .phase-labels button:nth-child(2),
   .has-selection .phase-labels button:nth-child(4) {
@@ -1931,6 +2035,11 @@ a {
   }
 }
 @media (max-width: 900px) {
+  .workbench {
+    --well-top: 65px;
+    --well-right: 0px;
+    --well-left: 0px;
+  }
   :root {
     --rail: 0px;
     --inspect: 300px;
@@ -1949,13 +2058,12 @@ a {
   .brand {
     font-size: 17px;
   }
-  .brand small {
-    font-size: 8px;
-    letter-spacing: 1px;
-  }
   .brand-icon {
     height: 32px;
     width: 32px;
+  }
+  .brand-mark:has(.santa-hat) {
+    --mark: 29px;
   }
   .search-button {
     height: 34px;
@@ -1974,9 +2082,7 @@ a {
     width: min(290px, 84vw);
     top: 65px;
     bottom: 0;
-    padding: 25px;
     z-index: 30;
-    border-right: 1px solid #595c63;
     box-shadow: 20px 0 60px #0006;
   }
   .explorer.mobile-open {
@@ -1988,15 +2094,10 @@ a {
   .mobile-layers {
     display: grid;
     place-items: center;
-    color: #e1e2e3;
+    color: var(--ink);
   }
   .mobile-close {
     display: block;
-  }
-  .explore-section > .mobile-close {
-    position: absolute;
-    top: -4px;
-    right: 0;
   }
   .stage-heading {
     top: 98px;
@@ -2034,7 +2135,7 @@ a {
     padding: 20px;
   }
   .has-selection .reset {
-    padding-left: 14px;
+    padding: 0 11px;
   }
   .header-actions {
     gap: 15px;
@@ -2042,20 +2143,25 @@ a {
 }
 @media (max-width: 600px) {
   .workbench {
+    --well-bottom: 142px;
+  }
+  /* The part card is a sheet over the stage here, and takes the bar away. */
+  .workbench.has-selection {
+    --well-right: 0px;
+    --well-bottom: 0px;
+  }
+  .workbench {
     min-height: 380px;
   }
   .topbar {
     padding: 0 18px;
-  }
-  .brand small {
-    display: none;
   }
   .header-actions {
     gap: 17px;
   }
   .byline {
     display: flex;
-    font-size: 11px;
+    font-size: 12px;
     gap: 0;
     padding: 0 6px;
   }
@@ -2076,12 +2182,11 @@ a {
     right: 22px;
   }
   .stage-heading h1 {
-    font-size: 23px;
-    max-width: 250px;
+    font-size: 21px;
     line-height: 1.2;
   }
   .breadcrumbs {
-    font-size: 10px;
+    font-size: 12px;
     gap: 5px;
     max-width: calc(100vw - 45px);
   }
@@ -2105,19 +2210,19 @@ a {
   }
   .view-controls button {
     padding: 6px 10px;
-    font-size: 9px;
+    font-size: 12px;
     min-height: 30px;
   }
   .hidden-tracker-toggle {
     min-height: 38px;
     padding: 0 9px;
-    font-size: 10px;
+    font-size: 12px;
   }
   .airflow-toggle {
     min-height: 38px;
     margin-left: 8px;
     padding: 0 9px;
-    font-size: 10px;
+    font-size: 12px;
   }
   .airflow-toggle small {
     display: none;
@@ -2147,15 +2252,14 @@ a {
     font-size: 14px;
   }
   .disassembly-label span {
-    font-size: 7px;
-    letter-spacing: 0.4px;
+    font-size: 12px;
     margin-top: 4px;
   }
   .disassembly output {
     font-size: 22px;
   }
   .reset {
-    padding-left: 14px;
+    padding: 0 11px;
   }
   .reset span {
     display: none;
@@ -2173,12 +2277,8 @@ a {
     grid-row: 2;
   }
   .phase-labels {
-    font-size: 10px;
+    font-size: 12px;
     margin-bottom: 13px;
-  }
-  .ruler {
-    margin-top: 8px;
-    height: 6px;
   }
   .disassembly [data-slot='slider-thumb'] {
     height: 17px;
@@ -2192,7 +2292,7 @@ a {
     height: calc(43dvh + var(--safe-b));
     min-height: 0;
     border-left: 0;
-    border-top: 1px solid #595c62;
+    border-top: 1px solid var(--line);
     border-radius: 10px 10px 0 0;
     padding: 20px calc(24px + var(--safe-r)) calc(30px + var(--safe-b))
       calc(24px + var(--safe-l));
@@ -2224,7 +2324,7 @@ a {
     display: none;
   }
   .has-selection .view-controls {
-    background: #171819d9;
+    background: var(--panel);
   }
   .has-selection .view-controls button {
     padding: 4px 9px;
@@ -2247,9 +2347,8 @@ a {
     display: none;
   }
   .disassembly .play {
-    width: 66px;
-    height: 66px;
-    border-radius: 12px;
+    width: 58px;
+    height: 58px;
   }
   .disassembly .play svg {
     width: 21px;
@@ -2267,6 +2366,9 @@ a {
   }
 }
 @media (max-height: 650px) and (max-width: 600px) {
+  .workbench:not(.has-selection) {
+    --well-bottom: 121px;
+  }
   .stage-heading {
     top: 82px;
   }
@@ -2295,9 +2397,6 @@ a {
   .phase-labels {
     margin-bottom: 11px;
   }
-  .ruler {
-    height: 4px;
-  }
   .has-selection .viewport {
     top: 176px;
     bottom: 46dvh;
@@ -2306,7 +2405,7 @@ a {
     bottom: 44dvh;
   }
   .has-selection .view-controls button {
-    font-size: 8px;
+    font-size: 12px;
     padding: 3px 8px;
     min-height: 23px;
   }
@@ -2314,9 +2413,8 @@ a {
     height: calc(42dvh + var(--safe-b));
   }
   .disassembly .play {
-    width: 58px;
-    height: 58px;
-    border-radius: 11px;
+    width: 54px;
+    height: 54px;
   }
   .disassembly .play svg {
     width: 19px;
@@ -2324,6 +2422,19 @@ a {
   }
 }
 @media (max-height: 500px) and (orientation: landscape) {
+  .brand-mark:has(.santa-hat) {
+    --mark: 24px;
+  }
+  .workbench {
+    --well-top: 53px;
+    --well-right: 0px;
+    --well-bottom: 82px;
+    --well-left: 0px;
+  }
+  .workbench.has-selection {
+    --well-right: var(--inspect);
+    --well-bottom: 0px;
+  }
   :root {
     --rail: 0px;
     /* A phone turned sideways is 568-932px wide. A fixed 280px rail leaves a
@@ -2353,9 +2464,6 @@ a {
     display: grid;
     place-items: center;
   }
-  .header-specimen {
-    display: none;
-  }
   .stage-heading {
     top: 73px;
     left: 25px;
@@ -2365,7 +2473,7 @@ a {
     font-size: 21px;
   }
   .breadcrumbs {
-    font-size: 9px;
+    font-size: 12px;
     margin-top: 0;
     max-width: 260px;
   }
@@ -2396,7 +2504,7 @@ a {
   }
   .stage-tools .view-controls button {
     padding: 5px 8px;
-    font-size: 8px;
+    font-size: 12px;
     min-height: 26px;
   }
   .disassembly {
@@ -2421,7 +2529,7 @@ a {
     min-width: 0;
   }
   .disassembly-label span {
-    font-size: 7px;
+    font-size: 12px;
   }
   .phase-labels {
     margin-bottom: 12px;
@@ -2432,9 +2540,6 @@ a {
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .ruler {
-    margin-top: 8px;
-  }
   /* A bottom sheet would swallow a 320px-tall screen whole, so sideways the
      panel goes back to being a rail down the right-hand edge, the same shape
      it has on a desktop, scaled to the width available. */
@@ -2444,7 +2549,6 @@ a {
     max-width: none;
     height: auto;
     border-top: 0;
-    border-left: 1px solid #43464b;
     border-radius: 0;
     padding: 18px calc(20px + var(--safe-r)) calc(18px + var(--safe-b)) 20px;
   }
@@ -2478,8 +2582,7 @@ a {
     height: 18px;
   }
   .disassembly .play span {
-    font-size: 7px;
-    letter-spacing: 0.8px;
+    font-size: 12px;
   }
 }
 /* Below about 760px there is no room for both the title block and the panel:
@@ -2505,185 +2608,6 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
-@media (min-width: 901px) and (max-height: 1000px) {
-  .explorer {
-    padding-top: 16px;
-  }
-  .explore-section {
-    padding-top: 0;
-    padding-bottom: 10px;
-  }
-  .scale-navigation > button {
-    padding-top: 7px;
-    padding-bottom: 7px;
-  }
-  .systems-section {
-    padding-top: 12px;
-    padding-bottom: 10px;
-  }
-}
-
-/* Subsystem menus. Pick a subsystem, then pick the scale you want inside it,
-   rather than tunnelling down one scale at a time. */
-.branch {
-  display: flex;
-  flex-direction: column;
-}
-.branch-head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-align: left;
-  padding: 7px 10px;
-  margin: 0;
-  color: #aeb3ba;
-  border-radius: 6px;
-  cursor: pointer;
-  transition:
-    background 0.14s ease,
-    color 0.14s ease;
-}
-.branch-head > span {
-  font: 600 9.5px monospace;
-  color: color-mix(in srgb, var(--hue) 50%, #5f636b);
-  flex: none;
-}
-.branch-head > svg {
-  color: #969ca5;
-  flex: none;
-}
-.branch-head > div {
-  font-size: 12.5px;
-  font-weight: 550;
-  line-height: 1.25;
-}
-.branch-head small {
-  display: block;
-  font-size: 9.5px;
-  color: #7d828b;
-  margin-top: 2px;
-  font-weight: 400;
-  line-height: 1.25;
-}
-.branch-head > svg:last-child {
-  margin-left: auto;
-  transition: transform 0.16s;
-  color: #767b83;
-}
-.branch.open .branch-head > svg:last-child {
-  transform: rotate(180deg);
-}
-.branch-head:hover {
-  background: #25282d;
-  color: #eceef0;
-}
-.branch.here > .branch-head {
-  background: color-mix(in srgb, var(--hue) 10%, #1f2226);
-  box-shadow: inset 2.5px 0 0 var(--hue);
-  color: #eaf5f7;
-}
-.branch.here .branch-head > span {
-  color: var(--hue);
-}
-.branch-scales {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  margin: 2px 0 5px 9px;
-  padding-left: 12px;
-  border-left: 1px solid color-mix(in srgb, var(--hue) 34%, #33373e);
-}
-.branch-scales button {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  text-align: left;
-  padding: 6px 9px;
-  border-radius: 5px;
-  color: #9ba1a9;
-  cursor: pointer;
-  transition:
-    background 0.14s ease,
-    color 0.14s ease;
-}
-/* Each scale's dot is its own part's colour: in the Motherboard menu the
-   boards are green and the processors blue. */
-.branch-scales button > i {
-  width: 6px;
-  height: 6px;
-  flex: none;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--hue) 62%, #34373c);
-}
-.branch-scales button > div {
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.25;
-}
-.branch-scales small {
-  display: block;
-  font-size: 9px;
-  color: #7a7f87;
-  margin-top: 2px;
-  font-weight: 400;
-  line-height: 1.25;
-}
-.branch-scales button:hover {
-  background: #25282d;
-  color: #eceef0;
-}
-.branch-scales button.active {
-  background: color-mix(in srgb, var(--hue) 14%, #262a30);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hue) 26%, transparent);
-  color: #f1f6f8;
-}
-.branch-scales button.active > i {
-  background: var(--hue);
-  box-shadow: 0 0 7px color-mix(in srgb, var(--hue) 65%, transparent);
-}
-
-/* Nested card dropdowns inside a subsystem menu: the GPU menu holds three
-   whole cards, each with its own chain of scales. */
-.branch-submenus {
-  gap: 2px;
-}
-.branch-scales .submenu-head {
-  width: 100%;
-  color: #b3b8be;
-}
-.branch-scales .submenu-head > div {
-  font-size: 12.5px;
-  font-weight: 600;
-}
-.branch-scales .submenu-head > svg {
-  margin-left: auto;
-  flex: none;
-  color: #7c8188;
-  transition: transform 0.16s;
-}
-.submenu.open .submenu-head > svg {
-  transform: rotate(180deg);
-}
-/* A card's dropdown is marked in its chip maker's colour (NVIDIA, AMD,
-   Intel), as the build workspace marks its options. */
-.branch-scales .submenu-head > i {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  background: color-mix(in srgb, var(--hue) 75%, #34373c);
-}
-.submenu.here .submenu-head > i {
-  background: var(--hue);
-  box-shadow: 0 0 7px color-mix(in srgb, var(--hue) 65%, transparent);
-}
-.submenu-scales {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  margin: 1px 0 4px 11px;
-  padding-left: 11px;
-  border-left: 1px solid color-mix(in srgb, var(--hue) 34%, #33373e);
-}
 
 /* ---------------------------------------------------------------------------
    Touch
@@ -2704,35 +2628,39 @@ a {
     justify-content: center;
   }
   .mobile-close {
-    padding: 10px;
-    margin: -10px;
+    padding: 13px;
+    margin: 0 -10px 0 -4px;
+  }
+  .part-eye,
+  .in-view-row .part-eye {
+    width: 44px;
+    height: 44px;
+  }
+  .product,
+  .steps button,
+  .toggle-all,
+  .in-view-row > button:first-child,
+  .rail-actions button {
+    min-height: 44px;
+  }
+  .steps button {
+    padding: 0 10px;
+  }
+  .components li {
+    min-height: 40px;
+  }
+  /* The switches keep their compact drawing but answer to a full finger
+     target around it. */
+  .components [data-slot='switch'] {
+    position: relative;
+  }
+  .components [data-slot='switch']::after {
+    content: '';
+    position: absolute;
+    inset: -13px -9px;
   }
   .brand {
     min-height: 44px;
-  }
-  .scale-navigation > button,
-  .branch-head {
-    min-height: 46px;
-  }
-  .layer-row {
-    min-height: 44px;
-  }
-  .sublayers > div {
-    min-height: 40px;
-  }
-  .category-visibility {
-    padding: 10px 0;
-    margin: -10px 0;
-  }
-  /* Component switches keep their compact drawing but answer to a full finger
-     target around it. */
-  .sublayers [data-slot='switch'] {
-    position: relative;
-  }
-  .sublayers [data-slot='switch']::after {
-    content: '';
-    position: absolute;
-    inset: -15px -12px;
   }
   .breadcrumbs button {
     padding: 7px 3px;
@@ -2748,26 +2676,19 @@ a {
     min-width: 46px;
     justify-content: center;
   }
-  .section-heading button {
-    min-height: 40px;
-    padding: 0 6px;
-    margin-right: -6px;
-  }
   .has-selection .view-controls button {
     min-height: 34px;
     min-width: 40px;
   }
-  .timeline [data-slot='slider-thumb'] {
-    width: 30px;
-    height: 34px;
+  .timeline [data-slot='slider-thumb']::after {
+    inset: -10px -14px;
   }
   .detail-top button {
     padding: 11px;
     margin: -11px;
   }
   .detail-actions button {
-    padding: 11px 0;
-    margin: -5px 0;
+    min-height: 44px;
   }
   .parent-link button,
   .source-links a {
@@ -2799,14 +2720,15 @@ a {
 }
 .source-links h3 {
   margin: 0;
-  font-size: 12px;
-  color: #cbd2db;
+  font-size: 13px;
+  color: var(--ink);
+  font-weight: 600;
 }
 .source-links p {
   margin: 0 0 4px;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.6;
-  color: #9ca5b2;
+  color: var(--ink-faint);
 }
 
 /*
@@ -2828,11 +2750,11 @@ a {
   gap: 12px;
   width: min(360px, calc(100% - 32px));
   padding: 16px;
-  border: 1px solid #454c5c;
+  border: 1px solid var(--line-strong);
   border-radius: 10px;
-  background: #1c2029;
-  box-shadow: 0 12px 36px #0005;
-  color: #e8ecf2;
+  background: var(--float);
+  box-shadow: var(--float-shadow);
+  color: var(--ink);
   font-size: 13px;
   animation: tip-appear 200ms ease-out;
 }
@@ -2847,7 +2769,7 @@ a {
   display: block;
   margin: 5px 0 10px;
   line-height: 1.5;
-  color: #bbc3cf;
+  color: var(--ink-soft);
 }
 .performance-tip a {
   display: inline-flex;
@@ -2864,10 +2786,10 @@ a {
   width: 32px;
   height: 32px;
   margin: -8px -8px 0 0;
-  border-radius: 5px;
+  border-radius: 6px;
 }
 .performance-tip > button:hover {
-  background: #343b49;
+  background: var(--lifted);
 }
 @keyframes tip-appear {
   from {
@@ -2921,9 +2843,9 @@ a {
     text-overflow: ellipsis;
   }
   .brand {
-    gap: 0;
+    gap: 4px;
   }
-  .brand > span:last-child {
+  .brand-name {
     display: none;
   }
   .byline > svg {
@@ -2948,128 +2870,6 @@ a {
   }
 }
 
-/* Comparison entry point. The workbench itself is styled in comparison.css.
-   Each entry carries its own soft tint, --tint, mixed into a dark ground. */
-.compare-button {
-  --tint: var(--accent-violet);
-  display: flex;
-  align-items: center;
-  width: 100%;
-  min-height: 38px;
-  justify-content: flex-start;
-  gap: 10px;
-  margin: 0;
-  padding: 6px 10px;
-  color: color-mix(in srgb, var(--tint) 14%, #e4e7ea);
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--tint) 13%, #17191c) 0%,
-    color-mix(in srgb, var(--tint) 8%, #131517) 100%
-  );
-  border: 1px solid color-mix(in srgb, var(--tint) 42%, #2b2f35);
-  border-radius: 7px;
-  text-align: left;
-  transition:
-    background 0.15s ease,
-    border-color 0.15s ease;
-}
-.compare-button:hover {
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--tint) 19%, #191b1e) 0%,
-    color-mix(in srgb, var(--tint) 12%, #141618) 100%
-  );
-  border-color: color-mix(in srgb, var(--tint) 68%, #2b2f35);
-}
-.compare-button > svg:first-child {
-  color: var(--tint);
-}
-.compare-button > svg:last-child {
-  margin-left: auto;
-  color: color-mix(in srgb, var(--tint) 55%, #6c7078);
-  transition: transform 0.15s ease;
-}
-.compare-button:hover > svg:last-child {
-  transform: translateX(2px);
-}
-.compare-button > span {
-  min-width: 0;
-}
-.compare-button strong {
-  display: block;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-/* System roots are separate machines; their subsystem menus follow selection. */
-.system-picker {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4px;
-  margin: 0 0 8px;
-  padding: 4px;
-  background: #111315;
-  border: 1px solid #2b2f35;
-  border-radius: 8px;
-  box-shadow: inset 0 1px 2px #0009;
-}
-.system-picker button {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 2px;
-  min-width: 0;
-  padding: 6px 7px;
-  border: 1px solid transparent;
-  border-radius: 5px;
-  text-align: left;
-  color: #8f959e;
-  transition:
-    background 0.14s ease,
-    border-color 0.14s ease,
-    color 0.14s ease;
-}
-.system-picker button:hover {
-  background: #1a1d21;
-  color: #dbe0e5;
-}
-.system-picker button[aria-pressed='true'] {
-  border-color: #63b0be6b;
-  background: linear-gradient(180deg, #242b32 0%, #1c2228 100%);
-  box-shadow:
-    0 2px 6px #0006,
-    inset 0 1px 0 #ffffff12;
-  color: #f3f7f9;
-}
-.system-picker-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  margin-bottom: 1px;
-}
-.system-picker-head > svg {
-  color: #7c828c;
-  flex-shrink: 0;
-  transition: color 0.14s ease;
-}
-.system-picker button[aria-pressed='true'] .system-picker-head > svg {
-  color: var(--accent-bright);
-}
-.system-picker button > strong {
-  display: block;
-  width: 100%;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: -0.15px;
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
 @media (max-width: 700px) {
   .stage-meta {
     flex-wrap: wrap;
@@ -3083,12 +2883,277 @@ a {
   }
 }
 
-/* Build your own PC: the entry under Compare. The workspace it opens has
-   its own sheet, build.css. */
-.build-button {
-  --tint: #e0a865;
-  margin-top: 6px;
+/* ---------------------------------------------------------------------------
+   Feedback dialog. It borrows the About dialog's panel and type, and adds
+   the form. Every button carries horizontal padding rather than a fixed
+   width, so a label never overflows its box.
+--------------------------------------------------------------------------- */
+.feedback-dialog[data-slot='dialog-content'] {
+  width: 560px;
 }
-.build-button + .scale-navigation {
-  margin-top: 10px;
+.feedback-form {
+  display: grid;
+  gap: 14px;
+}
+.feedback-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink);
+}
+.feedback-form label > span small {
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 400;
+  margin-left: 4px;
+}
+.feedback-form input:not([type='radio']),
+.feedback-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: var(--raised);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.feedback-form textarea {
+  resize: vertical;
+  min-height: 110px;
+  line-height: 1.5;
+}
+.feedback-form input:focus-visible,
+.feedback-form textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+  border-color: transparent;
+}
+.feedback-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.feedback-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.feedback-kinds legend {
+  font-size: 13px;
+  color: var(--ink);
+  margin-bottom: 7px;
+  padding: 0;
+}
+.feedback-form .feedback-kinds label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--raised);
+  cursor: pointer;
+  font-size: 13px;
+}
+.feedback-kinds label:has(input:checked) {
+  background: var(--lifted);
+  color: var(--ink);
+  font-weight: 600;
+}
+.feedback-kinds label:has(input:focus-visible) {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
+}
+.feedback-kinds input {
+  accent-color: var(--accent);
+  margin: 0;
+}
+.feedback-count {
+  justify-self: end;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.feedback-trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.feedback-dialog p.feedback-note {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.feedback-dialog p.feedback-error {
+  font-size: 13px;
+  line-height: 1.5;
+  color: light-dark(var(--light-red), #ffb4a8);
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: light-dark(var(--light-panel), #3a1f1c);
+}
+.feedback-submit {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 18px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: light-dark(#fff, #0b1416);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.feedback-submit:hover {
+  background: var(--accent-bright);
+}
+.feedback-submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+.feedback-back {
+  justify-self: start;
+  padding: 6px 2px;
+  font-size: 13px;
+  color: var(--accent-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.feedback-done {
+  display: grid;
+  gap: 14px;
+}
+.feedback-done output {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.feedback-spin {
+  animation: feedback-spin 0.8s linear infinite;
+}
+@keyframes feedback-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feedback-spin {
+    animation: none;
+  }
+}
+@media (max-width: 600px) {
+  .feedback-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Header chips at narrower widths. Feedback always keeps a label (a phone
+   is where a mistake is most often spotted), shortened only on phones. The
+   other chips give up their labels first, then the GitHub byline gives up
+   its words. */
+.info-button.chip {
+  color: var(--ink);
+}
+@media (max-width: 900px) {
+  /* The long Feedback label needs the room: the byline becomes just the
+     GitHub mark, in a chip of its own. The words stay in the accessibility
+     tree, so the link keeps its name. */
+  .byline {
+    justify-self: start;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+  .byline > svg {
+    display: block;
+    width: 15px;
+    height: 15px;
+  }
+  .byline-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+/* The full label on wide screens, a short one on phones. */
+.feedback-button .label-short {
+  display: none;
+}
+@media (max-width: 1100px) {
+  .info-button.chip {
+    width: 34px;
+    padding: 0;
+  }
+  .info-button.chip > span {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .header-actions {
+    gap: 6px;
+  }
+  .feedback-button.chip {
+    padding: 0 10px;
+    gap: 6px;
+  }
+  /* Beside the bare layers and search icons, a boxed About reads heavier
+     than the Feedback chip it sits next to. */
+  .info-button.chip {
+    background: none;
+    border-color: transparent;
+  }
+  .feedback-button .label-full {
+    display: none;
+  }
+  .feedback-button .label-short {
+    display: inline;
+  }
+}
+@media (max-width: 420px) {
+  /* Give the theme action and navigation their full tap targets. */
+  .topbar {
+    grid-template-columns: auto 1fr;
+  }
+  .brand {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .brand-mark:has(.santa-hat) {
+    --mark: 23px;
+  }
+  .byline {
+    display: none;
+  }
+}
+@media (max-width: 359px) {
+  .header-actions {
+    gap: 4px;
+  }
+  .feedback-button.chip {
+    padding: 0 9px;
+  }
+  .search-button,
+  .mobile-layers,
+  .info-button.chip {
+    min-width: 36px;
+  }
+}
+.feedback-message {
+  display: grid;
+  gap: 4px;
 }

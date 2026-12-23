@@ -6,6 +6,7 @@ import { byId, isLevelRoot, manifest } from '../lib/manifest.ts';
 import { resolvePick, resolvePickNear } from '../lib/picking.ts';
 import { accelerateRaycasts } from '../lib/raycast-acceleration.ts';
 import { levelIds } from '../lib/levels.ts';
+import { componentsIn } from '../lib/part-menu.ts';
 import { keyCenter } from '../lib/memory-module.ts';
 import { hardwareInventory, type Vec3 } from '../lib/layout.ts';
 import { isShared, roundedBox } from '../lib/geometry-cache.ts';
@@ -940,4 +941,15 @@ await test('parts drawn as instances stay pickable after the layout moves them',
   // Restore, so later tests see the model as they found it.
   for (const p of pieces) p.object.position.copy(p.base);
   sync();
+});
+
+void test('the parts list offers to hide exactly what each scale draws', () => {
+  for (const [level, model] of models)
+    assert.deepEqual(
+      componentsIn(level)
+        .map((c) => c.id)
+        .toSorted(),
+      [...new Set(model.pieces.map((p) => p.concept))].toSorted(),
+      level,
+    );
 });

@@ -20,7 +20,7 @@ import type { LevelId } from '@/lib/levels';
 import type { ReactNode } from 'react';
 
 const views = ['perspective', 'top', 'front', 'back'] as const;
-const viewLabels = ['3D', 'TOP', 'FRONT', 'BACK'];
+const viewLabels = ['3D', 'Top', 'Front', 'Back'];
 
 type Props = {
   children?: ReactNode;

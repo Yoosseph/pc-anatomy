@@ -32,6 +32,8 @@ try {
     page
       .getByRole('button', { name, exact: true })
       .evaluate((el) => el.click());
+  const press = (selector) =>
+    page.locator(selector).evaluate((el) => el.click());
   const check = async (name, run) => {
     try {
       await run();
@@ -118,7 +120,7 @@ try {
   await check('Comparison cancels an interrupted explorer dive', async () => {
     await page.goto(`${base}/?scale=pc&part=cpucooler`);
     await page.locator('.open-component').evaluate((el) => el.click());
-    await click('Compare components');
+    await press('.compare-button');
     await click('Back to explorer');
     await page
       .getByRole('heading', { name: 'Processor cooler', exact: true })
@@ -129,7 +131,7 @@ try {
     'Pending edits do not overwrite Back and survive Forward',
     async () => {
       await page.goto(`${base}/?scale=pc`);
-      await click('Build your own PC');
+      await press('.build-button');
       const slot = page.locator('.build-slot').filter({
         has: page.locator('.build-slot-label', { hasText: 'Graphics card' }),
       });
@@ -182,7 +184,7 @@ try {
   await check('Comparison stops the hidden explorer playback', async () => {
     await page.goto(`${base}/?scale=sm`);
     await click('Take it apart automatically');
-    await click('Compare components');
+    await press('.compare-button');
     await page.waitForTimeout(300);
     await click('Back to explorer');
     assert.equal(

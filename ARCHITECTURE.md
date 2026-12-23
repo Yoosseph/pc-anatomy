@@ -161,6 +161,7 @@ npm run format    # oxfmt
 npm test          # node --experimental-strip-types --test tests/*.test.ts
 npm run build     # tsc --noEmit && vite build
 npm run size      # after a build: eager scripts under budget, no three.js in them
+npm run test:e2e  # after a build: Playwright tests of the feedback form, desktop and phone
 npm start         # preview the production build
 ```
 
@@ -305,6 +306,7 @@ subsystems stop touching.
 
 | Path | Responsibility |
 | --- | --- |
+| `lib/part-menu.ts` | What the parts list shows: each row's products and their steps, the part a build has fitted there, the system its eye hides, and the components a scale draws. |
 | `lib/levels.ts` | The scale tree: parents, kind, phases, spread, menu grouping. Also `levelPath`, `branchRoot`, `submenuRoot`, `branches`, `menuRoot`. The boards and supplies a build can fit instead of the tower's are declared through `otherBoard` and `otherSupply`, which hold what they share. |
 | `lib/concept.ts` | The `Concept` shape, the eight categories and the model's tints for them, the three accuracy strings, and the `concept()` factory. |
 | `lib/concepts/*.ts` | The written catalogue, one file per subsystem. Ids are global. |
@@ -351,11 +353,12 @@ subsystems stop touching.
 | `app/use-disassembly-playback.ts` | Shared request-animation-frame playback for explorer and comparison disassembly controls. |
 | `app/build-workspace.tsx`, `build.css` | The build workspace: the parts list on one side, the verdict, the rated power and the cited checks on the other, the tower between them, either side folding to a rail, and on a phone the parts and checks as tabs under the tower. Loaded on its own, after the explorer has drawn. |
 | `app/use-build-workspace.ts`, `use-tower-build.ts` | What the workspace adds to the explorer: the tower a frame behind the chosen build, so a choice paints before the rebuild runs, and the link between a slot and the tower piece it fills. |
-| `app/topbar.tsx`, `scale-nav.tsx`, `systems-list.tsx`, `stage-heading.tsx`, `stage-tools.tsx`, `disassembly.tsx`, `search-dialog.tsx`, `detail-panel.tsx`, `about-dialog.tsx` | One panel each. |
+| `app/topbar.tsx`, `parts-list.tsx`, `stage-heading.tsx`, `stage-tools.tsx`, `disassembly.tsx`, `search-dialog.tsx`, `detail-panel.tsx`, `about-dialog.tsx`, `feedback-dialog.tsx` | One panel each. |
+| `app/feedback.ts`, `api/contact.ts` | The feedback form. `feedback.ts` holds the form's rules without React (limits, payload, what each response means); `api/contact.ts` is the only server code, a Vercel Function that validates a message and emails it through Resend. It reads its key and inbox from environment variables and imports nothing from the project, so the two files each keep a copy of the limits and `tests/feedback.test.ts` checks they agree. |
 | `app/viewer.tsx` | The React ↔ three.js bridge: lazy scene load, the loading line, hover label, names on the laid-out parts, error state. |
 | `app/links.ts` | Destinations used by more than one panel. |
 | `app/globals.css`, `app/workbench.css` | The visual direction, desktop through phone. |
-| `tests/*.test.ts` | 176 tests: catalogue integrity, layout, picking, geometry presence, airflow, power flow, the case, the memory dive, comparison catalogue/state/framing behaviour, the part colours, build-workspace checks and every board, card, cooler, module count, drive and supply in the tower, and links, taps, labels, resource disposal and the engine staying out of the initial download. |
+| `tests/*.test.ts` | 210 tests: catalogue integrity, layout, picking, geometry presence, airflow, power flow, the case, the memory dive, comparison catalogue/state/framing behaviour, the part colours, build-workspace checks and every board, card, cooler, module count, drive and supply in the tower, links, taps, labels, resource disposal and the engine staying out of the initial download, and the feedback function and form. |
 | `scripts/generate-icons.mjs` | Rasterises `public/favicon.svg` into PNG and ICO variants. Uses Playwright and Edge. |
 | `scripts/generate-reference-index.mjs` | Regenerates `docs/component-references.md` from the catalogue. Run it after changing citations. |
 | `scripts/generate-sitemap.mjs`, `sitemap-urls.ts` | Regenerates `public/sitemap.xml`: the site, the guide, every scale and every part, in the link format the explorer reads. Run it after adding scales or parts; a test fails when it falls behind. |
@@ -490,8 +493,8 @@ zero, heaped at the origin.
 
 `app/page.tsx` is composition and nothing else: it renders the panels in order
 and wires them to `useExplorer`. It holds only the state no panel owns — whether
-the comparison workbench is open, whether the search palette and about dialog
-are open, and the part count the viewer reports. Whether the build workspace is
+the comparison workbench is open, whether the search palette, about dialog
+and feedback form are open, and the part count the viewer reports. Whether the build workspace is
 open is explorer state (`workspace`), because it is part of the address and
 the back button leaves it.
 
@@ -499,10 +502,21 @@ the back button leaves it.
 as named moves rather than state patches. A panel calls `navigate`, `dive`,
 `toggleCategory`, `isolate` or `hide`; it never assembles an `ExplorerState`
 itself. State that only one panel cares about lives in that panel — which system
-is unfolded is inside `systems-list.tsx`, whether the window is fullscreen is
+is unfolded is inside `parts-list.tsx`, whether the window is fullscreen is
 inside `stage-tools.tsx`.
 
 These interaction decisions are settled, and re-opening them has been tried:
+
+- **One list of parts, and an eye only hides what it names.** The rail used to
+  list the subsystems twice, once to open and once to hide. `lib/part-menu.ts`
+  joins them: a row's eye toggles the system of the component that opens into
+  it. A part built into another assembly, as the memory is into the
+  motherboard, has a dimmed eye and leaves with its board. The rows have eyes
+  only on a whole machine. Inside a part the same systems mean different
+  things ("Board" is then the card's own), so the open product lists them
+  under **Showing** instead, limited to what that scale draws.
+  `tests/models.test.ts` holds that list to the geometry. The rows name what
+  the current build has fitted.
 
 - **The dive is a zoom, not a scene change.** Clicking an explorable component
   scales the rest of the stage away while the camera closes on it, then swaps in
@@ -546,16 +560,28 @@ These interaction decisions are settled, and re-opening them has been tried:
   until Reset, so returning to the tower having asked for air does not switch
   it off again. The switch is absent where there are no fans, and airflow
   follows the Cooling category — hide the fans and the arrows go with them.
+- **One theme, on every page.** Everything around the stage sits on one
+  surface, `--panel`, so the 3D view is the only dark ground. A control is a
+  filled `--raised` shape with no outline, `--lifted` when pointed at or
+  chosen; anything floating is `--float`. There is one typeface, no
+  capitals for labels and nothing under 12px. Colour is spent on three
+  things: a part's icon, what is selected, and a result that needs reading
+  (fits, conflicts). The Auto key is the only solid accent in the explorer, and Build a PC and
+  Compare are the only tinted buttons. A product's small tag in the parts
+  list takes its maker's colour.
+  The tokens are at the top of `workbench.css`; use them rather than a new
+  grey.
+- **The frame is one piece.** The header, rail, part card and bottom bar have
+  no borders between them. `.stage-frame` paints the surface around the stage
+  and rounds its corners; a layout that moves the stage sets the `--well-*`
+  lengths. Do not draw a line where two panels meet.
 - **One colour per kind of part, on every page.** Boards are green,
   processors blue, graphics violet, memory lime, storage amber, cooling cyan,
   power orange, displays pink and the chassis steel; a whole machine takes the
-  site's accent. The scale menus (each menu's icon tile, each scale's dot),
-  the visible systems, the detail panel, search, the breadcrumbs, the
+  site's accent. The parts list, the detail panel, search, the
   comparison picker and the build workspace's slots all use the same one, so a
-  part is recognisable by colour before its name is read. A card's dropdown is
-  marked in its chip maker's colour instead (NVIDIA, AMD, Intel), as the
-  build workspace marks its options. `lib/palette.ts` says which colour a
-  scale, system or category takes and sets `--hue` on the element; the
+  part is recognisable by colour before its name is read. `lib/palette.ts`
+  says which colour a scale, system or category takes and sets `--hue` on the element; the
   stylesheets colour from `var(--hue)`, mixing it with `color-mix()` for
   tints and borders. The interface's colours are not the model's: the 3D
   pieces keep the quieter tints in `concept.ts`, which are tuned to sit under
@@ -818,8 +844,8 @@ Five integration points, and the tests check both directions of the link:
 3. Add its written catalogue under `lib/concepts/`.
 4. Put `open: '<new-level-id>'` on the concept one scale up that leads into it.
    A complete alternative the machine does not carry sets `alternative: true`
-   instead and is reached from its subsystem menu; `submenu` gives it a dropdown
-   of its own inside that menu.
+   instead and is reached from its row in the parts list; `submenu` makes it a
+   product of its own there.
 5. Export and compose the new concepts in `lib/manifest.ts`.
 
 The scale tree drives navigation, breadcrumbs, lighting, the disassembly
@@ -853,7 +879,8 @@ the model has. 368 concepts are physical, 225 are logical diagrams.
 
 ## Tests
 
-176 tests, all through Node's built-in runner.
+210 tests, all through Node's built-in runner, plus Playwright tests of the
+feedback form in `e2e/` (`npm run test:e2e`, not part of CI).
 
 `tests/model-resources.test.ts` covers line and instance resource disposal,
 deduplication of owned textures, and preservation of shared resources.
@@ -887,6 +914,10 @@ with Node.js 24, the version Vercel deploys with.
   processor together carry the whole board scale. Also checks pose-cache invalidation,
   unchanged instance-buffer versions, dive restoration, and precise picking
   equivalence with and without geometry bounding boxes.
+- `tests/feedback.test.ts` (27) — the feedback function's validation, the
+  email it builds (labels, tags, one-line subject, escaped HTML), every status
+  it answers, the per-address limiter, how the form reads each response, and
+  that the form and the function agree on their limits.
 - `tests/stage-loop.test.ts` (3) — idle sleep, animation continuation, wake-up
   coalescing, disposal (including late callbacks), and hidden/collapsed rotor behavior.
 - `tests/gpus.test.ts` (11) — the five-card menu structure and the six boards
@@ -985,8 +1016,8 @@ If you automate a browser against this app:
   `data-explode`, `data-draw-calls` and `data-triangles` for assertions. Under
   software rendering they lag several seconds behind a level change — wait for
   them, do not poll tightly.
-- There is no URL routing. Drive navigation by clicking `button.branch-head`,
-  then the entry in `.branch-scales`.
+- Drive navigation with `?scale=`, or by clicking `button.part-head`, then a
+  `.product` or one of its `.steps`.
 
 For UI work that is meant to change nothing visible, the strongest check is to
 render the old and new trees and diff the markup: transpile with TypeScript's

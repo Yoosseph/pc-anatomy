@@ -14,9 +14,9 @@ import {
   levelPath,
   levels,
   menuRoot,
-  submenuRoot,
   type LevelId,
 } from '@/lib/levels';
+import type { MenuId } from '@/lib/part-menu';
 import { searchToPlace, type Place } from '@/lib/deep-link';
 import {
   defaultBuild,
@@ -49,15 +49,10 @@ export function useExplorer() {
   );
   const [layers, setLayers] = useState(false);
   const [hiddenMenuOpen, setHiddenMenuOpen] = useState(false);
-  // The subsystem whose menu is open. Follows wherever you are unless you
-  // deliberately open another one.
-  const [openMenu, setOpenMenu] = useState<LevelId | null>(null);
-  // The card dropdown open inside the GPU menu. `null` follows wherever you
-  // are; `'none'` means you deliberately folded it away.
-  const [openSubmenu, setOpenSubmenu] = useState<LevelId | 'none' | null>(null);
+  // The row open in the parts list. `null` follows wherever you are; `'none'`
+  // means you deliberately folded it away.
+  const [openMenu, setOpenMenu] = useState<MenuId | null>(null);
   const shownMenu = openMenu ?? menuRoot(state.level);
-  const shownSubmenu =
-    openSubmenu === 'none' ? null : (openSubmenu ?? submenuRoot(state.level));
   // While a dive is in flight the selection exists only to aim the camera at
   // the part being opened. Showing its panel would flash the outer component's
   // description, and its "Take apart" button, for a few hundred milliseconds
@@ -94,7 +89,6 @@ export function useExplorer() {
       stopDisassembly();
       setHiddenMenuOpen(false);
       setOpenMenu(menuRoot(level));
-      setOpenSubmenu(null);
       setState((s) => ({
         ...s,
         level,
@@ -120,7 +114,6 @@ export function useExplorer() {
       stopDisassembly();
       setHiddenMenuOpen(false);
       setOpenMenu(null);
-      setOpenSubmenu(null);
       setState((s) => placeState(s, place));
       setLayers(false);
     },
@@ -133,7 +126,6 @@ export function useExplorer() {
     stopDisassembly();
     setHiddenMenuOpen(false);
     setOpenMenu(null);
-    setOpenSubmenu(null);
     setState((s) => ({
       ...initialState,
       level: systemRoot(s.level),
@@ -189,7 +181,6 @@ export function useExplorer() {
     if (!arrivedLevel) return;
     setHiddenMenuOpen(false);
     setOpenMenu(menuRoot(arrivedLevel));
-    setOpenSubmenu(null);
     setState((s) => {
       const target = s.diveInto ? opensTo(s.diveInto, s.build, s.level) : null;
       if (!target || target !== arrivedLevel) return s;
@@ -230,7 +221,6 @@ export function useExplorer() {
       stopDisassembly();
       setHiddenMenuOpen(false);
       setOpenMenu(menuRoot(byId[id].level));
-      setOpenSubmenu(null);
       setState((s) => selectSearch(s, id));
       setLayers(false);
     },
@@ -357,7 +347,6 @@ export function useExplorer() {
   /** Back to the explorer, on the tower as the build left it. */
   const closeBuild = useCallback(() => {
     setOpenMenu(menuRoot('pc'));
-    setOpenSubmenu(null);
     setState((s) => ({
       ...s,
       workspace: 'explorer',
@@ -443,8 +432,6 @@ export function useExplorer() {
     setHiddenMenuOpen,
     shownMenu,
     showMenu: setOpenMenu,
-    shownSubmenu,
-    showSubmenu: setOpenSubmenu,
     navigate,
     goTo,
     reset,

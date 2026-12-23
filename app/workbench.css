@@ -265,13 +265,31 @@ a {
   display: block;
   flex: none;
 }
+/* The mark and its hat are drawn as one piece, all in proportion to
+   `--mark`: the brim is a little wider than the square and sits over its top
+   edge, and the padding is the hat's height above it. */
+.brand-mark:has(.santa-hat) {
+  --mark: 32px;
+  padding-top: calc(var(--mark) * 0.8);
+}
+.brand-mark:has(.santa-hat) > :first-child {
+  width: var(--mark);
+  height: var(--mark);
+}
+.brand-mark:has(.santa-hat) .brand-icon > svg {
+  width: 60%;
+  height: 60%;
+  margin-top: 16%;
+}
+[data-theme='light'] .brand-mark:has(.santa-hat) .brand-icon > svg {
+  margin: 0 0 16%;
+}
 .santa-hat {
   position: absolute;
-  top: -11px;
-  left: -10px;
-  width: 30px;
-  height: 25px;
-  transform: rotate(-20deg);
+  top: calc(var(--mark) * -0.15);
+  left: calc(var(--mark) * -0.3);
+  width: calc(var(--mark) * 1.6);
+  height: calc(var(--mark) * 1.2);
   pointer-events: none;
 }
 .brand-icon {
@@ -2028,11 +2046,8 @@ button.part-eye:hover {
     height: 32px;
     width: 32px;
   }
-  .santa-hat {
-    top: -7px;
-    left: -9px;
-    width: 25px;
-    height: 21px;
+  .brand-mark:has(.santa-hat) {
+    --mark: 29px;
   }
   .search-button {
     height: 34px;
@@ -2391,6 +2406,9 @@ button.part-eye:hover {
   }
 }
 @media (max-height: 500px) and (orientation: landscape) {
+  .brand-mark:has(.santa-hat) {
+    --mark: 24px;
+  }
   .workbench {
     --well-top: 53px;
     --well-right: 0px;
@@ -3098,6 +3116,9 @@ button.part-eye:hover {
   .brand {
     flex-direction: column;
     gap: 2px;
+  }
+  .brand-mark:has(.santa-hat) {
+    --mark: 23px;
   }
   .byline {
     display: none;

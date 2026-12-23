@@ -59,8 +59,8 @@
   color: var(--accent-bright);
 }
 .comparison-brand .brand-mark > svg:first-child {
-  width: 36px;
-  height: 36px;
+  width: var(--mark, 36px);
+  height: var(--mark, 36px);
   padding: 7px;
   color: light-dark(#fff, #191a1c);
   background: linear-gradient(
@@ -752,8 +752,8 @@
     gap: 8px;
   }
   .comparison-brand .brand-mark > svg:first-child {
-    width: 31px;
-    height: 31px;
+    width: var(--mark, 31px);
+    height: var(--mark, 31px);
   }
   .comparison-brand strong {
     font-size: 14px;

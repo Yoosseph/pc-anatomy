@@ -14,7 +14,7 @@
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#101214" />
+    <meta name="theme-color" content="#181a1c" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="PC Anatomy" />
@@ -39,8 +39,8 @@
       :root {
         color-scheme: dark;
         font-family: 'Segoe UI', system-ui, sans-serif;
-        color: light-dark(var(--light-ink), #e4e7e9);
-        background: light-dark(#fff, #101214);
+        color: light-dark(var(--light-ink), #eceef0);
+        background: light-dark(var(--light-panel), #181a1c);
       }
       * {
         box-sizing: border-box;
@@ -67,7 +67,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        border-bottom: 1px solid light-dark(var(--light-border), #30363b);
+        border-bottom: 1px solid light-dark(var(--light-border), #2a2d31);
       }
       .brand {
         display: flex;
@@ -85,15 +85,14 @@
         padding-top: 70px;
       }
       .eyebrow {
-        color: light-dark(var(--light-blue), #a1d9e2);
-        font-size: 12px;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
+        color: light-dark(var(--light-muted), #8f949c);
+        font-size: 14px;
       }
       h1 {
-        font-size: clamp(36px, 6vw, 64px);
-        letter-spacing: -0.045em;
-        line-height: 1.07;
+        font-size: clamp(32px, 5vw, 48px);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
         max-width: 800px;
         margin: 20px 0;
       }
@@ -101,14 +100,14 @@
         max-width: 700px;
         font-size: 19px;
         line-height: 1.7;
-        color: light-dark(var(--light-secondary), #b8c2c8);
+        color: light-dark(var(--light-secondary), #b6bac1);
       }
       .cta {
         display: inline-block;
         margin: 12px 0 30px;
         padding: 14px 22px;
-        color: light-dark(#fff, #11191c);
-        background: light-dark(var(--light-blue), #a1d9e2);
+        color: light-dark(#fff, #121417);
+        background: light-dark(var(--light-teal), #a1d9e2);
         border-radius: 8px;
         text-decoration: none;
         font-weight: 650;
@@ -119,12 +118,12 @@
       figure img {
         display: block;
         width: 100%;
-        border: 1px solid light-dark(var(--light-border), #30363b);
+        border: 1px solid light-dark(var(--light-border), #2a2d31);
         border-radius: 12px;
         height: auto;
       }
       figcaption {
-        color: light-dark(var(--light-secondary), #8e9da5);
+        color: light-dark(var(--light-secondary), #8f949c);
         font-size: 13px;
         line-height: 1.6;
         margin-top: 12px;
@@ -134,7 +133,7 @@
         flex-wrap: wrap;
         gap: 12px 22px;
         padding: 22px 0;
-        border-block: 1px solid light-dark(var(--light-border), #30363b);
+        border-block: 1px solid light-dark(var(--light-border), #2a2d31);
       }
       .components {
         display: grid;
@@ -151,28 +150,26 @@
         letter-spacing: -0.025em;
       }
       h2 span {
-        color: light-dark(var(--light-blue), #a1d9e2);
-        font:
-          12px ui-monospace,
-          monospace;
-        margin-right: 14px;
+        margin-right: 12px;
+        color: light-dark(var(--light-muted), #8f949c);
+        font-weight: 400;
       }
       p,
       li {
-        color: light-dark(var(--light-secondary), #b8c2c8);
+        color: light-dark(var(--light-secondary), #b6bac1);
         line-height: 1.8;
       }
       strong {
-        color: light-dark(var(--light-ink), #e4e7e9);
+        color: light-dark(var(--light-ink), #eceef0);
       }
       .how {
-        border-top: 1px solid light-dark(var(--light-border), #30363b);
+        border-top: 1px solid light-dark(var(--light-border), #2a2d31);
       }
       .how p {
         max-width: 780px;
       }
       footer {
-        border-top: 1px solid light-dark(var(--light-border), #30363b);
+        border-top: 1px solid light-dark(var(--light-border), #2a2d31);
         font-size: 13px;
         padding-bottom: 40px;
       }

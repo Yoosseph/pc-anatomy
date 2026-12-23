@@ -39,6 +39,20 @@ html[data-theme='light'] {
   --brand-asrock: light-dark(var(--light-ink), #c9d0d8);
   --muted: light-dark(var(--light-panel), #232427);
   --muted-foreground: light-dark(var(--light-secondary), #b3b5ba);
+  /* The interface's surfaces, the same on every page. The stage is the only
+     dark ground; everything around it is `--panel`. A control is a filled
+     `--raised` shape with no outline, anything floating is `--float`, and
+     what is chosen or pointed at is `--lifted`. */
+  --panel: light-dark(var(--light-panel), #181a1c);
+  --raised: light-dark(var(--light-surface), #25282c);
+  --lifted: light-dark(var(--light-hover), #30343a);
+  --float: light-dark(var(--light-panel), #222529);
+  --float-shadow: 0 14px 34px light-dark(#192c3a33, #0009);
+  --line: light-dark(var(--light-border), #2a2d31);
+  --line-strong: light-dark(var(--light-border), #3a3e44);
+  --ink: light-dark(var(--light-ink), #eceef0);
+  --ink-soft: light-dark(var(--light-secondary), #b6bac1);
+  --ink-faint: light-dark(var(--light-muted), #8f949c);
   --rail: 300px;
   --inspect: 330px;
   /* The notch, the rounded corners and the home indicator, as four lengths.
@@ -56,39 +70,26 @@ html[data-theme='light'] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  height: 34px;
-  padding: 0 12px;
-  border-radius: 6px;
-  border: 1px solid light-dark(var(--light-border), #3d424b);
-  background: light-dark(var(--light-panel), #1b1d22);
-  color: light-dark(var(--light-ink), #dde1e6);
-  font-size: 12.5px;
+  gap: 8px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--ink);
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.2px;
   white-space: nowrap;
-  transition:
-    background 0.15s ease,
-    border-color 0.15s ease,
-    color 0.15s ease;
+  transition: background 0.15s ease;
 }
 .chip:hover {
-  background: light-dark(var(--light-hover), #23262c);
-  border-color: light-dark(var(--light-border), #50565f);
-  color: light-dark(var(--light-ink), #fff);
+  background: var(--lifted);
+  color: var(--ink);
 }
 .chip svg {
   flex: none;
 }
-.chip-accent {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: light-dark(#fff, #0b1416);
-}
-.chip-accent:hover {
-  background: var(--accent-bright);
-  border-color: var(--accent-bright);
-  color: light-dark(#fff, #0b1416);
+.chip-accent > svg {
+  color: var(--accent-bright);
 }
 .chip:focus-visible {
   outline: 2px solid var(--accent-bright);
@@ -226,16 +227,15 @@ a {
   justify-content: space-between;
   padding: 0 28px;
   z-index: 15;
-  background: light-dark(var(--light-surface), #0d0e0e);
-  border-bottom: 1px solid light-dark(var(--light-border), #26272a);
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
 }
 .brand {
   display: flex;
   align-items: center;
   gap: 12px;
   text-align: left;
-  font-size: 19px;
-  letter-spacing: 0.4px;
+  font-size: 18px;
   font-weight: 700;
 }
 .brand-icon {
@@ -249,7 +249,7 @@ a {
     var(--accent-violet)
   );
   color: light-dark(#fff, #191a1c);
-  border-radius: 7px;
+  border-radius: 8px;
 }
 .brand-copy {
   display: grid;
@@ -260,10 +260,13 @@ a {
   display: flex;
   align-items: center;
   gap: 4px;
-  font: 600 11px/1.2 'Segoe UI', sans-serif;
-  color: var(--accent-bright);
+  font: 500 12px/1.2 'Segoe UI', sans-serif;
+  color: var(--ink-faint);
   letter-spacing: normal;
   white-space: nowrap;
+}
+.brand:hover .theme-action {
+  color: var(--ink);
 }
 [data-theme='light'] .brand-icon {
   transform: rotate(180deg);
@@ -273,90 +276,53 @@ a {
     transition: transform 320ms ease-in-out;
   }
 }
-.brand small {
-  display: block;
-  letter-spacing: 1.7px;
-  font: 9px monospace;
-  color: light-dark(var(--light-muted), #8d9097);
-  margin-top: 3px;
-}
-.header-specimen {
-  font: 11px monospace;
-  letter-spacing: 1px;
-  color: light-dark(var(--light-secondary), #bbbdc1);
-  display: flex;
-  align-items: center;
-  gap: 13px;
-}
-.header-specimen > span:not(.live-dot) {
-  color: light-dark(var(--light-muted), #505358);
-}
-.live-dot {
-  display: inline-block;
-  flex-shrink: 0;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--accent);
-}
 .header-actions {
   justify-self: end;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 8px;
 }
 /* A centered, readable authorship link at every screen size. */
 .byline {
   justify-self: center;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   min-height: 30px;
   padding: 0 10px;
-  border-radius: 4px;
-  color: light-dark(var(--light-ink), #bdc3cc);
-  font-size: 11.5px;
+  border-radius: 8px;
+  color: var(--ink-faint);
+  font-size: 12.5px;
   white-space: nowrap;
-  background: light-dark(var(--light-panel), #1b1d22);
-  border: 1px solid light-dark(var(--light-border), #363b47);
-  letter-spacing: 0.2px;
-  transition:
-    color 0.15s ease,
-    background 0.15s ease;
+  transition: background 0.15s ease;
 }
 .byline strong {
-  color: var(--accent-bright);
+  color: var(--ink);
   font-weight: 600;
 }
 .byline:hover {
-  color: light-dark(var(--light-ink), #d6d9dd);
-  background: light-dark(var(--light-panel), #191a1c);
-}
-.byline:hover strong {
-  color: var(--accent-bright);
+  background: var(--raised);
+  color: var(--ink-soft);
 }
 .search-button {
-  height: 36px;
   display: flex;
   align-items: center;
   gap: 9px;
-  border: 1px solid light-dark(var(--light-border), #404246);
-  padding: 0 11px;
-  background: light-dark(var(--light-surface), #161719);
-  border-radius: 5px;
-  color: light-dark(var(--light-ink), #cdcfd2);
-  font-size: 12px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--ink-faint);
+  font-size: 13px;
+}
+.search-button:hover {
+  background: var(--lifted);
+  color: var(--ink);
 }
 .search-button kbd {
-  padding: 0 5px;
-  border: 1px solid light-dark(var(--light-border), #4b4e53);
-  border-radius: 3px;
-  color: light-dark(var(--light-muted), #898d94);
   margin-left: 26px;
-  font: 12px monospace;
-}
-.info-button {
-  color: light-dark(var(--light-secondary), #aeb1b6);
+  color: var(--ink-faint);
+  font: inherit;
 }
 .mobile-layers,
 .mobile-close {
@@ -377,13 +343,8 @@ a {
   inset: 76px auto 0 0;
   width: var(--rail);
   z-index: 12;
-  /* Deliberately lighter than the stage and the header: the rail is a panel
-     you read, not part of the backdrop. Every hover, active row, divider and
-     switch inside it is keyed above this value. Drop it back towards the
-     stage colour and they invert into dark holes. */
-  background: light-dark(var(--light-panel), #181a1c);
-  border-right: 1px solid light-dark(var(--light-border), #32363c);
-  box-shadow: inset -1px 0 0 #ffffff06;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
   display: flex;
   flex-direction: column;
 }
@@ -456,7 +417,7 @@ a {
   left: 14px;
   right: 14px;
   padding: 5px;
-  border: 1px solid light-dark(var(--light-border), #3a3e44);
+  border: 1px solid var(--line-strong);
   border-radius: 9px;
   background: light-dark(var(--light-panel), #222529);
   box-shadow: 0 14px 34px light-dark(#192c3a33, #0009);
@@ -493,7 +454,7 @@ a {
 .parts-heading h2,
 .in-view-heading h3 {
   margin: 0;
-  color: light-dark(var(--light-muted), #8f949c);
+  color: var(--ink-faint);
   font-size: 12px;
   font-weight: 400;
 }
@@ -563,14 +524,14 @@ a {
   white-space: nowrap;
 }
 .part-head strong {
-  color: light-dark(var(--light-ink), #eceef0);
+  color: var(--ink);
   font-size: 13.5px;
   font-weight: 600;
   line-height: 1.3;
 }
 .part-head small {
   margin-top: 1px;
-  color: light-dark(var(--light-muted), #8f949c);
+  color: var(--ink-faint);
   font-size: 12px;
   line-height: 1.3;
 }
@@ -614,7 +575,7 @@ button.part-eye:hover {
   min-height: 32px;
   padding: 0 9px;
   border-radius: 6px;
-  color: light-dark(var(--light-secondary), #b6bac1);
+  color: var(--ink-soft);
   font-size: 13px;
   text-align: left;
 }
@@ -732,7 +693,7 @@ button.part-eye:hover {
   display: flex;
   gap: 8px;
   padding: 10px 14px 14px;
-  border-top: 1px solid light-dark(var(--light-border), #2a2d31);
+  border-top: 1px solid var(--line);
 }
 .rail-actions button {
   display: flex;
@@ -743,14 +704,14 @@ button.part-eye:hover {
   min-height: 38px;
   padding: 0 8px;
   border-radius: 8px;
-  background: light-dark(var(--light-surface), #25282c);
+  background: var(--raised);
   color: light-dark(var(--light-ink), #e4e7e9);
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
 }
 .rail-actions button:hover {
-  background: light-dark(var(--light-hover), #30343a);
+  background: var(--lifted);
 }
 .stage-heading {
   position: absolute;
@@ -767,12 +728,12 @@ button.part-eye:hover {
   min-width: 0;
 }
 .stage-heading h1 {
-  font-size: 28px;
-  font-weight: 400;
+  font-size: 24px;
+  font-weight: 600;
   line-height: 1.25;
   margin: 0;
-  color: light-dark(var(--light-ink), #fcfcfc);
-  letter-spacing: -0.6px;
+  color: var(--ink);
+  letter-spacing: -0.3px;
 }
 .first-visit-hint {
   display: flex;
@@ -782,11 +743,11 @@ button.part-eye:hover {
   gap: 9px;
   margin: 14px 0 0;
   padding: 6px 6px 6px 11px;
-  border: 1px solid light-dark(var(--light-border), #3a4f5c);
-  border-radius: 6px;
-  background: light-dark(var(--light-panel), #15202a);
-  color: light-dark(var(--light-ink), #cfe3ef);
-  font-size: 12.5px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--ink-soft);
+  font-size: 13px;
   line-height: 1.4;
   animation: tip-appear 200ms ease-out;
   /* The heading is not selectable; the hint is a control row like it. */
@@ -802,12 +763,12 @@ button.part-eye:hover {
   flex-shrink: 0;
   width: 26px;
   height: 26px;
-  border-radius: 4px;
-  color: light-dark(var(--light-secondary), #9fb3c0);
+  border-radius: 6px;
+  color: var(--ink-faint);
 }
 .first-visit-hint > button:hover {
-  background: light-dark(var(--light-hover), #22313d);
-  color: light-dark(var(--light-ink), #e8ecf2);
+  background: var(--lifted);
+  color: var(--ink);
 }
 .stage-meta {
   display: flex;
@@ -820,8 +781,8 @@ button.part-eye:hover {
   display: flex;
   align-items: center;
   gap: 8px;
-  font: 11px monospace;
-  color: light-dark(var(--light-muted), #7f838c);
+  font-size: 13px;
+  color: var(--ink-faint);
   margin-top: 0;
   flex-wrap: wrap;
 }
@@ -830,22 +791,24 @@ button.part-eye:hover {
   align-items: center;
   gap: 8px;
 }
-/* Each scale on the path in its part's colour, the one shown brightest. */
-.breadcrumbs > span > button {
-  color: color-mix(in srgb, var(--hue) 45%, light-dark(var(--light-muted), #80848c));
-}
-.breadcrumbs > span > button:hover {
-  color: color-mix(in srgb, var(--hue) 75%, light-dark(var(--light-ink), #ffffff));
+.breadcrumbs button:hover {
+  color: var(--ink);
 }
 .breadcrumbs button[aria-current] {
-  color: var(--hue);
+  color: var(--ink);
+  font-weight: 600;
+}
+.breadcrumbs:has(.crumb-selected) button[aria-current] {
+  color: var(--ink-soft);
+  font-weight: 400;
 }
 .crumb-selected {
-  color: var(--hue);
+  color: var(--ink);
   max-width: 170px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  font-weight: 600;
 }
 .viewport {
   position: absolute;
@@ -872,26 +835,26 @@ button.part-eye:hover {
   animation: tip-appear 160ms ease-out;
 }
 .part-labels button {
-  height: 22px;
+  height: 24px;
   padding: 0 9px;
-  border: 1px solid light-dark(var(--light-border), #3d4552);
-  border-radius: 11px;
-  background: light-dark(#d4d7d9e6, #121519e6);
-  color: light-dark(var(--light-ink), #d9dee5);
-  font-size: 11.5px;
-  line-height: 20px;
+  border-radius: 6px;
+  background: var(--float);
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 24px;
   white-space: nowrap;
   pointer-events: auto;
   cursor: pointer;
 }
 .part-labels button:hover,
 .part-labels button:focus-visible {
-  border-color: var(--accent-bright);
-  color: light-dark(var(--light-ink), #fff);
+  background: var(--lifted);
+  color: var(--ink);
 }
 .part-labels button[aria-pressed='true'] {
-  border-color: light-dark(var(--light-amber), #eab878);
-  color: light-dark(var(--light-amber), #ffd790);
+  background: var(--ink);
+  color: var(--panel);
+  font-weight: 600;
 }
 .stage-tools {
   position: absolute;
@@ -906,31 +869,31 @@ button.part-eye:hover {
 .view-controls {
   display: flex;
   align-items: center;
-  gap: 3px;
-  background: light-dark(var(--light-surface), #131415);
-  border: 1px solid light-dark(var(--light-border), #414347);
-  border-radius: 5px;
+  gap: 2px;
   padding: 4px;
+  border-radius: 9px;
+  background: var(--panel);
 }
 .view-controls button {
-  font: 10px monospace;
-  letter-spacing: 0.5px;
-  padding: 7px 11px;
-  border-radius: 3px;
-  color: light-dark(var(--light-muted), #83878f);
-  min-height: 31px;
+  min-height: 32px;
+  padding: 0 11px;
+  border-radius: 6px;
+  color: var(--ink-faint);
+  font-size: 12.5px;
+  font-weight: 600;
 }
 .view-controls button.active {
-  background: light-dark(var(--light-border-strong), #424448);
-  color: light-dark(var(--light-ink), #e4e7e9);
+  background: var(--lifted);
+  color: var(--ink);
 }
 .view-controls button:not(:disabled):hover {
-  background: light-dark(var(--light-hover), #27282b);
+  background: var(--lifted);
+  color: var(--ink);
 }
 .view-controls > span {
   height: 18px;
   width: 1px;
-  background: light-dark(var(--light-border-strong), #414347);
+  background: var(--line-strong);
   margin: 0 5px;
 }
 /*
@@ -938,39 +901,41 @@ button.part-eye:hover {
 
    It is the one control that starts off on the scale a viewer arrives at, so
    it cannot be an unlabelled glyph in the camera row: it says what it is,
-   says whether it is on, and carries the cool blue of the intake chevrons so
-   that "Off" reads as an invitation rather than as something disabled.
+   says whether it is on, and its icon carries the cool blue of the intake
+   chevrons. Switched on, it is tinted the way the rail tints the part you
+   are inside.
 */
 .airflow-toggle {
+  --hue: var(--hue-cooling);
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-left: 12px;
-  min-height: 41px;
+  min-height: 40px;
+  margin-left: 8px;
   padding: 0 13px;
-  background: light-dark(var(--light-panel), #17191b);
-  border: 1px solid light-dark(var(--light-blue), #3f6c86);
-  border-radius: 5px;
-  color: light-dark(var(--light-blue), #9fd4ef);
-  font-size: 12px;
-  box-shadow: 0 8px 24px #0004;
+  border-radius: 9px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.airflow-toggle > svg {
+  color: var(--hue);
 }
 .airflow-toggle small {
-  font: 10px monospace;
-  letter-spacing: 0.5px;
-  color: light-dark(var(--light-muted), #79838a);
+  color: var(--ink-faint);
+  font-size: 12px;
+  font-weight: 400;
 }
 .airflow-toggle:hover {
-  background: light-dark(var(--light-panel), #1e2327);
-  border-color: light-dark(var(--light-blue), #64a3c4);
+  background: var(--lifted);
+  color: var(--ink);
 }
 .airflow-toggle.active {
-  background: light-dark(var(--light-hover), #16303f);
-  border-color: light-dark(var(--light-blue), #5e9ec0);
-  color: light-dark(var(--light-blue), #cfe9f7);
+  background: color-mix(in srgb, var(--hue) 20%, var(--panel));
 }
 .airflow-toggle.active small {
-  color: light-dark(var(--light-blue), #8ccdff);
+  color: var(--ink-soft);
 }
 .hidden-tracker {
   position: relative;
@@ -980,16 +945,7 @@ button.part-eye:hover {
 /* Power annotations use route colors; the panel is also a keyboard-accessible
    legend and entry into the existing component inspection cards. */
 .power-toggle {
-  color: light-dark(var(--light-amber), #f4cd92);
-  border-color: light-dark(var(--light-amber), #87683d);
-}
-.power-toggle.active {
-  color: light-dark(var(--light-amber), #ffe4b9);
-  background: light-dark(var(--light-hover), #382b1c);
-  border-color: light-dark(var(--light-amber), #c39654);
-}
-.power-toggle.active small {
-  color: light-dark(var(--light-amber), #f4bd68);
+  --hue: var(--hue-power);
 }
 .power-legend-toggle {
   display: none;
@@ -1000,14 +956,14 @@ button.part-eye:hover {
   right: 0;
   width: 302px;
   max-width: 100%;
-  max-height: min(440px, calc(100dvh - 340px));
+  max-height: min(490px, calc(100dvh - 290px));
   overflow-y: auto;
   padding: 15px;
-  border: 1px solid light-dark(var(--light-border), #62513b);
-  border-radius: 8px;
-  background: light-dark(#e1e3e5f2, #17191bf2);
-  box-shadow: 0 12px 36px #0005;
-  color: light-dark(var(--light-ink), #dfe3e6);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--float);
+  box-shadow: var(--float-shadow);
+  color: var(--ink);
 }
 .power-heading {
   display: flex;
@@ -1017,12 +973,11 @@ button.part-eye:hover {
 }
 .power-heading strong {
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
 }
 .power-heading > span {
-  font: 8px monospace;
-  color: light-dark(var(--light-amber), #cba878);
-  letter-spacing: 1px;
+  font-size: 12px;
+  color: var(--ink-faint);
 }
 .power-targets {
   display: flex;
@@ -1035,16 +990,17 @@ button.part-eye:hover {
 .power-targets button {
   flex: 1;
   padding: 7px 4px;
-  border-radius: 4px;
-  font-size: 11px;
-  color: light-dark(var(--light-secondary), #abb1b9);
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--ink-faint);
+  font-weight: 600;
 }
 .power-targets button[aria-pressed='true'] {
-  background: light-dark(var(--light-hover), #3c3020);
-  color: light-dark(var(--light-amber), #ffdcaa);
+  background: var(--lifted);
+  color: var(--ink);
 }
 .power-targets button:hover {
-  background: light-dark(var(--light-hover), #303237);
+  color: var(--ink);
 }
 .power-legend {
   list-style: none;
@@ -1055,7 +1011,7 @@ button.part-eye:hover {
   display: flex;
   align-items: center;
   gap: 9px;
-  border-top: 1px solid light-dark(#9cabb60d, #ffffff0d);
+  border-top: 1px solid var(--line-strong);
 }
 .power-legend i {
   flex-shrink: 0;
@@ -1079,39 +1035,40 @@ button.part-eye:hover {
   align-items: baseline;
 }
 .power-legend strong {
-  font: 11px monospace;
+  font-size: 12.5px;
+  font-weight: 600;
 }
 .power-legend small {
-  font-size: 9px;
-  color: light-dark(var(--light-secondary), #b3b7bf);
+  font-size: 12px;
+  color: var(--ink-faint);
 }
 .power-destination {
   display: block;
   margin-top: 3px;
-  font-size: 10px;
-  color: light-dark(var(--light-secondary), #969ea8);
+  font-size: 12px;
+  color: var(--ink-faint);
 }
 .power-muted {
   opacity: 0.5;
 }
 .power-panel p {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
   margin: 9px 0 0;
 }
 .power-panel .power-note {
-  font-size: 9px;
-  color: light-dark(var(--light-secondary), #9ea5af);
+  font-size: 12px;
+  color: var(--ink-faint);
 }
 .power-status {
   display: block;
-  color: light-dark(var(--light-amber), #f4cd92);
-  font-size: 11px;
+  color: var(--ink-soft);
+  font-size: 12px;
   line-height: 1.5;
   margin: 9px 0;
 }
 .power-explanation {
-  color: light-dark(var(--light-ink), #c1c7ce);
+  color: var(--ink-soft);
 }
 .stage-tools:has(.power-toggle) {
   justify-content: flex-start;
@@ -1129,11 +1086,15 @@ button.part-eye:hover {
   }
   .stage-tools:has(.power-toggle) .airflow-toggle {
     margin-left: 0;
-    padding: 0 8px;
-    gap: 4px;
+    padding: 0 9px;
+    gap: 5px;
+  }
+  .stage-tools:has(.power-toggle) .view-controls > span {
+    display: none;
   }
   .stage-tools:has(.power-toggle) .view-controls button {
-    padding-inline: 7px;
+    min-width: 0;
+    padding-inline: 6px;
   }
   .power-panel {
     position: fixed;
@@ -1150,7 +1111,7 @@ button.part-eye:hover {
     display: block;
     padding: 3px 6px;
     color: light-dark(var(--light-amber), #f4cd92);
-    font-size: 11px;
+    font-size: 12px;
   }
   .power-heading > span {
     display: none;
@@ -1183,28 +1144,27 @@ button.part-eye:hover {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 41px;
-  padding: 0 11px;
-  background: light-dark(var(--light-panel), #17191b);
-  border: 1px solid light-dark(var(--light-border), #51545a);
-  border-radius: 5px;
-  color: light-dark(var(--light-ink), #c6c9cd);
-  font-size: 12px;
-  box-shadow: 0 8px 24px #0004;
+  min-height: 40px;
+  padding: 0 12px;
+  background: var(--panel);
+  border-radius: 9px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
 }
 .hidden-tracker-toggle > svg:first-child {
-  color: light-dark(var(--light-amber), #d5aa7f);
+  color: var(--ink-faint);
 }
 .hidden-tracker-toggle > svg:last-child {
-  color: light-dark(var(--light-muted), #858990);
+  color: var(--ink-faint);
   transition: transform 0.16s ease;
 }
 .hidden-tracker-toggle[aria-expanded='true'] > svg:last-child {
   transform: rotate(180deg);
 }
 .hidden-tracker-toggle:hover {
-  background: light-dark(var(--light-hover), #242629);
-  border-color: light-dark(var(--light-border-strong), #696d73);
+  background: var(--lifted);
+  color: var(--ink);
 }
 .hidden-components-menu {
   position: absolute;
@@ -1212,11 +1172,10 @@ button.part-eye:hover {
   bottom: calc(100% + 8px);
   width: min(290px, calc(100vw - 40px));
   padding: 12px;
-  background: light-dark(#e1e3e5f2, #17191bf2);
-  border: 1px solid light-dark(var(--light-border), #565a60);
-  border-radius: 6px;
-  box-shadow: 0 18px 45px #0009;
-  backdrop-filter: blur(12px);
+  background: var(--float);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  box-shadow: var(--float-shadow);
 }
 .hidden-menu-heading {
   display: flex;
@@ -1224,16 +1183,16 @@ button.part-eye:hover {
   justify-content: space-between;
   gap: 16px;
   padding: 1px 2px 10px;
-  border-bottom: 1px solid light-dark(var(--light-border), #383b3f);
+  border-bottom: 1px solid var(--line-strong);
 }
 .hidden-menu-heading strong {
-  font-size: 12px;
-  font-weight: 550;
-  color: light-dark(var(--light-ink), #e1e3e5);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
 }
 .hidden-menu-heading button {
-  font-size: 11px;
-  color: light-dark(var(--light-blue), #a8d5dd);
+  font-size: 12px;
+  color: var(--ink-soft);
 }
 .hidden-components-menu ul {
   display: flex;
@@ -1258,8 +1217,8 @@ button.part-eye:hover {
 }
 .hidden-components-menu li > span {
   overflow: hidden;
-  color: light-dark(var(--light-secondary), #b9bdc2);
-  font-size: 12px;
+  color: var(--ink-soft);
+  font-size: 13px;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -1268,8 +1227,8 @@ button.part-eye:hover {
   align-items: center;
   gap: 5px;
   padding: 6px;
-  color: light-dark(var(--light-blue), #a8d5dd);
-  font-size: 11px;
+  color: var(--ink-faint);
+  font-size: 12px;
 }
 .fullscreen-error {
   position: absolute;
@@ -1277,11 +1236,11 @@ button.part-eye:hover {
   top: calc(100% + 8px);
   max-width: 260px;
   padding: 8px 10px;
-  color: light-dark(var(--light-red), #e2c8ad);
-  background: light-dark(#e1e3e5ed, #211b17ed);
-  border: 1px solid light-dark(var(--light-amber), #665240);
-  border-radius: 4px;
-  font-size: 11px;
+  color: var(--ink);
+  background: var(--float);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  font-size: 12px;
 }
 .disassembly {
   position: absolute;
@@ -1293,9 +1252,8 @@ button.part-eye:hover {
   align-items: center;
   gap: 24px;
   padding: 20px 38px;
-  background: light-dark(var(--light-surface), #0f1011);
-  border-top: 1px solid light-dark(var(--light-border), #3f4146);
-  border-bottom: 1px solid light-dark(var(--light-border), #292a2d);
+  background: var(--panel);
+  border-top: 1px solid var(--line);
   z-index: 8;
 }
 .disassembly-intro,
@@ -1322,14 +1280,14 @@ button.part-eye:hover {
 .disassembly-label strong {
   display: block;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
+  color: var(--ink);
 }
 .disassembly-label span {
   display: block;
-  font: 8px monospace;
-  letter-spacing: 0.65px;
-  color: light-dark(var(--light-muted), #82868e);
-  margin-top: 6px;
+  margin-top: 2px;
+  color: var(--ink-faint);
+  font-size: 12px;
 }
 .timeline {
   flex: 1;
@@ -1339,56 +1297,45 @@ button.part-eye:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 17px;
-  font-size: 10px;
-  color: light-dark(var(--light-muted), #777b84);
+  margin-bottom: 14px;
+  font-size: 12px;
+  color: var(--ink-faint);
 }
 .phase-labels button.active {
-  color: var(--accent-bright);
+  color: var(--ink);
+  font-weight: 600;
+}
+.phase-labels button:hover {
+  color: var(--ink);
 }
 .phase-labels button {
   padding: 0;
 }
 .timeline [data-slot='slider-track'] {
   height: 6px;
-  background: light-dark(var(--light-hover), #34363a);
+  background: var(--lifted);
   border-radius: 3px;
   cursor: pointer;
 }
 .timeline [data-slot='slider-range'] {
-  background: linear-gradient(90deg, var(--accent), var(--accent-violet));
+  background: var(--accent);
   border-radius: 3px;
 }
 .timeline [data-slot='slider-thumb'] {
-  width: 26px;
-  height: 30px;
+  width: 16px;
+  height: 24px;
+  border: 0;
   border-radius: 6px;
-  border: 1px solid var(--accent-bright);
-  background: linear-gradient(light-dark(var(--light-hover), #3a3b3f), light-dark(var(--light-panel), #202124));
-  box-shadow:
-    0 2px 7px #000000a6,
-    inset 0 1px 0 #ffffff1f;
+  background: var(--ink);
+  box-shadow: 0 0 0 4px var(--panel);
   cursor: grab;
-  transition:
-    transform 0.12s,
-    box-shadow 0.12s;
+  transition: transform 0.12s;
 }
-/* Three grip lines, the universal "pull me" marking. */
+/* A wider target than the handle that is drawn. */
 .timeline [data-slot='slider-thumb']::after {
   content: '';
   position: absolute;
-  inset: 0;
-  margin: auto;
-  width: 9px;
-  height: 12px;
-  background-image: linear-gradient(
-    90deg,
-    var(--accent-bright) 0 1px,
-    transparent 1px 4px,
-    var(--accent-bright) 4px 5px,
-    transparent 5px 8px,
-    var(--accent-bright) 8px 9px
-  );
+  inset: -8px -10px;
 }
 .timeline [data-slot='slider-thumb']:hover {
   transform: scale(1.08);
@@ -1403,169 +1350,68 @@ button.part-eye:hover {
 }
 
 /* Auto-disassembly. This is the one control a first-time visitor should reach
-   for, so it is the biggest, brightest thing on the bar: filled with the
-   accent, lit from above like a physical key, and quietly pulsing until the
-   machine has been taken apart at least once. */
+   for, so it is the only solid accent on the page. */
 .disassembly .play {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3px;
-  width: 72px;
-  height: 72px;
+  width: 64px;
+  height: 64px;
   flex: none;
-  border-radius: 13px;
-  border: 1px solid light-dark(var(--light-blue), #9ccdd7);
-  background: linear-gradient(
-    168deg,
-    light-dark(var(--light-blue), #9fd2dc) 0%,
-    var(--accent) 34%,
-    light-dark(var(--light-blue), #62a9b7) 68%,
-    light-dark(var(--light-blue), #3f8794) 100%
-  );
-  color: light-dark(#fff, #062026);
-  cursor: pointer;
-  box-shadow:
-    0 0 0 1px #0b0c0d,
-    0 6px 18px #000000a6,
-    0 0 18px #79bfcc2e,
-    inset 0 1px 0 #ffffff9e,
-    inset 0 -3px 7px #00313c47;
-  transition:
-    transform 0.14s,
-    box-shadow 0.16s,
-    filter 0.16s;
-}
-/* A single band of light across the face: the gloss that reads as "press me"
-   without spending another word of copy on it. */
-.disassembly .play::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(
-    152deg,
-    light-dark(#192c3a00, #ffffff00) 34%,
-    light-dark(#192c3a45, #ffffff45) 49%,
-    light-dark(#192c3a00, #ffffff00) 64%
-  );
-  pointer-events: none;
+  border-radius: 12px;
+  background: var(--accent-bright);
+  color: light-dark(#fff, #121417);
+  transition: background 0.15s ease;
 }
 /* Solid glyph, not an outline: a filled triangle is the shape everyone has
    already learned to press. */
 .disassembly .play svg {
-  width: 23px;
-  height: 23px;
+  width: 21px;
+  height: 21px;
   fill: currentColor;
   stroke-width: 1.6;
   stroke-linejoin: round;
-  filter: drop-shadow(0 1px 0 #ffffff4d);
 }
 .disassembly .play span {
-  font: 700 9px monospace;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  color: light-dark(#fff, #06272e);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
 }
 .disassembly .play:hover {
-  filter: brightness(1.07);
-  transform: translateY(-1px);
-  box-shadow:
-    0 0 0 1px #0b0c0d,
-    0 9px 22px #000000b3,
-    0 0 26px #79bfcc54,
-    inset 0 1px 0 #ffffffc4,
-    inset 0 -3px 7px #00313c47;
+  background: var(--accent);
+  color: light-dark(#fff, #121417);
 }
-.disassembly .play:active {
-  transform: translateY(1px);
-  filter: brightness(0.96);
-  box-shadow:
-    0 0 0 1px #0b0c0d,
-    0 3px 9px #000000a6,
-    inset 0 2px 6px #00313c73;
-}
-/* Until the specimen has been opened at all, a slow ring goes out from the
-   button so the eye lands there first. It stops the moment anything moves. */
-.disassembly .play.idle::before {
-  content: '';
-  position: absolute;
-  inset: -5px;
-  border-radius: 17px;
-  border: 1px solid var(--accent-muted);
-  opacity: 0;
-  pointer-events: none;
-  animation: play-beacon 2.9s ease-out infinite;
-}
-@keyframes play-beacon {
-  0% {
-    transform: scale(0.93);
-    opacity: 0.42;
-  }
-  70% {
-    transform: scale(1.13);
-    opacity: 0;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-/* Running, the key is pressed in: dark face, lit rim, no gloss to chase. */
+/* Running, it steps back to an ordinary control with a lit icon. */
 .disassembly .play.running {
-  border-color: var(--accent);
-  background: linear-gradient(light-dark(var(--light-hover), #1b3238), light-dark(var(--light-panel), #12252a));
+  background: var(--raised);
   color: var(--accent-bright);
-  box-shadow:
-    0 0 0 1px #0b0c0d,
-    0 0 18px #79bfcc3d,
-    inset 0 2px 8px #00000080;
-}
-.disassembly .play.running::after {
-  opacity: 0;
-}
-.disassembly .play.running svg {
-  filter: none;
-}
-.disassembly .play.running span {
-  color: var(--accent-bright);
-}
-.ruler {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 9px;
-  height: 9px;
-}
-.ruler i {
-  height: 4px;
-  width: 1px;
-  background: light-dark(var(--light-border-strong), #4c4f55);
-}
-.ruler i:nth-child(5n + 1) {
-  height: 8px;
-  background: light-dark(var(--light-border-strong), #6a6e75);
 }
 .disassembly output {
-  font: 20px monospace;
-  color: var(--accent-bright);
+  font-size: 18px;
+  color: var(--ink);
   min-width: 48px;
   text-align: right;
   letter-spacing: -0.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 .reset {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-direction: column;
-  gap: 7px;
-  border-left: 1px solid light-dark(var(--light-border), #404246);
-  padding-left: 23px;
-  color: light-dark(var(--light-secondary), #adb0b5);
-  font-size: 10px;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
 }
-.reset svg {
-  color: light-dark(var(--light-ink), #d4d6d8);
+.reset:hover {
+  background: var(--lifted);
 }
 .empty-scene,
 .viewer-status {
@@ -1575,7 +1421,7 @@ button.part-eye:hover {
   transform: translate(-50%, -50%);
   text-align: center;
   font-size: 14px;
-  color: light-dark(var(--light-secondary), #b7b9be);
+  color: var(--ink-soft);
   z-index: 5;
 }
 .empty-scene svg {
@@ -1584,7 +1430,7 @@ button.part-eye:hover {
 /* The cold-load message. It is the only thing on the stage at that moment, so
    it says what is happening and offers nothing to press. */
 .empty-scene.loading h3 {
-  color: light-dark(var(--light-ink), #cfd2d7);
+  color: var(--ink);
 }
 /* Announced, not drawn: the stage already shows the reader what is going on,
    and two stacked messages was the bug. */
@@ -1601,36 +1447,40 @@ button.part-eye:hover {
 }
 .empty-scene h3 {
   font-size: 18px;
-  font-weight: 400;
+  font-weight: 600;
+  color: var(--ink);
 }
 .empty-scene button,
 .viewer-status button {
   display: block;
-  margin: 15px auto;
-  border: 1px solid light-dark(var(--light-blue), #568995);
-  color: var(--accent-bright);
-  padding: 9px 14px;
-  border-radius: 4px;
+  margin: 15px auto 0;
+  padding: 10px 15px;
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
 }
 .viewer-status.error {
-  background: light-dark(var(--light-panel), #1c1d1f);
-  border: 1px solid light-dark(var(--light-amber), #7e6650);
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
   padding: 22px;
   max-width: 400px;
+  border-radius: 10px;
 }
 .hover-label {
   position: fixed;
   z-index: 40;
   pointer-events: none;
-  padding: 10px 13px;
-  background: light-dark(var(--light-panel), #18191a);
-  border-left: 2px solid var(--accent);
-  box-shadow: 0 6px 30px #0004;
-  font-size: 13px;
-  color: light-dark(var(--light-ink), #fcfcfc);
   max-width: 268px;
-  border-radius: 3px;
-  border-top: 1px solid light-dark(#9cabb635, #cacccf35);
+  padding: 9px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--float);
+  box-shadow: var(--float-shadow);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
   line-height: 1.4;
 }
 /* There is no cursor to follow on a touch screen: tapping a part opens its
@@ -1642,10 +1492,10 @@ button.part-eye:hover {
 }
 .hover-label span {
   display: block;
-  margin-top: 3px;
-  font: 9px monospace;
-  color: light-dark(var(--light-muted), #8c9097);
-  letter-spacing: 0.5px;
+  margin-top: 1px;
+  color: var(--ink-faint);
+  font-size: 12px;
+  font-weight: 400;
 }
 [data-slot='sheet-overlay'] {
   display: none;
@@ -1661,22 +1511,15 @@ button.part-eye:hover {
   user-select: text;
   height: auto;
   border: 0;
-  border-left: 1px solid light-dark(var(--light-border), #43464b);
+  border-left: 1px solid var(--line);
   border-radius: 0;
   padding: 27px 25px;
   gap: 0;
   overflow: auto;
   scrollbar-width: thin;
   scrollbar-color: light-dark(var(--light-border-strong), #595c63) transparent;
-  box-shadow:
-    -15px 0 45px #0002,
-    inset 0 3px 0 var(--hue, transparent);
-  /* The part's colour washes in from the top, under its kind. */
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--hue, light-dark(var(--light-surface), #151618)) 9%, light-dark(var(--light-surface), #151618)) 0,
-    light-dark(var(--light-surface), #151618) 220px
-  );
+  box-shadow: none;
+  background: var(--panel);
   z-index: 20;
   padding-right: calc(25px + var(--safe-r));
   padding-bottom: calc(27px + var(--safe-b));
@@ -1686,74 +1529,65 @@ button.part-eye:hover {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
 .detail-top > span {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 3px 8px 3px 7px;
-  border-radius: 4px;
-  font: 10px monospace;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-  color: var(--hue);
-  background: color-mix(in srgb, var(--hue) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--hue) 32%, transparent);
+  gap: 9px;
+  color: var(--ink-faint);
+  font-size: 12.5px;
 }
 .detail-top > span > i {
-  width: 7px;
-  height: 7px;
+  width: 9px;
+  height: 9px;
   border-radius: 2px;
   background: var(--hue);
 }
 .detail-top button {
   padding: 4px;
-  color: light-dark(var(--light-secondary), #a8abb0);
+  color: var(--ink-faint);
+  border-radius: 6px;
 }
 .detail-panel [data-slot='sheet-title'] {
-  font-size: 27px;
-  font-weight: 450;
-  letter-spacing: -0.8px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
   line-height: 1.2;
-  color: light-dark(var(--light-ink), #ffffff);
+  color: var(--ink);
 }
 .instance-label {
-  font: 9px monospace;
-  letter-spacing: 1px;
-  color: color-mix(in srgb, var(--hue, light-dark(var(--light-blue), #9dc5cc)) 70%, light-dark(var(--light-secondary), #9aa1a8));
-  margin: 12px 0 25px;
+  margin: 3px 0 18px;
+  color: var(--ink-faint);
+  font-size: 12.5px;
 }
 .detail-panel [data-slot='sheet-description'] {
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.6;
-  color: light-dark(var(--light-ink), #e1e2e4);
+  color: var(--ink-soft);
   margin-bottom: 15px;
 }
 .purpose {
+  margin: 0 0 18px;
+  color: var(--ink-soft);
   font-size: 14px;
-  line-height: 1.65;
-  color: light-dark(var(--light-ink), #dbdcde);
-  margin: 0 0 20px;
-  border-left: 2px solid var(--hue, var(--accent));
-  padding: 2px 0 2px 14px;
+  line-height: 1.6;
 }
 .purpose h3 {
-  margin: 0 0 7px;
-  color: var(--hue, var(--accent-bright));
-  font: 10px monospace;
-  letter-spacing: 1.1px;
-  text-transform: uppercase;
+  margin: 0 0 4px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
 }
 .purpose p {
   margin: 0;
 }
 .quantity {
-  font: 12px monospace;
-  color: color-mix(in srgb, var(--hue, light-dark(var(--light-blue), #b7dce1)) 55%, light-dark(var(--light-ink), #dfe3e6));
-  padding: 18px 0;
-  border-top: 1px solid light-dark(var(--light-border), #414348);
-  border-bottom: 1px solid light-dark(var(--light-border), #414348);
+  padding: 14px 0;
+  border-block: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
 }
 .detail-panel dl {
   margin: 12px 0 24px;
@@ -1763,31 +1597,31 @@ button.part-eye:hover {
   align-items: baseline;
   justify-content: space-between;
   gap: 14px;
-  font-size: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid light-dark(#9cabb607, #ffffff07);
+  font-size: 13px;
+  padding: 8px 0;
 }
 .detail-panel dt {
-  color: light-dark(var(--light-muted), #878b93);
+  color: var(--ink-faint);
 }
 .detail-panel dd {
   text-align: right;
   margin: 0;
-  color: light-dark(var(--light-ink), #dcdddf);
+  color: var(--ink);
 }
 .parent-link {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
-  color: light-dark(var(--light-muted), #84888f);
+  font-size: 13px;
+  color: var(--ink-faint);
   margin-bottom: 19px;
 }
 .parent-link button {
   display: flex;
   align-items: center;
   gap: 5px;
-  color: light-dark(var(--light-ink), #e2e3e4);
+  color: var(--ink);
+  font-weight: 600;
 }
 .open-component {
   display: flex;
@@ -1797,33 +1631,46 @@ button.part-eye:hover {
   padding: 13px 15px;
   font-size: 14px;
   /* In the colour of what it opens: a card's scale is violet, a board's green. */
-  background: color-mix(in srgb, var(--hue, light-dark(var(--light-blue), #83c6d2)) 88%, light-dark(var(--light-surface), #0f1011));
-  color: light-dark(#fff, #121314);
-  border-radius: 4px;
+  background: var(--hue, var(--accent-bright));
+  color: light-dark(#fff, #121417);
+  border-radius: 8px;
   font-weight: 600;
 }
 .open-component:hover {
-  color: light-dark(#fff, #121314);
-  background: color-mix(in srgb, var(--hue, light-dark(var(--light-blue), #afe1e8)) 78%, light-dark(var(--light-ink), #ffffff));
+  color: light-dark(#fff, #121417);
+  background: color-mix(
+    in srgb,
+    var(--hue, var(--accent-bright)) 85%,
+    light-dark(#000, #fff)
+  );
 }
 .detail-actions {
   display: flex;
-  gap: 12px;
+  gap: 6px;
   justify-content: space-between;
   margin: 18px 0 25px;
 }
 .detail-actions button {
   display: flex;
+  flex: 1;
   align-items: center;
-  gap: 5px;
-  font-size: 12px;
-  color: light-dark(var(--light-secondary), #b6b9bd);
-  padding: 6px 0;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.detail-actions button:hover {
+  background: var(--lifted);
 }
 .accuracy {
-  font-size: 11px;
-  line-height: 1.7;
-  color: light-dark(var(--light-muted), #82868d);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-faint);
   margin: 0 0 22px;
 }
 .source-links {
@@ -1835,7 +1682,7 @@ button.part-eye:hover {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 11px;
+  font-size: 12px;
   color: light-dark(var(--light-blue), #9fc8cf);
 }
 .has-selection .viewport {
@@ -1867,20 +1714,20 @@ button.part-eye:hover {
   gap: 13px;
   top: 50%;
   overflow: hidden;
-  background: light-dark(var(--light-panel), #191a1c);
-  border: 1px solid light-dark(var(--light-border), #52555b);
-  border-radius: 8px;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
 }
 .search-dialog [data-slot='dialog-title'],
 .about-dialog [data-slot='dialog-title'] {
-  font-size: 22px;
-  font-weight: 500;
-  letter-spacing: -0.5px;
-  color: light-dark(var(--light-ink), #ffffff);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  color: var(--ink);
 }
 .search-dialog [data-slot='dialog-description'] {
   font-size: 13px;
-  color: light-dark(var(--light-secondary), #b2b4b9);
+  color: var(--ink-faint);
 }
 .search-dialog [data-slot='command'] {
   background: transparent;
@@ -1889,11 +1736,17 @@ button.part-eye:hover {
 }
 .search-dialog [data-slot='input-group'] {
   height: 45px !important;
-  background: light-dark(var(--light-surface), #121314);
-  border: 1px solid light-dark(var(--light-border), #5a5d64);
+  background: var(--raised);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  box-shadow: none;
+}
+.search-dialog [data-slot='input-group']:focus-within {
+  border-color: var(--accent-bright);
 }
 .search-dialog [data-slot='command-input'] {
   font-size: 15px;
+  outline: none;
 }
 .search-dialog [data-slot='command-list'] {
   max-height: 340px;
@@ -1901,13 +1754,16 @@ button.part-eye:hover {
   overflow-y: auto;
 }
 .search-dialog [data-slot='command-item'] {
-  padding: 13px 9px;
+  padding: 10px 11px;
   cursor: pointer;
   font-size: 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  background: none;
+  color: var(--ink);
 }
 .search-dialog [data-slot='command-item'][data-selected='true'] {
-  background: color-mix(in srgb, var(--hue) 10%, light-dark(var(--light-hover), #2a2c2f));
-  box-shadow: inset 2.5px 0 0 var(--hue);
+  background: var(--raised);
 }
 .search-dialog [data-slot='command-item'] > i {
   width: 8px;
@@ -1916,33 +1772,33 @@ button.part-eye:hover {
   margin-right: 6px;
   border-radius: 2px;
   background: var(--hue);
-  box-shadow: 0 0 6px color-mix(in srgb, var(--hue) 45%, transparent);
 }
 .search-dialog [data-slot='command-item'] small {
   display: flex;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  font-size: 11px;
-  color: light-dark(var(--light-secondary), #a9acb2);
-  margin-top: 4px;
+  font-size: 12px;
+  color: var(--ink-faint);
+  margin-top: 2px;
+  font-weight: 400;
 }
 .search-dialog [data-slot='command-item'] small > span {
   padding-right: 8px;
-  border-right: 1px solid light-dark(var(--light-border), #4d5157);
-  color: var(--accent-muted);
-  font-weight: 600;
+  border-right: 1px solid var(--line-strong);
+  color: var(--ink-soft);
+  font-weight: 400;
 }
 .search-dialog [data-slot='command-item'] small > em {
   font-style: normal;
 }
 .search-dialog [data-slot='command-item'] small > em > b {
-  color: var(--hue);
-  font-weight: 600;
+  color: inherit;
+  font-weight: 400;
 }
 .search-dialog [data-slot='command-item'] > svg {
   margin-left: auto;
-  color: var(--accent-muted);
+  color: var(--ink-faint);
 }
 .search-dialog [data-slot='command-item'] > svg:last-child {
   display: none;
@@ -1950,9 +1806,9 @@ button.part-eye:hover {
 .search-hint {
   display: flex;
   justify-content: space-between;
-  font: 10px monospace;
-  color: light-dark(var(--light-muted), #848890);
-  border-top: 1px solid light-dark(var(--light-border), #44474c);
+  font-size: 12px;
+  color: var(--ink-faint);
+  border-top: 1px solid var(--line);
   padding-top: 13px;
 }
 .about-dialog[data-slot='dialog-content'] {
@@ -1960,22 +1816,23 @@ button.part-eye:hover {
   max-width: calc(100vw - 32px);
   max-height: 85dvh;
   overflow: auto;
-  background: light-dark(var(--light-panel), #191a1c);
+  background: var(--panel);
   padding: 30px;
-  border: 1px solid light-dark(var(--light-border), #51545a);
+  border: 1px solid var(--line-strong);
   gap: 13px;
-  border-radius: 8px;
+  border-radius: 12px;
 }
 .about-dialog p {
   font-size: 14px;
-  line-height: 1.7;
-  color: light-dark(var(--light-ink), #c4c6ca);
+  line-height: 1.65;
+  color: var(--ink-soft);
   margin: 0;
 }
 .about-dialog h3 {
   font-size: 15px;
   margin: 10px 0 0;
-  color: light-dark(var(--light-ink), #fafafa);
+  color: var(--ink);
+  font-weight: 600;
 }
 .about-source {
   font-size: 13px;
@@ -1983,11 +1840,11 @@ button.part-eye:hover {
   align-items: center;
   justify-content: space-between;
   padding: 10px 0;
-  border-bottom: 1px solid light-dark(var(--light-border), #46494e);
+  border-bottom: 1px solid var(--line);
 }
 .about-dialog .about-foot {
-  font-size: 11px;
-  color: light-dark(var(--light-muted), #7d8189);
+  font-size: 12px;
+  color: var(--ink-faint);
   margin-top: 8px;
 }
 @media (min-width: 1600px) {
@@ -2013,8 +1870,8 @@ button.part-eye:hover {
     bottom: 182px;
   }
   .disassembly .play {
-    width: 76px;
-    height: 76px;
+    width: 68px;
+    height: 68px;
   }
   .disassembly .play svg {
     width: 25px;
@@ -2033,9 +1890,6 @@ button.part-eye:hover {
   :root {
     --rail: 260px;
     --inspect: 285px;
-  }
-  .header-specimen {
-    display: none;
   }
   .stage-heading {
     left: calc(var(--rail) + 26px);
@@ -2071,7 +1925,7 @@ button.part-eye:hover {
     gap: 15px;
   }
   .phase-labels {
-    font-size: 9px;
+    font-size: 12px;
   }
   .has-selection .phase-labels button:nth-child(2),
   .has-selection .phase-labels button:nth-child(4) {
@@ -2097,10 +1951,6 @@ button.part-eye:hover {
   .brand {
     font-size: 17px;
   }
-  .brand small {
-    font-size: 8px;
-    letter-spacing: 1px;
-  }
   .brand-icon {
     height: 32px;
     width: 32px;
@@ -2123,7 +1973,7 @@ button.part-eye:hover {
     top: 65px;
     bottom: 0;
     z-index: 30;
-    border-right: 1px solid light-dark(var(--light-border), #595c63);
+    border-right: 1px solid var(--line);
     box-shadow: 20px 0 60px #0006;
   }
   .explorer.mobile-open {
@@ -2135,7 +1985,7 @@ button.part-eye:hover {
   .mobile-layers {
     display: grid;
     place-items: center;
-    color: light-dark(var(--light-ink), #e1e2e3);
+    color: var(--ink);
   }
   .mobile-close {
     display: block;
@@ -2176,7 +2026,7 @@ button.part-eye:hover {
     padding: 20px;
   }
   .has-selection .reset {
-    padding-left: 14px;
+    padding: 0 11px;
   }
   .header-actions {
     gap: 15px;
@@ -2189,15 +2039,12 @@ button.part-eye:hover {
   .topbar {
     padding: 0 18px;
   }
-  .brand small {
-    display: none;
-  }
   .header-actions {
     gap: 17px;
   }
   .byline {
     display: flex;
-    font-size: 11px;
+    font-size: 12px;
     gap: 0;
     padding: 0 6px;
   }
@@ -2218,12 +2065,11 @@ button.part-eye:hover {
     right: 22px;
   }
   .stage-heading h1 {
-    font-size: 23px;
-    max-width: 250px;
+    font-size: 21px;
     line-height: 1.2;
   }
   .breadcrumbs {
-    font-size: 10px;
+    font-size: 12px;
     gap: 5px;
     max-width: calc(100vw - 45px);
   }
@@ -2247,19 +2093,19 @@ button.part-eye:hover {
   }
   .view-controls button {
     padding: 6px 10px;
-    font-size: 9px;
+    font-size: 12px;
     min-height: 30px;
   }
   .hidden-tracker-toggle {
     min-height: 38px;
     padding: 0 9px;
-    font-size: 10px;
+    font-size: 12px;
   }
   .airflow-toggle {
     min-height: 38px;
     margin-left: 8px;
     padding: 0 9px;
-    font-size: 10px;
+    font-size: 12px;
   }
   .airflow-toggle small {
     display: none;
@@ -2289,15 +2135,14 @@ button.part-eye:hover {
     font-size: 14px;
   }
   .disassembly-label span {
-    font-size: 7px;
-    letter-spacing: 0.4px;
+    font-size: 12px;
     margin-top: 4px;
   }
   .disassembly output {
     font-size: 22px;
   }
   .reset {
-    padding-left: 14px;
+    padding: 0 11px;
   }
   .reset span {
     display: none;
@@ -2315,12 +2160,8 @@ button.part-eye:hover {
     grid-row: 2;
   }
   .phase-labels {
-    font-size: 10px;
+    font-size: 12px;
     margin-bottom: 13px;
-  }
-  .ruler {
-    margin-top: 8px;
-    height: 6px;
   }
   .disassembly [data-slot='slider-thumb'] {
     height: 17px;
@@ -2334,7 +2175,7 @@ button.part-eye:hover {
     height: calc(43dvh + var(--safe-b));
     min-height: 0;
     border-left: 0;
-    border-top: 1px solid light-dark(var(--light-border), #595c62);
+    border-top: 1px solid var(--line);
     border-radius: 10px 10px 0 0;
     padding: 20px calc(24px + var(--safe-r)) calc(30px + var(--safe-b))
       calc(24px + var(--safe-l));
@@ -2366,7 +2207,7 @@ button.part-eye:hover {
     display: none;
   }
   .has-selection .view-controls {
-    background: light-dark(#e1e3e5d9, #171819d9);
+    background: var(--panel);
   }
   .has-selection .view-controls button {
     padding: 4px 9px;
@@ -2389,9 +2230,8 @@ button.part-eye:hover {
     display: none;
   }
   .disassembly .play {
-    width: 66px;
-    height: 66px;
-    border-radius: 12px;
+    width: 58px;
+    height: 58px;
   }
   .disassembly .play svg {
     width: 21px;
@@ -2437,9 +2277,6 @@ button.part-eye:hover {
   .phase-labels {
     margin-bottom: 11px;
   }
-  .ruler {
-    height: 4px;
-  }
   .has-selection .viewport {
     top: 176px;
     bottom: 46dvh;
@@ -2448,7 +2285,7 @@ button.part-eye:hover {
     bottom: 44dvh;
   }
   .has-selection .view-controls button {
-    font-size: 8px;
+    font-size: 12px;
     padding: 3px 8px;
     min-height: 23px;
   }
@@ -2456,9 +2293,8 @@ button.part-eye:hover {
     height: calc(42dvh + var(--safe-b));
   }
   .disassembly .play {
-    width: 58px;
-    height: 58px;
-    border-radius: 11px;
+    width: 54px;
+    height: 54px;
   }
   .disassembly .play svg {
     width: 19px;
@@ -2495,9 +2331,6 @@ button.part-eye:hover {
     display: grid;
     place-items: center;
   }
-  .header-specimen {
-    display: none;
-  }
   .stage-heading {
     top: 73px;
     left: 25px;
@@ -2507,7 +2340,7 @@ button.part-eye:hover {
     font-size: 21px;
   }
   .breadcrumbs {
-    font-size: 9px;
+    font-size: 12px;
     margin-top: 0;
     max-width: 260px;
   }
@@ -2538,7 +2371,7 @@ button.part-eye:hover {
   }
   .stage-tools .view-controls button {
     padding: 5px 8px;
-    font-size: 8px;
+    font-size: 12px;
     min-height: 26px;
   }
   .disassembly {
@@ -2563,7 +2396,7 @@ button.part-eye:hover {
     min-width: 0;
   }
   .disassembly-label span {
-    font-size: 7px;
+    font-size: 12px;
   }
   .phase-labels {
     margin-bottom: 12px;
@@ -2574,9 +2407,6 @@ button.part-eye:hover {
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .ruler {
-    margin-top: 8px;
-  }
   /* A bottom sheet would swallow a 320px-tall screen whole, so sideways the
      panel goes back to being a rail down the right-hand edge, the same shape
      it has on a desktop, scaled to the width available. */
@@ -2586,7 +2416,7 @@ button.part-eye:hover {
     max-width: none;
     height: auto;
     border-top: 0;
-    border-left: 1px solid light-dark(var(--light-border), #43464b);
+    border-left: 1px solid var(--line);
     border-radius: 0;
     padding: 18px calc(20px + var(--safe-r)) calc(18px + var(--safe-b)) 20px;
   }
@@ -2620,8 +2450,7 @@ button.part-eye:hover {
     height: 18px;
   }
   .disassembly .play span {
-    font-size: 7px;
-    letter-spacing: 0.8px;
+    font-size: 12px;
   }
 }
 /* Below about 760px there is no room for both the title block and the panel:
@@ -2719,17 +2548,15 @@ button.part-eye:hover {
     min-height: 34px;
     min-width: 40px;
   }
-  .timeline [data-slot='slider-thumb'] {
-    width: 30px;
-    height: 34px;
+  .timeline [data-slot='slider-thumb']::after {
+    inset: -10px -14px;
   }
   .detail-top button {
     padding: 11px;
     margin: -11px;
   }
   .detail-actions button {
-    padding: 11px 0;
-    margin: -5px 0;
+    min-height: 44px;
   }
   .parent-link button,
   .source-links a {
@@ -2761,14 +2588,15 @@ button.part-eye:hover {
 }
 .source-links h3 {
   margin: 0;
-  font-size: 12px;
-  color: light-dark(var(--light-ink), #cbd2db);
+  font-size: 13px;
+  color: var(--ink);
+  font-weight: 600;
 }
 .source-links p {
   margin: 0 0 4px;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.6;
-  color: light-dark(var(--light-secondary), #9ca5b2);
+  color: var(--ink-faint);
 }
 
 /*
@@ -2790,11 +2618,11 @@ button.part-eye:hover {
   gap: 12px;
   width: min(360px, calc(100% - 32px));
   padding: 16px;
-  border: 1px solid light-dark(var(--light-border), #454c5c);
+  border: 1px solid var(--line-strong);
   border-radius: 10px;
-  background: light-dark(var(--light-panel), #1c2029);
-  box-shadow: 0 12px 36px #0005;
-  color: light-dark(var(--light-ink), #e8ecf2);
+  background: var(--float);
+  box-shadow: var(--float-shadow);
+  color: var(--ink);
   font-size: 13px;
   animation: tip-appear 200ms ease-out;
 }
@@ -2809,7 +2637,7 @@ button.part-eye:hover {
   display: block;
   margin: 5px 0 10px;
   line-height: 1.5;
-  color: light-dark(var(--light-ink), #bbc3cf);
+  color: var(--ink-soft);
 }
 .performance-tip a {
   display: inline-flex;
@@ -2826,10 +2654,10 @@ button.part-eye:hover {
   width: 32px;
   height: 32px;
   margin: -8px -8px 0 0;
-  border-radius: 5px;
+  border-radius: 6px;
 }
 .performance-tip > button:hover {
-  background: light-dark(var(--light-hover), #343b49);
+  background: var(--lifted);
 }
 @keyframes tip-appear {
   from {
@@ -2939,11 +2767,11 @@ button.part-eye:hover {
   display: grid;
   gap: 6px;
   font-size: 13px;
-  color: light-dark(var(--light-ink), #dfe2e6);
+  color: var(--ink);
 }
 .feedback-form label > span small {
-  color: light-dark(var(--light-secondary), #8d929a);
-  font-size: 11.5px;
+  color: var(--ink-soft);
+  font-size: 12px;
   font-weight: 400;
   margin-left: 4px;
 }
@@ -2952,10 +2780,10 @@ button.part-eye:hover {
   width: 100%;
   min-width: 0;
   padding: 9px 11px;
-  border-radius: 6px;
-  border: 1px solid light-dark(var(--light-border), #4a4e55);
-  background: light-dark(var(--light-surface), #121314);
-  color: light-dark(var(--light-ink), #eef0f1);
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: var(--raised);
+  color: var(--ink);
   font: inherit;
   font-size: 14px;
   -webkit-user-select: text;
@@ -2988,7 +2816,7 @@ button.part-eye:hover {
 }
 .feedback-kinds legend {
   font-size: 13px;
-  color: light-dark(var(--light-ink), #dfe2e6);
+  color: var(--ink);
   margin-bottom: 7px;
   padding: 0;
 }
@@ -2996,17 +2824,16 @@ button.part-eye:hover {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 7px 12px;
-  border-radius: 999px;
-  border: 1px solid light-dark(var(--light-border), #44484f);
-  background: light-dark(var(--light-panel), #1f2125);
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--raised);
   cursor: pointer;
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .feedback-kinds label:has(input:checked) {
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 16%, light-dark(var(--light-panel), #1f2125));
-  color: light-dark(var(--light-ink), #fff);
+  background: var(--lifted);
+  color: var(--ink);
+  font-weight: 600;
 }
 .feedback-kinds label:has(input:focus-visible) {
   outline: 2px solid var(--accent-bright);
@@ -3018,8 +2845,8 @@ button.part-eye:hover {
 }
 .feedback-count {
   justify-self: end;
-  font-size: 11px;
-  color: light-dark(var(--light-secondary), #8d929a);
+  font-size: 12px;
+  color: var(--ink-soft);
 }
 .feedback-trap {
   position: absolute;
@@ -3031,16 +2858,15 @@ button.part-eye:hover {
 .feedback-dialog p.feedback-note {
   font-size: 12px;
   line-height: 1.55;
-  color: light-dark(var(--light-secondary), #9a9ea6);
+  color: var(--ink-soft);
 }
 .feedback-dialog p.feedback-error {
   font-size: 13px;
   line-height: 1.5;
   color: light-dark(var(--light-red), #ffb4a8);
   padding: 9px 12px;
-  border-radius: 6px;
+  border-radius: 8px;
   background: light-dark(var(--light-panel), #3a1f1c);
-  border: 1px solid light-dark(var(--light-red), #6b3530);
 }
 .feedback-submit {
   justify-self: start;
@@ -3050,7 +2876,7 @@ button.part-eye:hover {
   gap: 8px;
   min-height: 38px;
   padding: 0 18px;
-  border-radius: 6px;
+  border-radius: 8px;
   background: var(--accent);
   color: light-dark(#fff, #0b1416);
   font-size: 13.5px;
@@ -3079,7 +2905,7 @@ button.part-eye:hover {
 .feedback-done output {
   font-size: 14px;
   line-height: 1.6;
-  color: light-dark(var(--light-ink), #dfe2e6);
+  color: var(--ink);
 }
 .feedback-spin {
   animation: feedback-spin 0.8s linear infinite;
@@ -3105,7 +2931,7 @@ button.part-eye:hover {
    other chips give up their labels first, then the GitHub byline gives up
    its words. */
 .info-button.chip {
-  color: light-dark(var(--light-ink), #dde1e6);
+  color: var(--ink);
 }
 @media (max-width: 900px) {
   /* The long Feedback label needs the room: the byline becomes just the

@@ -1,4 +1,5 @@
 'use client';
+import { hueStyle } from '@/lib/palette';
 import {
   useEffect,
   useRef,
@@ -315,11 +316,19 @@ export default function BuildWorkspace({
             Fitting the parts…
           </output>
         )}
-        <button aria-pressed={airflow} onClick={onToggleAirflow}>
+        <button
+          style={hueStyle('cooling')}
+          aria-pressed={airflow}
+          onClick={onToggleAirflow}
+        >
           <Wind size={14} aria-hidden="true" />
           Airflow
         </button>
-        <button aria-pressed={power} onClick={onTogglePower}>
+        <button
+          style={hueStyle('power')}
+          aria-pressed={power}
+          onClick={onTogglePower}
+        >
           <Zap size={14} aria-hidden="true" />
           Power
         </button>
@@ -553,7 +562,6 @@ function SlotSection({
         <span className="build-slot-text">
           <span className="build-slot-label">{slotLabel[slot]}</span>
           <strong>{chosen.name}</strong>
-          <small>{chosen.summary}</small>
         </span>
         <span
           className={'build-slot-status status-' + status}

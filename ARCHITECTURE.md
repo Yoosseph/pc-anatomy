@@ -546,14 +546,22 @@ These interaction decisions are settled, and re-opening them has been tried:
   until Reset, so returning to the tower having asked for air does not switch
   it off again. The switch is absent where there are no fans, and airflow
   follows the Cooling category — hide the fans and the arrows go with them.
+- **One theme, on every page.** Everything around the stage sits on one
+  surface, `--panel`, so the 3D view is the only dark ground. A control is a
+  filled `--raised` shape with no outline, `--lifted` when pointed at or
+  chosen; anything floating is `--float`. There is one typeface, no
+  capitals for labels and nothing under 12px. Colour is spent on three
+  things: a part's icon, what is selected, and a result that needs reading
+  (fits, conflicts). The Auto key is the only solid accent in the explorer.
+  The tokens are at the top of `workbench.css`; use them rather than a new
+  grey.
 - **One colour per kind of part, on every page.** Boards are green,
   processors blue, graphics violet, memory lime, storage amber, cooling cyan,
   power orange, displays pink and the chassis steel; a whole machine takes the
-  site's accent. The parts list, the detail panel, search, the breadcrumbs, the
+  site's accent. The parts list, the detail panel, search, the
   comparison picker and the build workspace's slots all use the same one, so a
-  part is recognisable by colour before its name is read. The build workspace
-  also marks an option in its maker's colour. `lib/palette.ts` says which colour a
-  scale, system or category takes and sets `--hue` on the element; the
+  part is recognisable by colour before its name is read. `lib/palette.ts`
+  says which colour a scale, system or category takes and sets `--hue` on the element; the
   stylesheets colour from `var(--hue)`, mixing it with `color-mix()` for
   tints and borders. The interface's colours are not the model's: the 3D
   pieces keep the quieter tints in `concept.ts`, which are tuned to sit under

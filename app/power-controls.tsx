@@ -53,7 +53,7 @@ export default function PowerControls({
         >
           <div className="power-heading">
             <strong>Follow the power</strong>
-            <span>FROM THE PSU</span>
+            <span>From the PSU</span>
             <button
               className="power-legend-toggle"
               aria-expanded={expanded}

@@ -247,7 +247,7 @@ export function createViewer(
           : state.view === 'front'
             ? cameraDirection.set(0, 0.05, 1)
             : state.view === 'back'
-              ? cameraDirection.set(0, 0.05, -1)
+              ? cameraDirection.set(...(cameraProfile?.back ?? [0, 0.05, -1]))
               : cameraProfile?.direction && !focus
                 ? cameraDirection.set(...cameraProfile.direction)
                 : state.level === 'motherboard' && state.explode < 15 && !focus

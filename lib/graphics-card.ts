@@ -4,6 +4,13 @@ import type { ModelTools } from './hardware.ts';
 import type { Vec3 } from './layout.ts';
 import type { Finisher } from './materials.ts';
 import { glowMaterial } from './parts.ts';
+import {
+  BRACKET_MM,
+  SLOT_OFFSET_MM,
+  SLOT_PITCH_MM,
+  slotPlate,
+  socketOpenings,
+} from './slot-plate.ts';
 
 /**
  * One graphics card, built once and used at both scales.
@@ -52,6 +59,14 @@ export const CARD = {
   /** The board inside is far shorter than the cooler around it. */
   pcb: { length: 0.66, width: 0.35, centerX: -0.15 },
 };
+
+/**
+ * The display sockets, in millimetres: how many, how far apart, how far above
+ * the board, and where the row is centred. They are soldered to the board, so
+ * they are in the first slot, and they sit towards the PCIe edge, which is the
+ * stretch of the bracket the case leaves open.
+ */
+export const CARD_SOCKETS = { count: 5, pitch: 21, y: 7, z: 11 } as const;
 
 /**
  * One axial fan blade, swept and twisted, with real thickness and closed rims.
@@ -474,28 +489,27 @@ export function buildCardCooler(
     put(backplate, slash, [-L * 0.39 + i * L * 0.022, -L * 0.0025, 0]);
   }
 
-  // A perforated bracket, shared by the tower and the close-up card.
+  // The bracket: three slots of stamped sheet, its sockets in the first.
   const bracket = new T.Group();
-  for (const y of [-D * 0.45, -D * 0.24, D * 0.04, D * 0.43])
-    put(bracket, slab([L * 0.004, L * 0.012, W * 0.9], steel), [0, y, 0]);
-  for (const z of [-W * 0.45, W * 0.45])
-    put(bracket, slab([L * 0.004, D * 0.9, L * 0.013], steel), [0, 0, z]);
-  for (let i = 0; i < 22; i++)
-    put(bracket, slab([L * 0.004, D * 0.36, L * 0.005], steel), [
-      0,
-      D * 0.235,
-      -W * 0.42 + i * W * 0.04,
-    ]);
-  for (let i = 0; i < 6; i++)
-    put(bracket, slab([L * 0.004, D * 0.26, L * 0.012], steel), [
-      0,
-      -D * 0.1,
-      -W * 0.425 + i * W * 0.17,
-    ]);
-  put(bracket, slab([L * 0.04, D * 0.85, L * 0.008], steel), [
-    L * 0.013,
-    0,
-    W * 0.465,
+  bracket.add(
+    slotPlate({
+      scale: L / 348,
+      length: BRACKET_MM,
+      z: CARD_SOCKETS.z,
+      slots: 3,
+      sockets: socketOpenings(
+        CARD_SOCKETS.count,
+        CARD_SOCKETS.pitch,
+        CARD_SOCKETS.y,
+        CARD_SOCKETS.z,
+      ),
+      material: steel,
+    }),
+  );
+  put(bracket, slab([L * 0.034, L * 0.166, L * 0.005], steel), [
+    L * 0.014,
+    (L / 348) * (SLOT_OFFSET_MM + SLOT_PITCH_MM),
+    (L / 348) * (CARD_SOCKETS.z - BRACKET_MM / 2 + 0.8),
   ]);
   const blades = bladeGeometry();
   const fans = CARD.fans.map((f, index) => {
@@ -558,7 +572,7 @@ export function cardStack(L: number) {
     pcb: 0,
     /** The backplate, just under the board. */
     backplate: -L * 0.009,
-    /** The bracket spans the card's thickness, so it is centred on it. */
-    bracket: D * 0.46,
+    /** The bracket is drawn around the board, which is its own zero. */
+    bracket: 0,
   };
 }

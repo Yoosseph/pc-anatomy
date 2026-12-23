@@ -973,3 +973,41 @@ await test('each maker’s board is built in its own design, with its own slots'
     ) < 1e-6,
   );
 });
+
+await test('nothing at the back of the case stands behind a gap', () => {
+  // The supply used to sit 15 mm short of an opening larger than itself, the
+  // slot openings were 68 mm long rather than 112, and a two-slot card left
+  // two of them open. Look in from behind, just inside each opening's rim: the
+  // first thing met has to be a part standing against the panel.
+  const PANEL = -6.5; // the inside of the rear sheet
+  const raycaster = new T.Raycaster();
+  const depthAt = (model: ReturnType<typeof tower>, y: number, z: number) => {
+    raycaster.set(new T.Vector3(-12, y, z), new T.Vector3(1, 0, 0));
+    return raycaster.intersectObject(model.root, true)[0]?.point.x ?? Infinity;
+  };
+  for (const g of graphics) {
+    const model = tower({ ...defaultBuild, graphics: g });
+    const supply = box(piece(model, 'psu'));
+    const y = (supply.min.y + supply.max.y) / 2,
+      z = (supply.min.z + supply.max.z) / 2;
+    for (const [dy, dz] of [
+      [0, -1.96],
+      [0, 1.96],
+      [-1.08, 0.4],
+      [1.08, 0.4],
+    ])
+      assert.ok(
+        depthAt(model, y + dy, z + dz) < PANEL + 0.08,
+        `${g}: a gap beside the supply`,
+      );
+    const slotBox = box(piece(model, 'graphicscard'));
+    assert.ok(slotBox.min.x > PANEL - 0.12, `${g}: the card is outside`);
+    for (let slot = 0; slot < 7; slot++)
+      // Both ends of the opening, 1.5 mm in from its rim.
+      for (const end of [-2.593, 0.521])
+        assert.ok(
+          depthAt(model, 0.3063 - slot * (20.32 / 35), end) < PANEL + 0.08,
+          `${g}: slot ${slot + 1} is open`,
+        );
+  }
+});

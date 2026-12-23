@@ -10,6 +10,7 @@ import {
   Search,
   Sun,
 } from 'lucide-react';
+import SantaHat from './santa-hat';
 import { GUIDE, REPOSITORY } from './links';
 
 /** GitHub's mark (Octicons, MIT). lucide-react no longer ships brand icons. */
@@ -69,8 +70,11 @@ export default function Topbar({
         aria-label={themeAction}
         title={themeAction}
       >
-        <span className="brand-icon" aria-hidden="true">
-          <Cpu size={21} />
+        <span className="brand-mark" aria-hidden="true">
+          <span className="brand-icon">
+            <Cpu size={21} />
+          </span>
+          <SantaHat />
         </span>
         <span className="brand-copy">
           <span className="brand-name">PC Anatomy</span>

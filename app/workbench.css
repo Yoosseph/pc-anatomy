@@ -259,6 +259,21 @@ a {
   font-size: 18px;
   font-weight: 700;
 }
+/* The hat sits outside the icon, which turns over with the theme. */
+.brand-mark {
+  position: relative;
+  display: block;
+  flex: none;
+}
+.santa-hat {
+  position: absolute;
+  top: -11px;
+  left: -10px;
+  width: 30px;
+  height: 25px;
+  transform: rotate(-20deg);
+  pointer-events: none;
+}
 .brand-icon {
   display: grid;
   place-items: center;
@@ -626,7 +641,16 @@ button.part-eye:hover {
   font-weight: 600;
 }
 .product small {
+  margin-left: auto;
   font-weight: 400;
+}
+.product > svg {
+  color: var(--ink-faint);
+  transform: rotate(-90deg);
+  transition: transform 0.16s;
+}
+.product[aria-expanded='true'] > svg {
+  transform: none;
 }
 .product:hover,
 .steps button:hover {
@@ -740,8 +764,21 @@ button.part-eye:hover {
   font-weight: 600;
   white-space: nowrap;
 }
+/* The two ways out of the explorer, each lightly in a colour of its own. */
+.rail-actions .build-button {
+  --hue: var(--hue-storage);
+}
+.rail-actions .compare-button {
+  --hue: var(--hue-graphics);
+}
+.rail-actions button {
+  background: color-mix(in srgb, var(--hue) 15%, var(--panel));
+}
+.rail-actions button > svg {
+  color: var(--hue);
+}
 .rail-actions button:hover {
-  background: var(--lifted);
+  background: color-mix(in srgb, var(--hue) 24%, var(--panel));
 }
 .stage-heading {
   position: absolute;
@@ -1990,6 +2027,12 @@ button.part-eye:hover {
   .brand-icon {
     height: 32px;
     width: 32px;
+  }
+  .santa-hat {
+    top: -7px;
+    left: -9px;
+    width: 25px;
+    height: 21px;
   }
   .search-button {
     height: 34px;

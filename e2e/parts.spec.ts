@@ -61,6 +61,21 @@ test('inside a part, the eyes are for what it is made of', async ({ page }) => {
   ).not.toBeChecked();
 });
 
+test('a second click folds the open product, and a third unfolds it', async ({
+  page,
+}) => {
+  await openParts(page, '?scale=gpc');
+  const product = part(page, 'GPU').getByRole('button', { name: /^RTX 5090/ });
+  const card = product.and(page.locator('.product'));
+  await expect(page.locator('.steps')).toBeVisible();
+  await card.click();
+  await expect(page.locator('.steps')).toHaveCount(0);
+  await expect(page.locator('.in-view')).toHaveCount(0);
+  await expect(page).toHaveURL(/scale=gpc/);
+  await card.click();
+  await expect(page.locator('.steps')).toBeVisible();
+});
+
 test('rows name the parts of a changed build', async ({ page }) => {
   await openParts(page, '?scale=pc&gpu=arcb580&board=tomahawk');
   await expect(part(page, 'GPU')).toContainText('Arc B580');

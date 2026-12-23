@@ -58,7 +58,7 @@
 .comparison-brand:hover strong {
   color: var(--accent-bright);
 }
-.comparison-brand > svg {
+.comparison-brand .brand-mark > svg:first-child {
   width: 36px;
   height: 36px;
   padding: 7px;
@@ -751,7 +751,7 @@
   .comparison-brand {
     gap: 8px;
   }
-  .comparison-brand > svg {
+  .comparison-brand .brand-mark > svg:first-child {
     width: 31px;
     height: 31px;
   }
@@ -943,7 +943,7 @@
     --comparison-setup: 100px;
     --comparison-controls: 88px;
   }
-  :is(.comparison-brand > svg, .comparison-specs-button span) {
+  :is(.comparison-brand .brand-mark, .comparison-specs-button span) {
     display: none;
   }
   .comparison-specs-button {

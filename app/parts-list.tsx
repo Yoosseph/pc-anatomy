@@ -103,6 +103,10 @@ export default function PartsList(props: Props) {
   const { thing, body } = machines[machine];
 
   const rows = branches(machine);
+  // The product you are inside, folded away by a second click on it. Going to
+  // another scale unfolds it again.
+  const [folded, setFolded] = useState<LevelId | null>(null);
+  if (folded && folded !== level) setFolded(null);
   const list = useRef<HTMLUListElement>(null);
   // A row low in the rail opens below the fold, so bring what it holds up.
   useEffect(() => {
@@ -220,26 +224,33 @@ export default function PartsList(props: Props) {
                     }
                     aria-current={level === product.root ? 'true' : undefined}
                     title={`${levels[product.root].name}: ${levels[product.root].summary}`}
-                    onClick={() => onNavigate(product.root)}
+                    aria-expanded={product === current ? !folded : undefined}
+                    onClick={() => {
+                      if (product === current) setFolded(folded ? null : level);
+                      else onNavigate(product.root);
+                    }}
                   >
                     <span>{product.name}</span>
                     {product.note && <small>{product.note}</small>}
+                    {product === current && <ChevronDown size={13} />}
                   </button>
-                  {product === expanded && product.levels.length > 1 && (
-                    <div className="steps">
-                      {product.levels.map((id) => (
-                        <button
-                          key={id}
-                          aria-current={id === level ? 'true' : undefined}
-                          title={levels[id].summary}
-                          onClick={() => onNavigate(id)}
-                        >
-                          {stepName(branch, product, id)}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                  {product === current && <InView {...props} />}
+                  {product === expanded &&
+                    !folded &&
+                    product.levels.length > 1 && (
+                      <div className="steps">
+                        {product.levels.map((id) => (
+                          <button
+                            key={id}
+                            aria-current={id === level ? 'true' : undefined}
+                            title={levels[id].summary}
+                            onClick={() => onNavigate(id)}
+                          >
+                            {stepName(branch, product, id)}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  {product === current && !folded && <InView {...props} />}
                 </div>
               ))}
               {whole && system && (

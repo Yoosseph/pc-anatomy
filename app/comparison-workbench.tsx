@@ -27,6 +27,7 @@ import {
   type ComparisonViewState,
 } from '@/lib/comparison-state';
 import { hueOfCategory, hueStyle } from '@/lib/palette';
+import SantaHat from './santa-hat';
 import ComparisonPicker from './comparison-picker';
 import ComparisonViewer from './comparison-viewer';
 import ComparisonSpecs from './comparison-specs';
@@ -138,9 +139,13 @@ export default function ComparisonWorkbench({ initialLevel, onExit }: Props) {
       className="workbench comparison-workbench"
       data-active-side={state.activeSide}
     >
+      <div className="stage-frame" aria-hidden="true" />
       <header className="comparison-topbar">
         <a className="comparison-brand" href="/" aria-label="PC Anatomy">
-          <Cpu size={20} aria-hidden="true" />
+          <span className="brand-mark" aria-hidden="true">
+            <Cpu size={20} />
+            <SantaHat />
+          </span>
           <strong>PC Anatomy</strong>
         </a>
         <div className="comparison-top-actions">

@@ -7,6 +7,7 @@ import {
   ChevronDown,
   CircuitBoard,
   Cpu,
+  Droplets,
   Eye,
   EyeOff,
   Fan,
@@ -16,6 +17,7 @@ import {
   MemoryStick,
   Monitor,
   PcCase,
+  Snowflake,
   Wrench,
   X,
   Zap,
@@ -31,12 +33,13 @@ import {
   type LevelId,
 } from '@/lib/levels';
 import { categories, type Category } from '@/lib/manifest';
-import { hueOfLevel, hueOfSystem, hueStyle } from '@/lib/palette';
+import { brandStyle, hueOfLevel, hueOfSystem, hueStyle } from '@/lib/palette';
 import {
   caseSystem,
   componentsIn,
   fittedName,
   installedLevels,
+  makerTag,
   products,
   rowSystem,
   stepName,
@@ -96,11 +99,25 @@ type Props = {
  * graphics card hides the card's own board, not the motherboard.
  */
 export default function PartsList(props: Props) {
-  const { level, build, visible, shownMenu, onOpenMenu, onNavigate } = props;
+  const { level, build, shownMenu, onOpenMenu, onNavigate } = props;
   const machine = systemRoot(level);
   const whole = level === machine;
   const installed = installedLevels(build);
   const { thing, body } = machines[machine];
+
+  const rows = branches(machine);
+  // The product you are inside, folded away by a second click on it. Going to
+  // another scale unfolds it again.
+  const [folded, setFolded] = useState<LevelId | null>(null);
+  if (folded && folded !== level) setFolded(null);
+  const list = useRef<HTMLUListElement>(null);
+  // A row low in the rail opens below the fold, so bring what it holds up.
+  useEffect(() => {
+    list.current
+      ?.querySelector('.part-body')
+      ?.closest('.part')
+      ?.scrollIntoView({ block: 'nearest' });
+  }, [shownMenu]);
 
   const eye = (system: Category | null, label: string) => {
     if (!whole) return null;
@@ -110,16 +127,10 @@ export default function PartsList(props: Props) {
           className="part-eye built-in"
           title={`${label} is part of the board here, and hides with it`}
         >
-          {visible.includes('Board') ? <Eye size={16} /> : <EyeOff size={16} />}
+          {isShown(props, 'Board') ? <Eye size={16} /> : <EyeOff size={16} />}
         </span>
       );
-    return (
-      <VisibilityButton
-        label={label}
-        shown={visible.includes(system)}
-        onToggle={() => props.onToggleCategory(system)}
-      />
-    );
+    return <SystemEye {...props} system={system} label={label} />;
   };
 
   /** One row, open or closed. */
@@ -133,7 +144,7 @@ export default function PartsList(props: Props) {
     content: React.ReactNode,
   ) => {
     const open = shownMenu === menu;
-    const off = whole && !visible.includes(system ?? 'Board');
+    const off = whole && !isShown(props, system ?? 'Board');
     return (
       <li
         key={label}
@@ -173,17 +184,21 @@ export default function PartsList(props: Props) {
         <h2>Parts in this {thing}</h2>
         {whole && <ToggleAll {...props} />}
       </div>
-      <ul className="parts">
-        {branches(machine).map((branch) => {
+      <ul
+        className="parts"
+        ref={list}
+        style={{ '--rows': rows.length + 1 } as React.CSSProperties}
+      >
+        {rows.map((branch) => {
           const system = rowSystem(branch);
           const here = menuRoot(level) === branch.root;
-          const list = products(branch);
-          const current = list.find((p) => p.levels.includes(level));
+          const items = products(branch);
+          const current = items.find((p) => p.levels.includes(level));
           // The product whose scales are laid out: the one on the stage, or
           // the one this machine has fitted.
           const expanded =
             current ??
-            list.find((p) => machine !== 'pc' || installed.has(p.root));
+            items.find((p) => machine !== 'pc' || installed.has(p.root));
           return row(
             branch.root,
             branch.label,
@@ -192,7 +207,7 @@ export default function PartsList(props: Props) {
             system,
             here,
             <>
-              {list.map((product) => (
+              {items.map((product) => (
                 <div key={product.root}>
                   <button
                     className={
@@ -206,26 +221,39 @@ export default function PartsList(props: Props) {
                     }
                     aria-current={level === product.root ? 'true' : undefined}
                     title={`${levels[product.root].name}: ${levels[product.root].summary}`}
-                    onClick={() => onNavigate(product.root)}
+                    aria-expanded={product === current ? !folded : undefined}
+                    onClick={() => {
+                      if (product === current) setFolded(folded ? null : level);
+                      else onNavigate(product.root);
+                    }}
                   >
-                    <span>{product.name}</span>
-                    {product.note && <small>{product.note}</small>}
+                    <ProductTag
+                      id={product.root}
+                      icon={rowIcon[branch.label]}
+                    />
+                    <span className="product-name">
+                      {product.name}
+                      <small>{product.note}</small>
+                    </span>
+                    {product === current && <ChevronDown size={13} />}
                   </button>
-                  {product === expanded && product.levels.length > 1 && (
-                    <div className="steps">
-                      {product.levels.map((id) => (
-                        <button
-                          key={id}
-                          aria-current={id === level ? 'true' : undefined}
-                          title={levels[id].summary}
-                          onClick={() => onNavigate(id)}
-                        >
-                          {stepName(branch, product, id)}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                  {product === current && <InView {...props} />}
+                  {product === expanded &&
+                    !folded &&
+                    product.levels.length > 1 && (
+                      <div className="steps">
+                        {product.levels.map((id) => (
+                          <button
+                            key={id}
+                            aria-current={id === level ? 'true' : undefined}
+                            title={levels[id].summary}
+                            onClick={() => onNavigate(id)}
+                          >
+                            {stepName(branch, product, id)}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  {product === current && !folded && <InView {...props} />}
                 </div>
               ))}
               {whole && system && (
@@ -261,6 +289,34 @@ export default function PartsList(props: Props) {
         </button>
       </div>
     </>
+  );
+}
+
+/** What a product with no maker's tag shows instead, where its row has two. */
+const productIcon: Partial<Record<LevelId, typeof Box>> = {
+  cooler: Snowflake,
+  liquid: Droplets,
+  nvme: MemoryStick,
+};
+
+/** A small mark before a product's name: its maker's, or what it is. */
+function ProductTag({ id, icon }: { id: LevelId; icon?: typeof Box }) {
+  const maker = makerTag(id);
+  if (maker)
+    return (
+      <i
+        className="product-tag"
+        style={brandStyle(maker.brand)}
+        aria-hidden="true"
+      >
+        {maker.text}
+      </i>
+    );
+  const Icon = productIcon[id] ?? icon ?? Box;
+  return (
+    <i className="product-tag" aria-hidden="true">
+      <Icon size={13} />
+    </i>
   );
 }
 
@@ -304,27 +360,17 @@ function MachinePicker({
   }, [open]);
   return (
     <div className="machine" ref={box}>
-      <div className={'machine-bar' + (whole ? ' active' : '')}>
-        <button
-          className="machine-name"
-          aria-current={whole ? 'true' : undefined}
-          title={`Show the whole ${machines[machine].thing}`}
-          onClick={() => onNavigate(machine)}
-        >
-          <Icon size={19} strokeWidth={1.7} />
-          <span>{levels[machine].name}</span>
-        </button>
-        <button
-          ref={toggle}
-          className="machine-toggle"
-          aria-expanded={open}
-          aria-label="Choose a machine"
-          title="Choose a machine"
-          onClick={() => setOpen(!open)}
-        >
-          <ChevronDown size={16} />
-        </button>
-      </div>
+      <button
+        ref={toggle}
+        className={'machine-toggle' + (whole ? ' active' : '')}
+        aria-expanded={open}
+        aria-label={`Choose a machine: ${levels[machine].name}`}
+        onClick={() => setOpen(!open)}
+      >
+        <Icon size={19} strokeWidth={1.7} />
+        <span>{levels[machine].name}</span>
+        <ChevronDown size={16} />
+      </button>
       <button
         className="mobile-close"
         aria-label="Close parts"
@@ -357,22 +403,43 @@ function MachinePicker({
   );
 }
 
-function VisibilityButton({
+/**
+ * Whether any of a system is on the stage. Its components can also be hidden
+ * one at a time, from here or from the part card.
+ */
+function isShown(
+  { level, visible, hidden }: Pick<Props, 'level' | 'visible' | 'hidden'>,
+  system: Category,
+) {
+  return (
+    visible.includes(system) &&
+    componentsIn(level).some(
+      (c) => c.category === system && !hidden.includes(c.id),
+    )
+  );
+}
+
+function SystemEye({
+  system,
   label,
-  shown,
-  onToggle,
-}: {
-  label: string;
-  shown: boolean;
-  onToggle: () => void;
-}) {
+  ...props
+}: Props & { system: Category; label: string }) {
+  const shown = isShown(props, system);
   const action = `${shown ? 'Hide' : 'Show'} ${label}`;
   return (
     <button
       className="part-eye"
       aria-label={action}
       title={action}
-      onClick={onToggle}
+      onClick={() => {
+        // Switched on, but with every component hidden: bring those back.
+        if (!shown && props.visible.includes(system))
+          for (const c of componentsIn(props.level))
+            if (c.category === system)
+              props.onSetConceptVisible(c.id, system, true);
+        if (shown || !props.visible.includes(system))
+          props.onToggleCategory(system);
+      }}
     >
       {shown ? <Eye size={16} /> : <EyeOff size={16} />}
     </button>
@@ -402,7 +469,7 @@ function InView(props: Props) {
       </div>
       {systems.map((system) => {
         const open = unfolded === system;
-        const shown = props.visible.includes(system);
+        const shown = isShown(props, system);
         return (
           <div
             key={system}
@@ -417,11 +484,7 @@ function InView(props: Props) {
                 <ChevronDown size={13} />
                 <span>{system}</span>
               </button>
-              <VisibilityButton
-                label={system}
-                shown={shown}
-                onToggle={() => props.onToggleCategory(system)}
-              />
+              <SystemEye {...props} system={system} label={system} />
             </div>
             {open && <Components {...props} system={system} all />}
           </div>

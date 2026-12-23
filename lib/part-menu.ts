@@ -4,10 +4,12 @@ import {
   boardOptions,
   brandName,
   fittedParts,
+  type Brand,
   type DesktopBuild,
 } from './desktop-build.ts';
 import { levels, systemRoot, type Branch, type LevelId } from './levels.ts';
 import { isLevelRoot, manifest } from './manifest.ts';
+import { brandOf } from './palette.ts';
 
 /**
  * What the parts list says about each part: which products its row holds,
@@ -24,25 +26,48 @@ export type MenuId = LevelId | 'case' | 'none';
 export interface Product {
   root: LevelId;
   name: string;
-  /** Who makes it, or what sets it apart from its neighbours. */
+  /** Who makes it and what sets it apart, for the line under the name. */
   note: string;
   levels: LevelId[];
 }
 
-/** Names cut to fit a row, where the scale's own name is a longer label. */
+/** Names cut to fit a row, with the line under them. */
 const rowNames: Partial<Record<LevelId, [name: string, note: string]>> = {
-  motherboard: ['X670E', 'ASUS'],
-  z890: ['Z890', 'ASUS'],
-  b650m: ['B650M', 'ASUS'],
-  tomahawk: ['X870 Tomahawk', 'MSI'],
-  aorus: ['Z890 AORUS Elite', 'GIGABYTE'],
-  b850m: ['B850M Pro RS', 'ASRock'],
-  psu650: ['TUF 650W Bronze', 'Fixed cables'],
-  psubronze: ['TUF 750W Bronze', 'Fixed cables'],
-  psu: ['TUF 850W Gold', 'Modular'],
-  psu1000: ['TUF 1000W Gold', 'Modular'],
-  psu1200: ['TUF 1200W Gold', 'Modular'],
+  motherboard: ['X670E', 'ASUS · AM5 · ATX'],
+  z890: ['Z890', 'ASUS · LGA 1851 · ATX'],
+  b650m: ['B650M', 'ASUS · AM5 · micro-ATX'],
+  tomahawk: ['X870 Tomahawk', 'MSI · AM5 · ATX'],
+  aorus: ['Z890 AORUS Elite', 'GIGABYTE · LGA 1851 · ATX'],
+  b850m: ['B850M Pro RS', 'ASRock · AM5 · micro-ATX'],
+  psu650: ['TUF 650W Bronze', 'ASUS · Fixed cables'],
+  psubronze: ['TUF 750W Bronze', 'ASUS · Fixed cables'],
+  psu: ['TUF 850W Gold', 'ASUS · Modular'],
+  psu1000: ['TUF 1000W Gold', 'ASUS · Modular'],
+  psu1200: ['TUF 1200W Gold', 'ASUS · Modular'],
+  fan: ['Case fan', 'Frame, impeller and motor'],
+  cooler: ['CPU cooler', 'Heat pipes and fin stack'],
+  liquid: ['Liquid cooling', 'Radiator, pump and tubing'],
+  ssd: ['SATA SSD', '2.5-inch drive'],
+  nvme: ['M.2 NVMe SSD', 'Plugs into the board'],
 };
+
+/** Whose product a row is, in the few letters its tag has room for. */
+const tags: Record<Brand, string> = {
+  nvidia: 'NV',
+  amd: 'AMD',
+  intel: 'IN',
+  asus: 'AS',
+  msi: 'MSI',
+  gigabyte: 'GB',
+  asrock: 'AR',
+};
+
+/** The maker's tag, where a product has a maker with a colour of its own. */
+export function makerTag(id: LevelId): { brand: Brand; text: string } | null {
+  const brand =
+    brandOf(id) ?? (rowNames[id]?.[1].startsWith('ASUS') ? 'asus' : undefined);
+  return brand ? { brand, text: tags[brand] } : null;
+}
 
 /**
  * The products a row holds. A scale whose parent is outside the menu starts
@@ -52,7 +77,7 @@ const rowNames: Partial<Record<LevelId, [name: string, note: string]>> = {
 export function products(branch: Branch): Product[] {
   const found: Product[] = [];
   for (const id of branch.levels) {
-    const { name, submenu, submenuNote, parent } = levels[id];
+    const { name, summary, submenu, submenuNote, parent } = levels[id];
     const inside = found.find((p) => parent && p.levels.includes(parent));
     if (inside && !submenu) {
       inside.levels.push(id);
@@ -60,7 +85,7 @@ export function products(branch: Branch): Product[] {
     }
     const [rowName, note] = rowNames[id] ?? [
       submenu ?? name,
-      submenuNote?.split(' · ')[0] ?? '',
+      (submenuNote ?? summary).replace(/ · (installed|for comparison)$/, ''),
     ];
     found.push({ root: id, name: rowName, note, levels: [id] });
   }

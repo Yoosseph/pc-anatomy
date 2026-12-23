@@ -70,10 +70,10 @@ export default function DetailPanel({
             <div className="detail-top">
               <span className="detail-kind">
                 <i aria-hidden="true" />
-                {selected.category} /{' '}
+                {selected.category},{' '}
                 {selected.representationType === 'logical'
-                  ? 'ARCHITECTURE'
-                  : 'HARDWARE'}
+                  ? 'architecture'
+                  : 'hardware'}
               </span>
               <button aria-label="Close component details" onClick={onClose}>
                 <X size={17} />
@@ -82,8 +82,8 @@ export default function DetailPanel({
             <SheetTitle>{selected.name}</SheetTitle>
             <div className="instance-label">
               {selection?.instance !== undefined
-                ? 'INSTANCE ' + String(selection.instance + 1).padStart(2, '0')
-                : 'COMPONENT GROUP'}
+                ? 'Number ' + (selection.instance + 1)
+                : 'Component group'}
             </div>
             <SheetDescription>{selected.description}</SheetDescription>
             <div className="purpose">

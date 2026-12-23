@@ -61,6 +61,21 @@ test('inside a part, the eyes are for what it is made of', async ({ page }) => {
   ).not.toBeChecked();
 });
 
+test('a second click folds the open product, and a third unfolds it', async ({
+  page,
+}) => {
+  await openParts(page, '?scale=gpc');
+  const product = part(page, 'GPU').getByRole('button', { name: /^RTX 5090/ });
+  const card = product.and(page.locator('.product'));
+  await expect(page.locator('.steps')).toBeVisible();
+  await card.click();
+  await expect(page.locator('.steps')).toHaveCount(0);
+  await expect(page.locator('.in-view')).toHaveCount(0);
+  await expect(page).toHaveURL(/scale=gpc/);
+  await card.click();
+  await expect(page.locator('.steps')).toBeVisible();
+});
+
 test('rows name the parts of a changed build', async ({ page }) => {
   await openParts(page, '?scale=pc&gpu=arcb580&board=tomahawk');
   await expect(part(page, 'GPU')).toContainText('Arc B580');
@@ -72,7 +87,9 @@ test('the machine picker switches machines and closes on Escape', async ({
 }, testInfo) => {
   await openParts(page);
   const picker = page.getByRole('button', { name: 'Choose a machine' });
-  await picker.click();
+  // The name opens it, not only the arrow.
+  await picker.getByText('Desktop PC').click();
+  await expect(page.locator('.system-picker')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.locator('.system-picker')).toBeHidden();
   await expect(picker).toBeFocused();
@@ -84,4 +101,31 @@ test('the machine picker switches machines and closes on Escape', async ({
   await expect(page.locator('.parts-heading')).toContainText(
     'Parts in this laptop',
   );
+});
+
+test('choosing the machine you are in goes back to the whole of it', async ({
+  page,
+}) => {
+  await openParts(page, '?scale=gpc');
+  await page.getByRole('button', { name: 'Choose a machine' }).click();
+  await page
+    .locator('.system-picker')
+    .getByRole('button', { name: 'Desktop PC' })
+    .click();
+  await expect(page).not.toHaveURL(/scale=gpc/);
+});
+
+test('a part hidden from its card is shown as hidden, and its eye brings it back', async ({
+  page,
+}, testInfo) => {
+  await page.goto('/?scale=pc&part=graphicscard');
+  await page
+    .locator('.detail-actions')
+    .getByRole('button', { name: 'Hide' })
+    .click();
+  if (testInfo.project.name === 'mobile')
+    await page.getByRole('button', { name: 'Toggle systems' }).click();
+  await expect(part(page, 'GPU')).toContainText('Hidden');
+  await page.getByRole('button', { name: 'Show GPU' }).click();
+  await expect(part(page, 'GPU')).toContainText('RTX 5090');
 });

@@ -36,11 +36,7 @@ export default function Disassembly({
     <section className="disassembly" aria-label={sectionLabel}>
       <div className="disassembly-intro">
         <button
-          className={
-            'play' +
-            (playing ? ' running' : '') +
-            (!playing && explode < 1 ? ' idle' : '')
-          }
+          className={'play' + (playing ? ' running' : '')}
           onClick={onToggleAuto}
           aria-label={
             playing
@@ -54,7 +50,7 @@ export default function Disassembly({
         <div className="disassembly-label">
           <div>
             <strong>{title ?? (logical ? 'Expand' : 'Disassemble')}</strong>
-            <span>DRAG OR PLAY</span>
+            <span>Drag or play</span>
           </div>
         </div>
       </div>
@@ -78,11 +74,6 @@ export default function Disassembly({
           aria-label={sliderLabel}
           aria-valuetext={valueText ?? `${explodePercent} percent`}
         />
-        <div className="ruler" aria-hidden="true">
-          {Array.from({ length: 41 }, (_, i) => (
-            <i key={i} />
-          ))}
-        </div>
       </div>
       <div className="disassembly-readout">
         <output>{explodePercent}%</output>

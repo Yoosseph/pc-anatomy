@@ -145,6 +145,7 @@ export default function Home() {
           : (selected ? ' has-selection' : '') + (logical ? ' logical' : ''))
       }
     >
+      <div className="stage-frame" aria-hidden="true" />
       {building ? (
         <Suspense fallback={null}>
           <BuildWorkspace

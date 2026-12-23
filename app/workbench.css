@@ -240,9 +240,9 @@ a {
   inset: 0 0 auto;
   height: 76px;
   display: grid;
-  /* The outer columns size to their contents and the byline is centred in
-     the space between them, so a long first button pushes it aside rather
-     than running into it. */
+  /* The outer columns size to their contents and the byline ends the space
+     between them, right beside the Feedback button, so a long label pushes it
+     aside rather than running into it. */
   grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 16px;
   align-items: center;
@@ -336,9 +336,9 @@ a {
   align-items: center;
   gap: 8px;
 }
-/* A centered, readable authorship link at every screen size. */
+/* A readable authorship link beside the header's buttons at every size. */
 .byline {
-  justify-self: center;
+  justify-self: end;
   display: flex;
   align-items: center;
   gap: 7px;
@@ -2053,7 +2053,7 @@ button.part-eye:hover {
     gap: 12px;
   }
   .byline {
-    justify-self: center;
+    justify-self: end;
   }
   .brand {
     font-size: 17px;
@@ -2833,7 +2833,7 @@ button.part-eye:hover {
     gap: 6px;
   }
   .byline {
-    justify-self: center;
+    justify-self: end;
     min-width: 0;
     max-width: 100%;
     overflow: hidden;
@@ -3070,7 +3070,7 @@ button.part-eye:hover {
      GitHub mark, in a chip of its own. The words stay in the accessibility
      tree, so the link keeps its name. */
   .byline {
-    justify-self: start;
+    justify-self: end;
     width: 34px;
     height: 34px;
     padding: 0;

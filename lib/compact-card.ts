@@ -156,6 +156,7 @@ export const inspire5060: CompactCard = {
 export function compactMount(card: CompactCard) {
   return {
     length: card.length,
+    slots: 2,
     edge: [-card.length / 2 + 94.5, card.pcb.halfZ + 5] as [number, number],
     socket: [card.power, 7, -card.pcb.halfZ] as Vec3,
     faces: 'edge' as const,
@@ -632,9 +633,9 @@ export function buildCompactCard(tools: ModelTools, card: CompactCard) {
   // ── Bracket and backplate ──────────────────────────────────────────────
   register(
     id('bracket'),
-    kit.bracket(W - 4, Y.shroud + 2.5 - Y.backplate),
+    kit.bracket(2, 6.5, edge[1]),
     -L / 2 - 1.5,
-    (Y.shroud + 2.5 + Y.backplate) / 2,
+    0,
     0,
     [-2, 0, 0],
   );

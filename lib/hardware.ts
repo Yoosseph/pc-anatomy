@@ -7,7 +7,12 @@ import { cardAirflow, type FlowStream } from './airflow.ts';
 import type { Vec3 } from './layout.ts';
 import type { BoardVariant } from './pcb.ts';
 import { finishes } from './materials.ts';
-import { buildCardCooler, CARD, cardStack } from './graphics-card.ts';
+import {
+  buildCardCooler,
+  CARD,
+  CARD_SOCKETS,
+  cardStack,
+} from './graphics-card.ts';
 import { buildCapacitor, buildChip, buildHeader, buildScrew } from './parts.ts';
 
 export type ModelTools = {
@@ -387,8 +392,8 @@ export function buildHardware(tools: ModelTools) {
       hdmi ? 'hdmi' : 'displayport',
       port,
       -168,
-      seat.bracket / (L / 348) - CARD.depth * 348 * 0.1,
-      -49.6 + i * 24.8,
+      CARD_SOCKETS.y,
+      CARD_SOCKETS.z + (i - 2) * CARD_SOCKETS.pitch,
       [-2.25, 0, (i - 2) * 0.15],
     );
   }

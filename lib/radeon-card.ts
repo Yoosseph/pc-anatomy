@@ -493,14 +493,7 @@ export function buildRadeonCard(tools: ModelTools) {
       register('rxfastener', kit.screw(2.2), x, Y.shroud + 3, z, [0, 5.7, 0]);
 
   // ── Bracket and backplate ──────────────────────────────────────────────
-  register(
-    'rxbracket',
-    kit.bracket(W - 6, Y.shroud + 3 - Y.backplate),
-    -L / 2 - 1.5,
-    (Y.shroud + 3 + Y.backplate) / 2,
-    0,
-    [-2, 0, 0],
-  );
+  register('rxbracket', kit.bracket(3, 8, 60), -L / 2 - 1.5, 0, 0, [-2, 0, 0]);
   const back = chamfered(L / 2, W / 2, 10);
   back.holes.push(rect(62, -46, L / 2 - 10, 46));
   const backplate = new T.Group();

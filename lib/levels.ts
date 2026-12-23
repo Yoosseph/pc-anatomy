@@ -83,6 +83,8 @@ export interface LevelDef {
     padding?: number;
     minimumDistance?: number;
     direction?: readonly [number, number, number];
+    /** Where the Back view stands, if the back is not simply −Z. */
+    back?: readonly [number, number, number];
   };
   /** The concept whose `open` leads here: the thing you drilled into. */
   concept: string;
@@ -188,6 +190,8 @@ export const levels: Record<LevelId, LevelDef> = {
     summary: 'Case, board, power, storage and cooling',
     kind: 'physical',
     concept: 'pc',
+    // The rear panel, where the ports are, not the blank side behind the board.
+    camera: { back: [-1, 0.05, 0] },
     spread: 2.4,
     phases: dissectionPhases,
     detailed: true,

@@ -11,6 +11,7 @@ import {
   buildScrew,
   glowMaterial,
 } from './parts.ts';
+import { SLOT_OFFSET_MM, SLOT_PITCH_MM, slotPlate } from './slot-plate.ts';
 import { filterWeaveTexture } from './surfaces.ts';
 
 /**
@@ -59,10 +60,12 @@ export type CaseShell = {
   slotZ: number;
   slotPitch: number;
   slots: number;
+  /** How many of them, from the top, the installed card's bracket fills. */
+  slotsTaken: number;
+  /** An opening's length, along Z. */
+  slotLength: number;
   /** The supply's rear face, which shows through its own opening. */
-  psu: { y: number; z: number; up: number; across: number };
-  /** The supply's centre, front to back, which its floor intake sits under. */
-  psuX: number;
+  psu: { x: number; y: number; z: number; up: number; across: number };
   /** The rear exhaust fan's mounting: its centre and its frame size. */
   exhaust: { y: number; z: number; size: number };
   /**
@@ -231,18 +234,21 @@ export function buildChassis(
   // Square, and inside the fan's 105 mm screw pattern, so the four screws
   // land on steel rather than on the grille.
   const fanHole = s.exhaust.size - 0.6;
-  const rearHoles: Rect[] = [
-    [s.io.across, s.io.up, s.io.z - MIDZ, s.io.y],
-    [s.psu.across, s.psu.up, s.psu.z - MIDZ, s.psu.y],
-  ];
+  // The supply's opening is a little smaller than the supply, so the sheet
+  // frames it. It used to be larger, with the supply standing 15 mm behind it.
+  const psuHole = { across: s.psu.across - 0.28, up: s.psu.up - 0.2 };
+  const rearHoles: Rect[] = [[s.io.across, s.io.up, s.io.z - MIDZ, s.io.y]];
+  // Only the I/O opening has a lip. The supply, the card's bracket and the
+  // slot covers all lie flat against the inside of the sheet.
+  const lipped = rearHoles.length;
+  rearHoles.push([psuHole.across, psuHole.up, s.psu.z - MIDZ, s.psu.y]);
   for (let i = 0; i < s.slots; i++)
     rearHoles.push([
-      1.94,
-      s.slotPitch * 0.84,
+      s.slotLength,
+      s.slotPitch * 0.86,
       s.slotZ - MIDZ,
       s.slotY - i * s.slotPitch,
     ]);
-  const lipped = rearHoles.length;
   rearHoles.push([fanHole, fanHole, s.exhaust.z - MIDZ, s.exhaust.y]);
   for (const [w, h, cz, cy] of plateWithHoles(
     WIDTH - COL * 2,
@@ -251,8 +257,6 @@ export function buildChassis(
   ))
     put(frame, sheet([0.1, h, w], steel), [REAR + 0.05, cy, MIDZ + cz]);
   // A returned lip round each opening, so the cuts have an edge you can read.
-  // Not round the fan's: the fan frame sits against the inside of the sheet
-  // there, and a lip would be inside the frame.
   for (const [w, h, cz, cy] of rearHoles.slice(0, lipped)) {
     for (const sz of [-1, 1])
       put(frame, slab([0.13, h + 0.09, 0.05], steelInner, 0.01), [
@@ -287,6 +291,21 @@ export function buildChassis(
         REAR - 0.02,
         s.exhaust.y + sy * s.exhaust.size * 0.4375,
         s.exhaust.z + sz * s.exhaust.size * 0.4375,
+      ]);
+      // The supply's own four, through a tab left in each corner of its
+      // opening.
+      const TAB = 0.42;
+      put(frame, sheet([0.1, TAB, TAB], steel), [
+        REAR + 0.05,
+        s.psu.y + (sy * (psuHole.up - TAB)) / 2,
+        s.psu.z + (sz * (psuHole.across - TAB)) / 2,
+      ]);
+      const fixing = buildScrew(material, 0.085);
+      fixing.rotation.z = Math.PI / 2;
+      put(frame, fixing, [
+        REAR - 0.02,
+        s.psu.y + sy * (psuHole.up / 2 - 0.16),
+        s.psu.z + sz * (psuHole.across / 2 - 0.16),
       ]);
     }
 
@@ -340,7 +359,7 @@ export function buildChassis(
   const psuIntake: Rect = [
     s.psu.across - 1.1,
     s.psu.across - 1.1,
-    s.psuX - MIDX,
+    s.psu.x - MIDX,
     s.psu.z - MIDZ,
   ];
   for (const [w, h, cx, cz] of plateWithHoles(
@@ -566,22 +585,24 @@ export function buildChassis(
 
   // ── Expansion slot covers ───────────────────────────────────────────────
   const covers = new T.Group();
-  // The installed 3.6-slot card occupies the first four openings.
-  for (let i = 4; i < s.slots; i++) {
-    const cover = new T.Group();
-    put(
-      cover,
-      slab([0.07, s.slotPitch * 0.78, 1.9], steelInner, 0.012),
-      [0, 0, 0],
-    );
-    // The thumbscrew tab that holds it, folded toward the inside.
-    put(cover, slab([0.22, 0.3, 0.26], steelInner, 0.02), [
-      0.11,
-      s.slotPitch * 0.42,
-      0.82,
+  // One for every opening the card's bracket leaves, so a two-slot card gets
+  // more of them than a three-slot one. The same stamped sheet as the bracket,
+  // in the same plane.
+  const coverSteel = finish('steel', '#4a5258');
+  for (let i = s.slotsTaken; i < s.slots; i++) {
+    const cover = slotPlate({
+      scale: s.slotPitch / SLOT_PITCH_MM,
+      length: 122,
+      slots: 1,
+      material: coverSteel,
+    });
+    put(covers, cover, [
+      REAR + 0.125,
+      s.slotY -
+        i * s.slotPitch -
+        (SLOT_OFFSET_MM * s.slotPitch) / SLOT_PITCH_MM,
+      s.slotZ,
     ]);
-    put(cover, buildScrew(material, 0.07), [0.2, s.slotPitch * 0.42, 0.82]);
-    put(covers, cover, [REAR + 0.16, s.slotY - i * s.slotPitch, s.slotZ]);
   }
   add('chassis', covers, [0, 0, 0], [-2.6, 0, 0]);
 

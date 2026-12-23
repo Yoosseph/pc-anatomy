@@ -419,9 +419,9 @@ export function buildArcCard(tools: ModelTools) {
   // ── Bracket and backplate ──────────────────────────────────────────────
   register(
     'arcbracket',
-    kit.bracket(W - 4, Y.shroud + 2.5 - Y.backplate),
+    kit.bracket(2, 6.5, 55),
     -L / 2 - 1.5,
-    (Y.shroud + 2.5 + Y.backplate) / 2,
+    0,
     0,
     [-2, 0, 0],
   );

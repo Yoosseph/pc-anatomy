@@ -7,6 +7,14 @@ import type { Vec3 } from './layout.ts';
 import { finishes } from './materials.ts';
 import { bladeGeometry } from './graphics-card.ts';
 import {
+  BRACKET_MM,
+  bracketCentre,
+  SLOT_OFFSET_MM,
+  SLOT_PITCH_MM,
+  slotPlate,
+  socketOpenings,
+} from './slot-plate.ts';
+import {
   buildCapacitor,
   buildChip,
   buildHeader,
@@ -469,23 +477,31 @@ export function cardKit(tools: ModelTools) {
     return g;
   };
 
-  /** A perforated steel bracket spanning `slots` expansion slots. */
-  const bracket = (height: number, depth: number) => {
+  /**
+   * The card's steel bracket, `slots` wide, with a row of four display sockets
+   * at height `y`, for a card whose PCIe edge is at `edge`. Drawn in the card's own frame, so it is placed at y = 0.
+   */
+  const bracket = (slots: number, y: number, edge: number) => {
+    const z = bracketCentre(edge);
     const g = new T.Group();
-    for (const y of [-depth * 0.45, -depth * 0.2, depth * 0.1, depth * 0.43])
-      put(g, slab(1.4, 4, height * 0.9, steel), 0, y, 0);
-    for (const z of [-height * 0.45, height * 0.45])
-      put(g, slab(1.4, depth * 0.9, 4.5, steel), 0, 0, z);
-    const vents = Math.floor(height / 7);
-    for (let i = 0; i < vents; i++)
-      put(
-        g,
-        slab(1.4, depth * 0.24, 1.8, steel),
-        0,
-        depth * 0.28,
-        -height * 0.42 + (i * height * 0.84) / (vents - 1),
-      );
-    put(g, slab(14, depth * 0.85, 2.8, steel), 4.5, 0, height * 0.465);
+    g.add(
+      slotPlate({
+        scale: MM,
+        length: BRACKET_MM,
+        z,
+        slots,
+        sockets: socketOpenings(4, 24, y),
+        material: steel,
+      }),
+    );
+    // The lip along the window edge that the case screws hold.
+    put(
+      g,
+      slab(12, slots * SLOT_PITCH_MM - 3, 1.6, steel),
+      5,
+      SLOT_OFFSET_MM + ((slots - 1) * SLOT_PITCH_MM) / 2,
+      z - BRACKET_MM / 2 + 0.8,
+    );
     return g;
   };
 

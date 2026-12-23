@@ -16,6 +16,7 @@ import { buildChassis, plateWithHoles, type CaseShell } from './chassis.ts';
 import { cardStack } from './graphics-card.ts';
 import { compactMount, dual5060ti, inspire5060 } from './compact-card.ts';
 import { finishes, type Finish } from './materials.ts';
+import { SLOT_OFFSET_MM } from './slot-plate.ts';
 import { roundedBox } from './geometry-cache.ts';
 import {
   boardOptions,
@@ -73,6 +74,20 @@ const BOARD_Y = BOARD_Y0 + BOARD_H / 2;
 
 /** The primary ×16 slot, and the card installed in it. */
 const SLOT1_Y = BOARD_Y - mm(32);
+/**
+ * The first expansion slot's opening. It is centred on the component side of
+ * the board in it, not on the board, and it runs 112 mm out from the
+ * motherboard: two and a half times the width of the I/O opening above it.
+ */
+const SLOT_LENGTH = mm(112);
+const SLOT_OPEN_Y = SLOT1_Y - mm(2 + SLOT_OFFSET_MM);
+const SLOT_OPEN_Z = BOARD_Z + mm(4) + SLOT_LENGTH / 2;
+/**
+ * The power supply, screwed to the inside of the rear panel. An ATX supply has
+ * no other fixing, so its rear face touches the sheet.
+ */
+const PSU_X = REAR + 0.13 + mm(75);
+const PSU_Y = FLOOR + mm(46);
 /** The 8-pin processor power connector, near the board's top rear corner. */
 const EPS_X = BOARD_X - mm(73);
 
@@ -163,6 +178,8 @@ const cardMounts: Record<
   GraphicsChoice,
   {
     length: number;
+    /** Expansion slots its bracket fills, which the cooler may overhang. */
+    slots: number;
     /** The PCIe edge connector's centre, along and across the card. */
     edge: [x: number, z: number];
     socket: Vec3;
@@ -172,6 +189,7 @@ const cardMounts: Record<
 > = {
   card: {
     length: 348,
+    slots: 3,
     edge: [-78, 66],
     socket: [32, 8, -68],
     faces: 'edge',
@@ -179,6 +197,7 @@ const cardMounts: Record<
   },
   rx9070: {
     length: 330.8,
+    slots: 3,
     edge: [-64, 60],
     socket: [70, -10, -30],
     faces: 'back',
@@ -186,6 +205,7 @@ const cardMounts: Record<
   },
   arcb580: {
     length: 272,
+    slots: 2,
     edge: [-42, 55],
     socket: [-8, 7, -52],
     faces: 'edge',
@@ -263,17 +283,19 @@ export function buildMachine(tools: ModelTools, root: T.Group) {
       up: APERTURE_W,
       across: APERTURE_H,
     },
-    slotY: SLOT1_Y,
-    slotZ: BOARD_Z + 1.55,
+    slotY: SLOT_OPEN_Y,
+    slotZ: SLOT_OPEN_Z,
+    slotLength: SLOT_LENGTH,
+    slotsTaken: cardMounts[build.graphics].slots,
     slotPitch: SLOT_PITCH,
     slots: 7,
     psu: {
-      y: FLOOR + mm(46),
+      x: PSU_X,
+      y: PSU_Y,
       z: -0.4,
       up: mm(86) + 0.1,
       across: mm(150) + 0.1,
     },
-    psuX: REAR + mm(100),
     exhaust: { y: EXHAUST[1], z: EXHAUST[2], size: mm(120) },
     // Above the board's top edge, over the 8-pin connector it feeds.
     eps: {
@@ -510,17 +532,24 @@ export function buildMachine(tools: ModelTools, root: T.Group) {
   place(psu, psuFan, [0, -ph / 2 + mm(24), 0]);
 
   // Rear face: hex exhaust grille, mains inlet and switch.
+  // The unlit inside of the box goes behind the grille: without it the holes
+  // showed the same grey sheet the grille is punched in.
+  place(psu, slab([0.02, mm(68), mm(84)], 'rubber', '#050607', 0.002), [
+    -pw / 2 - 0.002,
+    0,
+    -mm(24),
+  ]);
   const grille = buildHoneycomb(
     material,
-    ph * 0.82,
-    pd * 0.62,
+    mm(70),
+    mm(86),
     0.04,
-    mm(5),
-    '#23282b',
+    mm(3.6),
+    '#4b5359',
   );
   grille.rotation.y = Math.PI / 2;
   grille.rotation.z = Math.PI / 2;
-  place(psu, grille, [-pw / 2 - 0.01, mm(4), -mm(28)]);
+  place(psu, grille, [-pw / 2 - 0.025, 0, -mm(24)]);
   const inlet = buildMainsInlet(material, mm(26));
   inlet.rotation.y = -Math.PI / 2;
   place(psu, inlet, [-pw / 2 - 0.04, -mm(20), mm(38)]);
@@ -545,13 +574,6 @@ export function buildMachine(tools: ModelTools, root: T.Group) {
       mm(18),
     ]);
 
-  for (const sy of [-1, 1])
-    for (const sz of [-1, 1])
-      place(psu, buildScrew(material, mm(3)), [
-        -pw / 2 - 0.02,
-        sy * (ph / 2 - mm(9)),
-        sz * (pd / 2 - mm(9)),
-      ]);
   label(
     psu,
     supply.name.replace(/^ASUS /, '').toUpperCase(),
@@ -559,7 +581,7 @@ export function buildMachine(tools: ModelTools, root: T.Group) {
     2.2,
     '#9d9b8e',
   );
-  add('psu', psu, [REAR + mm(100), FLOOR + mm(46), -0.4], [-1.2, -2.4, 0]);
+  add('psu', psu, [PSU_X, PSU_Y, -0.4], [-1.2, -2.4, 0]);
 
   // Where the installed card sits, worked out here because its power cable
   // has to end on its socket. The card is placed further down, after the
@@ -627,7 +649,7 @@ export function buildMachine(tools: ModelTools, root: T.Group) {
   // plain sight through the window, passing in front of the card rather than
   // through it.
   const atxPath: Vec3[] = [
-    [REAR + mm(175) + 0.04, FLOOR + mm(46), 0.3],
+    [PSU_X + mm(75) + 0.04, FLOOR + mm(46), 0.3],
     [0.5, FLOOR + 1.8, 1.4],
     [2.6, FLOOR + 3.1, 1.4],
     [1.7, FLOOR + 3.65, 1.9],
@@ -645,9 +667,9 @@ export function buildMachine(tools: ModelTools, root: T.Group) {
   const EPS_TOP = BOARD_Y + BOARD_H / 2 + 0.26;
   const CHAMBER_Z = (TRAY + BACK) / 2;
   const epsPath: Vec3[] = [
-    [REAR + 5.19, FLOOR + 1.75, -0.55],
-    [REAR + 5.34, FLOOR + 2.1, -1.4],
-    [REAR + 5.0, FLOOR + 2.22, -2.62],
+    [PSU_X + 2.33, FLOOR + 1.75, -0.55],
+    [PSU_X + 2.48, FLOOR + 2.1, -1.4],
+    [PSU_X + 2.14, FLOOR + 2.22, -2.62],
     [REAR + 3.0, FLOOR + 2.2, -2.72],
     [REAR + 1.45, FLOOR + 2.2, -2.72],
     [REAR + 1.0, FLOOR + 2.2, TRAY],
@@ -665,7 +687,7 @@ export function buildMachine(tools: ModelTools, root: T.Group) {
   // the card and onto its socket, in from the window edge or down onto the
   // back of the board, whichever way the socket opens.
   const gpuPath: Vec3[] = [
-    [REAR + mm(175) + 0.04, FLOOR + mm(46), -0.1],
+    [PSU_X + mm(75) + 0.04, FLOOR + mm(46), -0.1],
     [0.5, FLOOR + 1.8, 1.4],
     [3.4, FLOOR + 3.1, 0.4],
     [2.3, FLOOR + 3.65, 1.5],
@@ -678,7 +700,7 @@ export function buildMachine(tools: ModelTools, root: T.Group) {
   loom(gpuPath, 0.13, '#1d2124');
   const sataPath: Vec3[] | undefined = drives.sata
     ? [
-        [REAR + mm(175) + 0.04, FLOOR + mm(46), 0.65],
+        [PSU_X + mm(75) + 0.04, FLOOR + mm(46), 0.65],
         [0.4, FLOOR + 1.3, 1.5],
         [2.8, FLOOR + 1.0, 1.5],
         [CAGE_X + mm(6), FLOOR + 1.0, -0.3 + mm(45)],
@@ -1079,7 +1101,7 @@ export function buildMachine(tools: ModelTools, root: T.Group) {
     size: mm(120),
     phase: 2.2,
     pads: true,
-    guard: true,
+    // No wire guard: the panel's own grille is the guard on this side.
     rgb: RGB[3],
   });
   const exhaustSpill = new T.PointLight(RGB[3], 6, 6, 2);
@@ -1126,8 +1148,6 @@ export function buildMachine(tools: ModelTools, root: T.Group) {
   // The card supplies its own streams: it is installed here as the complete
   // card assembly, turned over, and its airflow turns over with it.
   const CARD_INTAKE = CARD_Y - mm(mount.fan);
-  const PSU_X = REAR + mm(100),
-    PSU_Y = FLOOR + mm(46);
   airflow([
     {
       // Top intake, straight into the cooler and out of the rear exhaust:
@@ -1178,8 +1198,8 @@ export function buildMachine(tools: ModelTools, root: T.Group) {
         [PSU_X, FLOOR - 0.26, -0.4],
         [PSU_X, PSU_Y - ph / 2 + mm(24), -0.4],
         [PSU_X - 0.9, PSU_Y + mm(8), -0.5],
-        [PSU_X - pw / 2 - 0.4, PSU_Y + mm(4), -0.4 - mm(28)],
-        [REAR - 1.0, PSU_Y + mm(4), -0.4 - mm(28)],
+        [PSU_X - pw / 2 - 0.2, PSU_Y, -0.4 - mm(24)],
+        [REAR - 1.0, PSU_Y, -0.4 - mm(24)],
       ],
     },
   ]);

@@ -298,6 +298,7 @@ subsystems stop touching.
 
 | Path | Responsibility |
 | --- | --- |
+| `lib/part-menu.ts` | What the parts list shows: each row's products and their steps, the part a build has fitted there, the system its eye hides, and the components a scale draws. |
 | `lib/levels.ts` | The scale tree: parents, kind, phases, spread, menu grouping. Also `levelPath`, `branchRoot`, `submenuRoot`, `branches`, `menuRoot`. The boards and supplies a build can fit instead of the tower's are declared through `otherBoard` and `otherSupply`, which hold what they share. |
 | `lib/concept.ts` | The `Concept` shape, the eight categories and the model's tints for them, the three accuracy strings, and the `concept()` factory. |
 | `lib/concepts/*.ts` | The written catalogue, one file per subsystem. Ids are global. |
@@ -344,7 +345,7 @@ subsystems stop touching.
 | `app/use-disassembly-playback.ts` | Shared request-animation-frame playback for explorer and comparison disassembly controls. |
 | `app/build-workspace.tsx`, `build.css` | The build workspace: the parts list on one side, the verdict, the rated power and the cited checks on the other, the tower between them, either side folding to a rail, and on a phone the parts and checks as tabs under the tower. Loaded on its own, after the explorer has drawn. |
 | `app/use-build-workspace.ts`, `use-tower-build.ts` | What the workspace adds to the explorer: the tower a frame behind the chosen build, so a choice paints before the rebuild runs, and the link between a slot and the tower piece it fills. |
-| `app/topbar.tsx`, `scale-nav.tsx`, `systems-list.tsx`, `stage-heading.tsx`, `stage-tools.tsx`, `disassembly.tsx`, `search-dialog.tsx`, `detail-panel.tsx`, `about-dialog.tsx`, `feedback-dialog.tsx` | One panel each. |
+| `app/topbar.tsx`, `parts-list.tsx`, `stage-heading.tsx`, `stage-tools.tsx`, `disassembly.tsx`, `search-dialog.tsx`, `detail-panel.tsx`, `about-dialog.tsx`, `feedback-dialog.tsx` | One panel each. |
 | `app/feedback.ts`, `api/contact.ts` | The feedback form. `feedback.ts` holds the form's rules without React (limits, payload, what each response means); `api/contact.ts` is the only server code, a Vercel Function that validates a message and emails it through Resend. It reads its key and inbox from environment variables and imports nothing from the project, so the two files each keep a copy of the limits and `tests/feedback.test.ts` checks they agree. |
 | `app/viewer.tsx` | The React ↔ three.js bridge: lazy scene load, the loading line, hover label, names on the laid-out parts, error state. |
 | `app/links.ts` | Destinations used by more than one panel. |
@@ -493,10 +494,21 @@ the back button leaves it.
 as named moves rather than state patches. A panel calls `navigate`, `dive`,
 `toggleCategory`, `isolate` or `hide`; it never assembles an `ExplorerState`
 itself. State that only one panel cares about lives in that panel — which system
-is unfolded is inside `systems-list.tsx`, whether the window is fullscreen is
+is unfolded is inside `parts-list.tsx`, whether the window is fullscreen is
 inside `stage-tools.tsx`.
 
 These interaction decisions are settled, and re-opening them has been tried:
+
+- **One list of parts, and an eye only hides what it names.** The rail used to
+  list the subsystems twice, once to open and once to hide. `lib/part-menu.ts`
+  joins them: a row's eye toggles the system of the component that opens into
+  it. A part built into another assembly, as the memory is into the
+  motherboard, has a dimmed eye and leaves with its board. The rows have eyes
+  only on a whole machine. Inside a part the same systems mean different
+  things ("Board" is then the card's own), so the open product lists them
+  under **Showing** instead, limited to what that scale draws.
+  `tests/models.test.ts` holds that list to the geometry. The rows name what
+  the current build has fitted.
 
 - **The dive is a zoom, not a scene change.** Clicking an explorable component
   scales the rest of the stage away while the camera closes on it, then swaps in
@@ -537,12 +549,10 @@ These interaction decisions are settled, and re-opening them has been tried:
 - **One colour per kind of part, on every page.** Boards are green,
   processors blue, graphics violet, memory lime, storage amber, cooling cyan,
   power orange, displays pink and the chassis steel; a whole machine takes the
-  site's accent. The scale menus (each menu's icon tile, each scale's dot),
-  the visible systems, the detail panel, search, the breadcrumbs, the
+  site's accent. The parts list, the detail panel, search, the breadcrumbs, the
   comparison picker and the build workspace's slots all use the same one, so a
-  part is recognisable by colour before its name is read. A card's dropdown is
-  marked in its chip maker's colour instead (NVIDIA, AMD, Intel), as the
-  build workspace marks its options. `lib/palette.ts` says which colour a
+  part is recognisable by colour before its name is read. The build workspace
+  also marks an option in its maker's colour. `lib/palette.ts` says which colour a
   scale, system or category takes and sets `--hue` on the element; the
   stylesheets colour from `var(--hue)`, mixing it with `color-mix()` for
   tints and borders. The interface's colours are not the model's: the 3D
@@ -803,8 +813,8 @@ Five integration points, and the tests check both directions of the link:
 3. Add its written catalogue under `lib/concepts/`.
 4. Put `open: '<new-level-id>'` on the concept one scale up that leads into it.
    A complete alternative the machine does not carry sets `alternative: true`
-   instead and is reached from its subsystem menu; `submenu` gives it a dropdown
-   of its own inside that menu.
+   instead and is reached from its row in the parts list; `submenu` makes it a
+   product of its own there.
 5. Export and compose the new concepts in `lib/manifest.ts`.
 
 The scale tree drives navigation, breadcrumbs, lighting, the disassembly
@@ -962,8 +972,8 @@ If you automate a browser against this app:
   `data-explode`, `data-draw-calls` and `data-triangles` for assertions. Under
   software rendering they lag several seconds behind a level change — wait for
   them, do not poll tightly.
-- There is no URL routing. Drive navigation by clicking `button.branch-head`,
-  then the entry in `.branch-scales`.
+- Drive navigation with `?scale=`, or by clicking `button.part-head`, then a
+  `.product` or one of its `.steps`.
 
 For UI work that is meant to change nothing visible, the strongest check is to
 render the old and new trees and diff the markup: transpile with TypeScript's

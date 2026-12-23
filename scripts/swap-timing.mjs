@@ -31,11 +31,14 @@ try {
   const firstModel = await page.evaluate(() => Math.round(performance.now()));
   const swap = (name, level) =>
     page.evaluate(
-      ([name, level]) =>
-        new Promise((resolve) => {
+      async ([name, level]) => {
+        document.querySelector('.machine-toggle').click();
+        // The list is drawn on the next render.
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+        return new Promise((resolve) => {
           const button = [
             ...document.querySelectorAll('.system-picker button'),
-          ].find((b) => b.querySelector('strong')?.textContent === name);
+          ].find((b) => b.textContent === name);
           const start = performance.now();
           button.click();
           const check = () => {
@@ -48,12 +51,13 @@ try {
             else requestAnimationFrame(check);
           };
           requestAnimationFrame(check);
-        }),
+        });
+      },
       [name, level],
     );
   const route = [
-    ['Laptops', 'legion'],
-    ['Mac', 'macbook'],
+    ['Lenovo Legion 5', 'legion'],
+    ['MacBook Pro 14-inch', 'macbook'],
     ['Desktop PC', 'pc'],
   ];
   const results = [];

@@ -138,6 +138,7 @@ export default function ComparisonWorkbench({ initialLevel, onExit }: Props) {
       className="workbench comparison-workbench"
       data-active-side={state.activeSide}
     >
+      <div className="stage-frame" aria-hidden="true" />
       <header className="comparison-topbar">
         <a className="comparison-brand" href="/" aria-label="PC Anatomy">
           <Cpu size={20} aria-hidden="true" />

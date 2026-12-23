@@ -17,6 +17,10 @@
   --build-panel: var(--panel);
   --build-card: var(--raised);
   --build-line: var(--line);
+  --well-top: var(--build-top);
+  --well-right: var(--build-report);
+  --well-bottom: 10px;
+  --well-left: var(--build-parts);
   /* One colour per slot: its icon, its options, its tags on the checks. They
      are the site's part colours (workbench.css), so a slot matches its menu
      in the explorer. */
@@ -62,7 +66,6 @@
   align-items: center;
   gap: 16px;
   background: var(--panel);
-  border-bottom: 1px solid var(--build-line);
 }
 .build-back,
 .build-share {
@@ -195,12 +198,10 @@
 .build-parts {
   left: 0;
   width: var(--build-parts);
-  border-right: 1px solid var(--build-line);
 }
 .build-report {
   right: 0;
   width: var(--build-report);
-  border-left: 1px solid var(--build-line);
 }
 .build-panel-head {
   display: flex;
@@ -1030,6 +1031,9 @@
     --build-top: 60px;
     --build-stage: 40dvh;
     --build-tabbar: 53px;
+    --well-right: 0px;
+    --well-bottom: calc(100% - var(--build-top) - var(--build-stage));
+    --well-left: 0px;
   }
   .build-workbench:has(.build-panels.sheet-down) {
     --build-stage: calc(
@@ -1077,7 +1081,6 @@
     display: flex;
     flex-direction: column;
     background: var(--build-panel);
-    border-top: 1px solid var(--build-line);
     padding-bottom: var(--safe-b);
   }
   .build-tabs {
@@ -1161,6 +1164,8 @@
 @media (max-width: 900px) and (max-height: 550px) and (orientation: landscape) {
   .build-workbench {
     --build-top: 52px;
+    --well-right: 50%;
+    --well-bottom: 0px;
   }
   .build-workbench .viewport {
     inset: var(--build-top) 50% 0 0;
@@ -1174,8 +1179,6 @@
   .build-panels {
     top: var(--build-top);
     left: 50%;
-    border-top: 0;
-    border-left: 1px solid var(--build-line);
   }
   .build-tabs .build-sheet-toggle {
     display: none;

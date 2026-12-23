@@ -102,6 +102,16 @@ export default function PartsList(props: Props) {
   const installed = installedLevels(build);
   const { thing, body } = machines[machine];
 
+  const rows = branches(machine);
+  const list = useRef<HTMLUListElement>(null);
+  // A row low in the rail opens below the fold, so bring what it holds up.
+  useEffect(() => {
+    list.current
+      ?.querySelector('.part-body')
+      ?.closest('.part')
+      ?.scrollIntoView({ block: 'nearest' });
+  }, [shownMenu]);
+
   const eye = (system: Category | null, label: string) => {
     if (!whole) return null;
     if (!system)
@@ -173,17 +183,21 @@ export default function PartsList(props: Props) {
         <h2>Parts in this {thing}</h2>
         {whole && <ToggleAll {...props} />}
       </div>
-      <ul className="parts">
-        {branches(machine).map((branch) => {
+      <ul
+        className="parts"
+        ref={list}
+        style={{ '--rows': rows.length + 1 } as React.CSSProperties}
+      >
+        {rows.map((branch) => {
           const system = rowSystem(branch);
           const here = menuRoot(level) === branch.root;
-          const list = products(branch);
-          const current = list.find((p) => p.levels.includes(level));
+          const items = products(branch);
+          const current = items.find((p) => p.levels.includes(level));
           // The product whose scales are laid out: the one on the stage, or
           // the one this machine has fitted.
           const expanded =
             current ??
-            list.find((p) => machine !== 'pc' || installed.has(p.root));
+            items.find((p) => machine !== 'pc' || installed.has(p.root));
           return row(
             branch.root,
             branch.label,
@@ -192,7 +206,7 @@ export default function PartsList(props: Props) {
             system,
             here,
             <>
-              {list.map((product) => (
+              {items.map((product) => (
                 <div key={product.root}>
                   <button
                     className={

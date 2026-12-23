@@ -193,13 +193,13 @@ a {
 .workbench::before {
   top: 0;
   height: var(--safe-t);
-  background: light-dark(var(--light-surface), #0d0e0e);
+  background: var(--panel);
   z-index: 16;
 }
 .workbench::after {
   bottom: 0;
   height: var(--safe-b);
-  background: light-dark(var(--light-surface), #0e0f10);
+  background: var(--panel);
   z-index: 9;
 }
 /* Chrome is furniture: dragging across it should orbit or do nothing, never
@@ -212,6 +212,28 @@ a {
 .disassembly {
   -webkit-user-select: none;
   user-select: none;
+}
+/* The frame. The header, the rail, the part card and the disassembly bar are
+   one surface with the stage set into it, not four panels that meet, so
+   nothing draws a line between them. This is the opening: the shadow around it
+   paints the frame, which rounds the stage's corners and also fills behind the
+   joins, where a scaled display would otherwise show a hairline of stage. */
+.workbench {
+  --well-top: 76px;
+  --well-right: 10px;
+  --well-bottom: 112px;
+  --well-left: var(--rail);
+}
+.stage-frame {
+  position: absolute;
+  inset: var(--well-top) var(--well-right) var(--well-bottom) var(--well-left);
+  z-index: 1;
+  border-radius: 14px;
+  box-shadow: 0 0 0 40px var(--panel);
+  pointer-events: none;
+}
+.workbench.has-selection {
+  --well-right: var(--inspect);
 }
 .topbar {
   position: absolute;
@@ -228,7 +250,6 @@ a {
   padding: 0 28px;
   z-index: 15;
   background: var(--panel);
-  border-bottom: 1px solid var(--line);
 }
 .brand {
   display: flex;
@@ -344,7 +365,6 @@ a {
   width: var(--rail);
   z-index: 12;
   background: var(--panel);
-  border-right: 1px solid var(--line);
   display: flex;
   flex-direction: column;
 }
@@ -475,9 +495,18 @@ a {
   list-style: none;
 }
 .parts {
+  /* Rows share out a tall window instead of leaving it empty under the last
+     one, and keep that height when one opens so nothing jumps. 190px is the
+     machine, the heading and the two buttons. */
+  --row: clamp(
+    52px,
+    calc((100dvh - var(--well-top) - 190px) / var(--rows)),
+    74px
+  );
   flex: 1;
   min-height: 0;
-  padding: 0 8px 10px;
+  padding: 0 8px 18px;
+  mask-image: linear-gradient(#000 calc(100% - 18px), transparent);
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -505,12 +534,14 @@ a {
   align-items: center;
   gap: 13px;
   min-width: 0;
-  min-height: 52px;
+  min-height: var(--row);
   padding: 0 0 0 12px;
   border-radius: 8px;
   text-align: left;
 }
 .part-head > svg {
+  width: 20px;
+  height: 20px;
   color: var(--hue);
 }
 .part-head > span {
@@ -693,7 +724,6 @@ button.part-eye:hover {
   display: flex;
   gap: 8px;
   padding: 10px 14px 14px;
-  border-top: 1px solid var(--line);
 }
 .rail-actions button {
   display: flex;
@@ -1253,7 +1283,6 @@ button.part-eye:hover {
   gap: 24px;
   padding: 20px 38px;
   background: var(--panel);
-  border-top: 1px solid var(--line);
   z-index: 8;
 }
 .disassembly-intro,
@@ -1511,7 +1540,6 @@ button.part-eye:hover {
   user-select: text;
   height: auto;
   border: 0;
-  border-left: 1px solid var(--line);
   border-radius: 0;
   padding: 27px 25px;
   gap: 0;
@@ -1848,6 +1876,9 @@ button.part-eye:hover {
   margin-top: 8px;
 }
 @media (min-width: 1600px) {
+  .workbench {
+    --well-bottom: 124px;
+  }
   :root {
     --rail: 320px;
     --inspect: 355px;
@@ -1933,6 +1964,11 @@ button.part-eye:hover {
   }
 }
 @media (max-width: 900px) {
+  .workbench {
+    --well-top: 65px;
+    --well-right: 0px;
+    --well-left: 0px;
+  }
   :root {
     --rail: 0px;
     --inspect: 300px;
@@ -1973,7 +2009,6 @@ button.part-eye:hover {
     top: 65px;
     bottom: 0;
     z-index: 30;
-    border-right: 1px solid var(--line);
     box-shadow: 20px 0 60px #0006;
   }
   .explorer.mobile-open {
@@ -2033,6 +2068,14 @@ button.part-eye:hover {
   }
 }
 @media (max-width: 600px) {
+  .workbench {
+    --well-bottom: 142px;
+  }
+  /* The part card is a sheet over the stage here, and takes the bar away. */
+  .workbench.has-selection {
+    --well-right: 0px;
+    --well-bottom: 0px;
+  }
   .workbench {
     min-height: 380px;
   }
@@ -2249,6 +2292,9 @@ button.part-eye:hover {
   }
 }
 @media (max-height: 650px) and (max-width: 600px) {
+  .workbench:not(.has-selection) {
+    --well-bottom: 121px;
+  }
   .stage-heading {
     top: 82px;
   }
@@ -2302,6 +2348,16 @@ button.part-eye:hover {
   }
 }
 @media (max-height: 500px) and (orientation: landscape) {
+  .workbench {
+    --well-top: 53px;
+    --well-right: 0px;
+    --well-bottom: 82px;
+    --well-left: 0px;
+  }
+  .workbench.has-selection {
+    --well-right: var(--inspect);
+    --well-bottom: 0px;
+  }
   :root {
     --rail: 0px;
     /* A phone turned sideways is 568-932px wide. A fixed 280px rail leaves a
@@ -2416,7 +2472,6 @@ button.part-eye:hover {
     max-width: none;
     height: auto;
     border-top: 0;
-    border-left: 1px solid var(--line);
     border-radius: 0;
     padding: 18px calc(20px + var(--safe-r)) calc(18px + var(--safe-b)) 20px;
   }

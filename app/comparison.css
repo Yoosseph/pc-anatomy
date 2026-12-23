@@ -9,6 +9,13 @@
   );
   --comparison-controls: 112px;
 }
+/* Two classes, to win over the explorer's own opening. */
+.workbench.comparison-workbench {
+  --well-top: var(--comparison-stage-top);
+  --well-right: 10px;
+  --well-bottom: var(--comparison-controls);
+  --well-left: 10px;
+}
 .comparison-workbench {
   background: radial-gradient(
     ellipse at 50% 47%,
@@ -33,7 +40,6 @@
   justify-content: space-between;
   gap: 24px;
   background: var(--panel);
-  border-bottom: 1px solid var(--line);
   -webkit-user-select: none;
   user-select: none;
 }
@@ -100,7 +106,6 @@
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
   background: var(--panel);
-  border-bottom: 1px solid var(--line);
 }
 .comparison-pair {
   min-height: 0;
@@ -735,6 +740,10 @@
     --comparison-topbar: 64px;
     --comparison-setup: 112px;
     --comparison-controls: 142px;
+  }
+  .workbench.comparison-workbench {
+    --well-right: 0px;
+    --well-left: 0px;
   }
   .comparison-topbar {
     padding: 0 14px;

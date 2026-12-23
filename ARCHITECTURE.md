@@ -555,6 +555,10 @@ These interaction decisions are settled, and re-opening them has been tried:
   (fits, conflicts). The Auto key is the only solid accent in the explorer.
   The tokens are at the top of `workbench.css`; use them rather than a new
   grey.
+- **The frame is one piece.** The header, rail, part card and bottom bar have
+  no borders between them. `.stage-frame` paints the surface around the stage
+  and rounds its corners; a layout that moves the stage sets the `--well-*`
+  lengths. Do not draw a line where two panels meet.
 - **One colour per kind of part, on every page.** Boards are green,
   processors blue, graphics violet, memory lime, storage amber, cooling cyan,
   power orange, displays pink and the chassis steel; a whole machine takes the

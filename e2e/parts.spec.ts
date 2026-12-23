@@ -114,3 +114,18 @@ test('choosing the machine you are in goes back to the whole of it', async ({
     .click();
   await expect(page).not.toHaveURL(/scale=gpc/);
 });
+
+test('a part hidden from its card is shown as hidden, and its eye brings it back', async ({
+  page,
+}, testInfo) => {
+  await page.goto('/?scale=pc&part=graphicscard');
+  await page
+    .locator('.detail-actions')
+    .getByRole('button', { name: 'Hide' })
+    .click();
+  if (testInfo.project.name === 'mobile')
+    await page.getByRole('button', { name: 'Toggle systems' }).click();
+  await expect(part(page, 'GPU')).toContainText('Hidden');
+  await page.getByRole('button', { name: 'Show GPU' }).click();
+  await expect(part(page, 'GPU')).toContainText('RTX 5090');
+});

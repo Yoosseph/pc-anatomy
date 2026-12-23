@@ -9,8 +9,7 @@ import { useBuildWorkspace } from './use-build-workspace';
 import Viewer from './viewer';
 import PerformanceTip from './performance-tip';
 import Topbar from './topbar';
-import ScaleNav from './scale-nav';
-import SystemsList from './systems-list';
+import PartsList from './parts-list';
 import StageHeading from './stage-heading';
 import StageTools from './stage-tools';
 import PowerControls from './power-controls';
@@ -190,27 +189,23 @@ export default function Home() {
           )}
           <aside
             className={'explorer' + (layers ? ' mobile-open' : '')}
-            aria-label="System visibility"
+            aria-label="Parts"
           >
-            <ScaleNav
+            <PartsList
               level={state.level}
-              shownMenu={explorer.shownMenu}
-              shownSubmenu={explorer.shownSubmenu}
-              onOpenMenu={explorer.showMenu}
-              onOpenSubmenu={explorer.showSubmenu}
-              onNavigate={navigate}
-              onCompare={() => setComparing(true)}
-              onBuild={explorer.openBuild}
-              onClose={() => explorer.setLayers(false)}
-            />
-            <SystemsList
-              level={state.level}
+              build={state.build}
               visible={state.visible}
               hidden={state.hidden}
+              shownMenu={explorer.shownMenu}
+              onOpenMenu={explorer.showMenu}
+              onNavigate={navigate}
               onToggleCategory={explorer.toggleCategory}
               onToggleAll={explorer.toggleAllCategories}
               onSetConceptVisible={explorer.setConceptVisible}
               onSelectConcept={selectResult}
+              onCompare={() => setComparing(true)}
+              onBuild={explorer.openBuild}
+              onClose={() => explorer.setLayers(false)}
             />
           </aside>
           <StageHeading

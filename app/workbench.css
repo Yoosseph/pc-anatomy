@@ -39,7 +39,7 @@ html[data-theme='light'] {
   --brand-asrock: light-dark(var(--light-ink), #c9d0d8);
   --muted: light-dark(var(--light-panel), #232427);
   --muted-foreground: light-dark(var(--light-secondary), #b3b5ba);
-  --rail: 286px;
+  --rail: 300px;
   --inspect: 330px;
   /* The notch, the rounded corners and the home indicator, as four lengths.
      Every browser that does not know about them reports 0px, so the same
@@ -384,252 +384,373 @@ a {
   background: light-dark(var(--light-panel), #181a1c);
   border-right: 1px solid light-dark(var(--light-border), #32363c);
   box-shadow: inset -1px 0 0 #ffffff06;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: light-dark(var(--light-border-strong), #4c4f55) transparent;
-  padding: 16px 16px 14px;
   display: flex;
   flex-direction: column;
 }
-.section-heading {
-  font: 600 9.5px monospace;
-  letter-spacing: 1.4px;
-  color: light-dark(var(--light-muted), #848992);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 0 0 8px;
-}
-.section-heading button {
-  font:
-    500 11px 'Segoe UI',
-    sans-serif;
-  letter-spacing: 0;
-  color: light-dark(var(--light-secondary), #b8bdc4);
-  padding: 2px 6px;
-  margin-right: -6px;
-  border-radius: 4px;
-}
-.section-heading button:hover {
-  background: light-dark(var(--light-hover), #26292e);
-  color: light-dark(var(--light-ink), #fff);
-}
-.explore-section {
+/* The rail: the machine, a row per part, and two ways out of the explorer.
+   Only the rows scroll, so the other two are always in reach. Colour is kept
+   to the parts' icons and to the part you are inside. */
+.machine {
   position: relative;
-  padding: 0 0 12px;
-  border-bottom: 1px solid light-dark(var(--light-border), #2e3238);
-}
-.scale-navigation {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.compare-button + .scale-navigation {
-  margin-top: 10px;
-}
-.scale-navigation > button {
+  z-index: 1;
   display: flex;
   align-items: center;
-  gap: 10px;
-  position: relative;
+  gap: 6px;
+  padding: 16px 14px 0;
+}
+.machine-bar {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  border-radius: 8px;
+  background: light-dark(var(--light-surface), #222529);
+}
+.machine-name {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 0 0 0 14px;
+  border-radius: 8px 0 0 8px;
+  color: light-dark(var(--light-ink), #f3f5f6);
+  font-size: 14.5px;
+  font-weight: 600;
   text-align: left;
-  padding: 8px 10px;
-  margin: 0;
-  color: light-dark(var(--light-secondary), #b5b9c0);
-  border-radius: 6px;
-  transition:
-    background 0.14s ease,
-    color 0.14s ease;
 }
-.scale-navigation > button > span {
-  font: 600 9.5px monospace;
-  color: color-mix(in srgb, var(--hue, light-dark(var(--light-muted), #6c7078)) 50%, light-dark(var(--light-muted), #5f636b));
+.machine-name > span,
+.system-picker span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.scale-navigation > button > svg {
-  color: light-dark(var(--light-secondary), #9da2aa);
+.machine-name > svg {
+  color: light-dark(var(--light-muted), #8b9098);
 }
-/* A menu's icon sits on a tile of its part colour, as a slot does in the
-   build workspace, so a subsystem is recognisable by colour before its name
-   is read. */
-.nav-tile {
+.machine-bar.active .machine-name > svg {
+  color: var(--accent-bright);
+}
+.machine-toggle {
   display: grid;
   place-items: center;
   flex: none;
-  width: 26px;
-  height: 26px;
-  border-radius: 7px;
-  color: var(--hue);
-  background: color-mix(in srgb, var(--hue) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--hue) 26%, transparent);
-  transition:
-    background 0.14s ease,
-    border-color 0.14s ease;
+  width: 44px;
+  border-radius: 0 8px 8px 0;
+  color: light-dark(var(--light-muted), #9a9fa7);
 }
-.scale-navigation > button:hover .nav-tile,
-.branch-head:hover .nav-tile {
-  background: color-mix(in srgb, var(--hue) 19%, transparent);
-  border-color: color-mix(in srgb, var(--hue) 40%, transparent);
-}
-.scale-navigation > button > svg:last-child {
-  margin-left: auto;
-  width: 12px;
-  opacity: 0;
-}
-.scale-navigation > button > div {
-  font-size: 12.5px;
-  font-weight: 550;
-  line-height: 1.25;
-}
-.scale-navigation small {
-  display: block;
-  font-size: 9.5px;
-  color: light-dark(var(--light-muted), #7d828b);
-  margin-top: 2px;
-  font-weight: 400;
-  line-height: 1.25;
-}
-.scale-navigation > button.active {
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--hue) 13%, light-dark(var(--light-panel), #1d2024)) 0%,
-    light-dark(var(--light-panel), #1f2329) 100%
-  );
-  box-shadow:
-    inset 2.5px 0 0 var(--hue),
-    inset 0 0 0 1px color-mix(in srgb, var(--hue) 30%, #30353b);
-  color: light-dark(var(--light-ink), #ebf7f9);
-}
-.scale-navigation > button.active > span,
-.scale-navigation > button.active > svg {
-  color: var(--hue);
-}
-.scale-navigation > button.active .nav-tile,
-.branch.here .nav-tile {
-  background: color-mix(in srgb, var(--hue) 22%, transparent);
-  border-color: color-mix(in srgb, var(--hue) 55%, transparent);
-}
-.scale-navigation > button.active > svg:last-child {
-  opacity: 1;
-}
-.scale-navigation > button:hover {
-  background: light-dark(var(--light-hover), #25282d);
-}
-.systems-section {
-  padding: 14px 0 10px;
-  display: flex;
-  /* Takes whatever height the scale tree leaves, so the component list shows
-     as many rows as the rail can fit before it has to scroll at all. */
-  flex: 1 1 auto;
-  min-height: 0;
-  flex-direction: column;
-}
-.layer-scroll {
-  /* Grows into whatever height the scale tree leaves, so on a normal window
-     every system fits and there is nothing to scroll. Never shrinks below the
-     old fixed height, so a short window scrolls the rail instead of
-     collapsing the list to a sliver. */
-  flex: 1 1 112px;
-  width: 100%;
-  min-height: 112px;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: light-dark(var(--light-border-strong), #60636a) transparent;
-  scrollbar-gutter: stable;
-  overflow-x: hidden;
-  padding: 4px 6px 4px 0;
-  border-top: 1px solid light-dark(#9cabb60c, #ffffff0c);
-  border-bottom: 1px solid light-dark(#9cabb60c, #ffffff0c);
-}
-.layer-row {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 29px;
-}
-.category-visibility {
-  display: flex;
-  flex: 1;
-  min-width: 0;
-  align-items: center;
-  gap: 9px;
-  padding: 5px 6px;
-  border-radius: 5px;
-  color: light-dark(var(--light-ink), #c7cacf);
-  text-align: left;
-  transition: background 0.14s ease;
-}
-.category-visibility:hover,
-.category-expand:hover {
-  background: light-dark(var(--light-hover), #26292e);
-}
-.category-visibility > i {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  flex-shrink: 0;
-  background: var(--hue);
-  box-shadow: 0 0 6px color-mix(in srgb, var(--hue) 45%, transparent);
-}
-.category-visibility > span {
-  min-width: 0;
-  flex: 1;
-  font-size: 12px;
-}
-.category-visibility > small {
-  font: 600 8px monospace;
-  letter-spacing: 0.5px;
-  padding: 1px 5px;
-  border-radius: 3px;
-  background: color-mix(in srgb, var(--hue) 13%, light-dark(var(--light-surface), #141618));
-  border: 1px solid color-mix(in srgb, var(--hue) 38%, light-dark(var(--light-border), #2a2d32));
-  color: var(--hue);
-  text-transform: uppercase;
-}
-.category-visibility[aria-pressed='false'] {
-  color: light-dark(var(--light-muted), #7c8088);
-}
-.category-visibility[aria-pressed='false'] > i {
-  opacity: 0.35;
-  box-shadow: none;
-}
-.category-visibility[aria-pressed='false'] > small {
-  background: light-dark(var(--light-surface), #151719);
-  border-color: light-dark(var(--light-border), #292c31);
-  color: light-dark(var(--light-muted), #666a72);
-}
-.category-expand {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 4px;
-  color: light-dark(var(--light-muted), #777b82);
-}
-.category-expand svg {
+.machine-toggle svg {
   transition: transform 0.16s;
 }
-.category-expand[aria-expanded='true'] svg {
+.machine-toggle[aria-expanded='true'] svg {
   transform: rotate(180deg);
 }
-/* A system's parts, each switch lit in the system's colour. */
-.sublayers {
-  --primary: var(--hue);
-  margin: 2px 0 6px 9px;
-  padding: 2px 0 4px 12px;
-  border-left: 1px solid color-mix(in srgb, var(--hue) 34%, light-dark(var(--light-border), #33373e));
+.machine-name:hover,
+.machine-toggle:hover {
+  background: light-dark(var(--light-hover), #2b2f34);
+  color: light-dark(var(--light-ink), #fff);
 }
-.sublayers > div {
+.system-picker {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 14px;
+  right: 14px;
+  padding: 5px;
+  border: 1px solid light-dark(var(--light-border), #3a3e44);
+  border-radius: 9px;
+  background: light-dark(var(--light-panel), #222529);
+  box-shadow: 0 14px 34px light-dark(#192c3a33, #0009);
+}
+.system-picker button {
   display: flex;
   align-items: center;
-  gap: 8px;
-  min-height: 29px;
-}
-.sublayers button:not([data-slot='switch']) {
-  font-size: 11px;
-  flex: 1;
+  gap: 11px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 6px;
+  color: light-dark(var(--light-ink), #d5d8dc);
+  font-size: 13px;
   text-align: left;
+}
+.system-picker button > svg:last-child:not(:first-child) {
+  margin-left: auto;
+  color: var(--accent-bright);
+}
+.system-picker button:hover {
+  background: light-dark(var(--light-hover), #2f3338);
+}
+.parts-heading,
+.in-view-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.parts-heading {
+  min-height: 24px;
+  margin: 14px 14px 6px 20px;
+}
+.parts-heading h2,
+.in-view-heading h3 {
+  margin: 0;
+  color: light-dark(var(--light-muted), #8f949c);
+  font-size: 12px;
+  font-weight: 400;
+}
+.toggle-all {
+  padding: 3px 8px;
+  border-radius: 5px;
+  color: light-dark(var(--light-secondary), #c0c4ca);
+  font-size: 12px;
+}
+.toggle-all:hover {
+  background: light-dark(var(--light-hover), #26292e);
+  color: light-dark(var(--light-ink), #fff);
+}
+.parts,
+.components {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.parts {
+  flex: 1;
+  min-height: 0;
+  padding: 0 8px 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: light-dark(var(--light-border-strong), #4c4f55) transparent;
+}
+.part-row {
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  transition: background 0.14s ease;
+}
+.part-row:hover {
+  background: light-dark(var(--light-hover), #22252a);
+}
+.part.here > .part-row {
+  background: color-mix(
+    in srgb,
+    var(--hue) 14%,
+    light-dark(var(--light-panel), #1b1d20)
+  );
+}
+.part-head {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0 0 0 12px;
+  border-radius: 8px;
+  text-align: left;
+}
+.part-head > svg {
+  color: var(--hue);
+}
+.part-head > span {
+  min-width: 0;
+}
+.part-head strong,
+.part-head small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.part-head strong {
+  color: light-dark(var(--light-ink), #eceef0);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.part-head small {
+  margin-top: 1px;
+  color: light-dark(var(--light-muted), #8f949c);
+  font-size: 12px;
+  line-height: 1.3;
+}
+.part-eye {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin-right: 4px;
+  border-radius: 7px;
+  color: light-dark(var(--light-muted), #8b9098);
+}
+button.part-eye:hover {
+  background: light-dark(var(--light-surface), #30343a);
+  color: light-dark(var(--light-ink), #fff);
+}
+/* Built into another part: it goes when that part goes. */
+.part-eye.built-in {
+  opacity: 0.35;
+}
+.off > .part-row .part-head > *,
+.off > .in-view-row span {
+  opacity: 0.55;
+}
+.off > .part-row .part-head > svg {
+  color: inherit;
+}
+/* What a row opens to: its products, and the open one's scales. */
+.part-body {
+  margin: 4px 4px 10px 20px;
+  padding-left: 11px;
+  border-left: 1px solid light-dark(var(--light-border), #383c42);
+}
+.product {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 32px;
+  padding: 0 9px;
+  border-radius: 6px;
+  color: light-dark(var(--light-secondary), #b6bac1);
+  font-size: 13px;
+  text-align: left;
+}
+.product > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.product small {
+  flex: none;
+  color: light-dark(var(--light-muted), #81868e);
+  font-size: 12px;
+}
+.product.installed,
+.product.current {
+  color: light-dark(var(--light-ink), #fff);
+  font-weight: 600;
+}
+.product small {
+  font-weight: 400;
+}
+.product:hover,
+.steps button:hover {
+  background: light-dark(var(--light-hover), #25282d);
+  color: light-dark(var(--light-ink), #fff);
+}
+.product[aria-current] {
+  background: light-dark(var(--light-hover), #282c31);
+}
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 2px 0 8px 2px;
+}
+.steps button {
+  min-height: 26px;
+  padding: 0 7px;
+  border-radius: 6px;
+  color: light-dark(var(--light-secondary), #a5aab1);
+  font-size: 12px;
+}
+.steps button[aria-current] {
+  background: var(--hue);
+  color: light-dark(#fff, #121417);
+  font-weight: 600;
+}
+.in-view {
+  margin: 4px 0 8px;
+  padding: 6px 0 6px 9px;
+  border-block: 1px solid light-dark(var(--light-border), #2e3238);
+}
+.in-view.fitted {
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+.in-view-row {
+  display: flex;
+  align-items: center;
+}
+.in-view-row > button:first-child {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 7px;
+  min-height: 30px;
+  padding: 0;
+  color: light-dark(var(--light-ink), #c7cacf);
+  font-size: 12.5px;
+  text-align: left;
+}
+.in-view-row > button:first-child > svg {
+  color: light-dark(var(--light-muted), #81868e);
+  transform: rotate(-90deg);
+  transition: transform 0.16s;
+}
+.in-view-row > button[aria-expanded='true'] > svg {
+  transform: none;
+}
+.in-view-row > button:hover {
+  color: light-dark(var(--light-ink), #fff);
+}
+.in-view-row .part-eye {
+  width: 32px;
+  height: 28px;
+  margin: 0;
+}
+.components {
+  --primary: var(--hue);
+  padding: 2px 9px 4px;
+}
+.in-view .components {
+  padding-left: 20px;
+}
+.in-view.fitted .components {
+  padding-left: 0;
+}
+.components li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 30px;
+}
+.components button:not([data-slot='switch']) {
+  flex: 1;
+  padding: 0;
   color: light-dark(var(--light-secondary), #a7aab0);
+  font-size: 12px;
+  text-align: left;
+}
+.components button:not([data-slot='switch']):hover {
+  color: light-dark(var(--light-ink), #fff);
+}
+.rail-actions {
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px 14px;
+  border-top: 1px solid light-dark(var(--light-border), #2a2d31);
+}
+.rail-actions button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: light-dark(var(--light-surface), #25282c);
+  color: light-dark(var(--light-ink), #e4e7e9);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.rail-actions button:hover {
+  background: light-dark(var(--light-hover), #30343a);
 }
 .stage-heading {
   position: absolute;
@@ -1871,11 +1992,8 @@ a {
 }
 @media (min-width: 1600px) {
   :root {
-    --rail: 310px;
+    --rail: 320px;
     --inspect: 355px;
-  }
-  .explorer {
-    padding: 34px 28px;
   }
   .stage-heading {
     left: calc(var(--rail) + 58px);
@@ -1894,13 +2012,6 @@ a {
   .stage-tools {
     bottom: 182px;
   }
-  .scale-navigation > button {
-    padding-top: 15px;
-    padding-bottom: 15px;
-  }
-  .layer-row {
-    min-height: 39px;
-  }
   .disassembly .play {
     width: 76px;
     height: 76px;
@@ -1911,19 +2022,6 @@ a {
   }
 }
 @media (max-height: 850px) and (min-width: 1001px) {
-  .explorer {
-    padding-top: 24px;
-  }
-  .explore-section {
-    padding: 12px 0 14px;
-  }
-  .scale-navigation > button {
-    padding-top: 10px;
-    padding-bottom: 10px;
-  }
-  .systems-section {
-    padding: 16px 0;
-  }
   .stage-heading {
     top: 106px;
   }
@@ -1933,11 +2031,8 @@ a {
 }
 @media (max-width: 1100px) {
   :root {
-    --rail: 245px;
+    --rail: 260px;
     --inspect: 285px;
-  }
-  .explorer {
-    padding: 25px 17px;
   }
   .header-specimen {
     display: none;
@@ -1948,15 +2043,6 @@ a {
   }
   .stage-heading h1 {
     font-size: 24px;
-  }
-  .scale-navigation small {
-    font-size: 9px;
-  }
-  .scale-navigation > button {
-    gap: 8px;
-  }
-  .scale-navigation > button > span {
-    display: none;
   }
   .disassembly {
     gap: 18px;
@@ -2036,7 +2122,6 @@ a {
     width: min(290px, 84vw);
     top: 65px;
     bottom: 0;
-    padding: 25px;
     z-index: 30;
     border-right: 1px solid light-dark(var(--light-border), #595c63);
     box-shadow: 20px 0 60px #0006;
@@ -2054,11 +2139,6 @@ a {
   }
   .mobile-close {
     display: block;
-  }
-  .explore-section > .mobile-close {
-    position: absolute;
-    top: -4px;
-    right: 0;
   }
   .stage-heading {
     top: 98px;
@@ -2567,185 +2647,6 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
-@media (min-width: 901px) and (max-height: 1000px) {
-  .explorer {
-    padding-top: 16px;
-  }
-  .explore-section {
-    padding-top: 0;
-    padding-bottom: 10px;
-  }
-  .scale-navigation > button {
-    padding-top: 7px;
-    padding-bottom: 7px;
-  }
-  .systems-section {
-    padding-top: 12px;
-    padding-bottom: 10px;
-  }
-}
-
-/* Subsystem menus. Pick a subsystem, then pick the scale you want inside it,
-   rather than tunnelling down one scale at a time. */
-.branch {
-  display: flex;
-  flex-direction: column;
-}
-.branch-head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-align: left;
-  padding: 7px 10px;
-  margin: 0;
-  color: light-dark(var(--light-secondary), #aeb3ba);
-  border-radius: 6px;
-  cursor: pointer;
-  transition:
-    background 0.14s ease,
-    color 0.14s ease;
-}
-.branch-head > span {
-  font: 600 9.5px monospace;
-  color: color-mix(in srgb, var(--hue) 50%, light-dark(var(--light-muted), #5f636b));
-  flex: none;
-}
-.branch-head > svg {
-  color: light-dark(var(--light-secondary), #969ca5);
-  flex: none;
-}
-.branch-head > div {
-  font-size: 12.5px;
-  font-weight: 550;
-  line-height: 1.25;
-}
-.branch-head small {
-  display: block;
-  font-size: 9.5px;
-  color: light-dark(var(--light-muted), #7d828b);
-  margin-top: 2px;
-  font-weight: 400;
-  line-height: 1.25;
-}
-.branch-head > svg:last-child {
-  margin-left: auto;
-  transition: transform 0.16s;
-  color: light-dark(var(--light-muted), #767b83);
-}
-.branch.open .branch-head > svg:last-child {
-  transform: rotate(180deg);
-}
-.branch-head:hover {
-  background: light-dark(var(--light-hover), #25282d);
-  color: light-dark(var(--light-ink), #eceef0);
-}
-.branch.here > .branch-head {
-  background: color-mix(in srgb, var(--hue) 10%, light-dark(var(--light-panel), #1f2226));
-  box-shadow: inset 2.5px 0 0 var(--hue);
-  color: light-dark(var(--light-ink), #eaf5f7);
-}
-.branch.here .branch-head > span {
-  color: var(--hue);
-}
-.branch-scales {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  margin: 2px 0 5px 9px;
-  padding-left: 12px;
-  border-left: 1px solid color-mix(in srgb, var(--hue) 34%, light-dark(var(--light-border), #33373e));
-}
-.branch-scales button {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  text-align: left;
-  padding: 6px 9px;
-  border-radius: 5px;
-  color: light-dark(var(--light-secondary), #9ba1a9);
-  cursor: pointer;
-  transition:
-    background 0.14s ease,
-    color 0.14s ease;
-}
-/* Each scale's dot is its own part's colour: in the Motherboard menu the
-   boards are green and the processors blue. */
-.branch-scales button > i {
-  width: 6px;
-  height: 6px;
-  flex: none;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--hue) 62%, light-dark(var(--light-hover), #34373c));
-}
-.branch-scales button > div {
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.25;
-}
-.branch-scales small {
-  display: block;
-  font-size: 9px;
-  color: light-dark(var(--light-muted), #7a7f87);
-  margin-top: 2px;
-  font-weight: 400;
-  line-height: 1.25;
-}
-.branch-scales button:hover {
-  background: light-dark(var(--light-hover), #25282d);
-  color: light-dark(var(--light-ink), #eceef0);
-}
-.branch-scales button.active {
-  background: color-mix(in srgb, var(--hue) 14%, light-dark(var(--light-hover), #262a30));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hue) 26%, transparent);
-  color: light-dark(var(--light-ink), #f1f6f8);
-}
-.branch-scales button.active > i {
-  background: var(--hue);
-  box-shadow: 0 0 7px color-mix(in srgb, var(--hue) 65%, transparent);
-}
-
-/* Nested card dropdowns inside a subsystem menu: the GPU menu holds three
-   whole cards, each with its own chain of scales. */
-.branch-submenus {
-  gap: 2px;
-}
-.branch-scales .submenu-head {
-  width: 100%;
-  color: light-dark(var(--light-secondary), #b3b8be);
-}
-.branch-scales .submenu-head > div {
-  font-size: 12.5px;
-  font-weight: 600;
-}
-.branch-scales .submenu-head > svg {
-  margin-left: auto;
-  flex: none;
-  color: light-dark(var(--light-muted), #7c8188);
-  transition: transform 0.16s;
-}
-.submenu.open .submenu-head > svg {
-  transform: rotate(180deg);
-}
-/* A card's dropdown is marked in its chip maker's colour (NVIDIA, AMD,
-   Intel), as the build workspace marks its options. */
-.branch-scales .submenu-head > i {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  background: color-mix(in srgb, var(--hue) 75%, light-dark(var(--light-hover), #34373c));
-}
-.submenu.here .submenu-head > i {
-  background: var(--hue);
-  box-shadow: 0 0 7px color-mix(in srgb, var(--hue) 65%, transparent);
-}
-.submenu-scales {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  margin: 1px 0 4px 11px;
-  padding-left: 11px;
-  border-left: 1px solid color-mix(in srgb, var(--hue) 34%, light-dark(var(--light-border), #33373e));
-}
 
 /* ---------------------------------------------------------------------------
    Touch
@@ -2766,35 +2667,39 @@ a {
     justify-content: center;
   }
   .mobile-close {
-    padding: 10px;
-    margin: -10px;
+    padding: 13px;
+    margin: 0 -10px 0 -4px;
+  }
+  .part-eye,
+  .in-view-row .part-eye {
+    width: 44px;
+    height: 44px;
+  }
+  .product,
+  .steps button,
+  .toggle-all,
+  .in-view-row > button:first-child,
+  .rail-actions button {
+    min-height: 44px;
+  }
+  .steps button {
+    padding: 0 10px;
+  }
+  .components li {
+    min-height: 40px;
+  }
+  /* The switches keep their compact drawing but answer to a full finger
+     target around it. */
+  .components [data-slot='switch'] {
+    position: relative;
+  }
+  .components [data-slot='switch']::after {
+    content: '';
+    position: absolute;
+    inset: -13px -9px;
   }
   .brand {
     min-height: 44px;
-  }
-  .scale-navigation > button,
-  .branch-head {
-    min-height: 46px;
-  }
-  .layer-row {
-    min-height: 44px;
-  }
-  .sublayers > div {
-    min-height: 40px;
-  }
-  .category-visibility {
-    padding: 10px 0;
-    margin: -10px 0;
-  }
-  /* Component switches keep their compact drawing but answer to a full finger
-     target around it. */
-  .sublayers [data-slot='switch'] {
-    position: relative;
-  }
-  .sublayers [data-slot='switch']::after {
-    content: '';
-    position: absolute;
-    inset: -15px -12px;
   }
   .breadcrumbs button {
     padding: 7px 3px;
@@ -2809,11 +2714,6 @@ a {
     min-height: 38px;
     min-width: 46px;
     justify-content: center;
-  }
-  .section-heading button {
-    min-height: 40px;
-    padding: 0 6px;
-    margin-right: -6px;
   }
   .has-selection .view-controls button {
     min-height: 34px;
@@ -3010,128 +2910,6 @@ a {
   }
 }
 
-/* Comparison entry point. The workbench itself is styled in comparison.css.
-   Each entry carries its own soft tint, --tint, mixed into a dark ground. */
-.compare-button {
-  --tint: var(--accent-violet);
-  display: flex;
-  align-items: center;
-  width: 100%;
-  min-height: 38px;
-  justify-content: flex-start;
-  gap: 10px;
-  margin: 0;
-  padding: 6px 10px;
-  color: color-mix(in srgb, var(--tint) 14%, light-dark(var(--light-ink), #e4e7ea));
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--tint) 13%, light-dark(var(--light-panel), #17191c)) 0%,
-    color-mix(in srgb, var(--tint) 8%, light-dark(var(--light-surface), #131517)) 100%
-  );
-  border: 1px solid color-mix(in srgb, var(--tint) 42%, light-dark(var(--light-border), #2b2f35));
-  border-radius: 7px;
-  text-align: left;
-  transition:
-    background 0.15s ease,
-    border-color 0.15s ease;
-}
-.compare-button:hover {
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--tint) 19%, light-dark(var(--light-panel), #191b1e)) 0%,
-    color-mix(in srgb, var(--tint) 12%, light-dark(var(--light-surface), #141618)) 100%
-  );
-  border-color: color-mix(in srgb, var(--tint) 68%, light-dark(var(--light-border), #2b2f35));
-}
-.compare-button > svg:first-child {
-  color: var(--tint);
-}
-.compare-button > svg:last-child {
-  margin-left: auto;
-  color: color-mix(in srgb, var(--tint) 55%, light-dark(var(--light-muted), #6c7078));
-  transition: transform 0.15s ease;
-}
-.compare-button:hover > svg:last-child {
-  transform: translateX(2px);
-}
-.compare-button > span {
-  min-width: 0;
-}
-.compare-button strong {
-  display: block;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-/* System roots are separate machines; their subsystem menus follow selection. */
-.system-picker {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4px;
-  margin: 0 0 8px;
-  padding: 4px;
-  background: light-dark(var(--light-surface), #111315);
-  border: 1px solid light-dark(var(--light-border), #2b2f35);
-  border-radius: 8px;
-  box-shadow: inset 0 1px 2px #0009;
-}
-.system-picker button {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 2px;
-  min-width: 0;
-  padding: 6px 7px;
-  border: 1px solid transparent;
-  border-radius: 5px;
-  text-align: left;
-  color: light-dark(var(--light-secondary), #8f959e);
-  transition:
-    background 0.14s ease,
-    border-color 0.14s ease,
-    color 0.14s ease;
-}
-.system-picker button:hover {
-  background: light-dark(var(--light-panel), #1a1d21);
-  color: light-dark(var(--light-ink), #dbe0e5);
-}
-.system-picker button[aria-pressed='true'] {
-  border-color: light-dark(#2863a36b, #63b0be6b);
-  background: linear-gradient(180deg, light-dark(var(--light-hover), #242b32) 0%, light-dark(var(--light-panel), #1c2228) 100%);
-  box-shadow:
-    0 2px 6px #0006,
-    inset 0 1px 0 #ffffff12;
-  color: light-dark(var(--light-ink), #f3f7f9);
-}
-.system-picker-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  margin-bottom: 1px;
-}
-.system-picker-head > svg {
-  color: light-dark(var(--light-muted), #7c828c);
-  flex-shrink: 0;
-  transition: color 0.14s ease;
-}
-.system-picker button[aria-pressed='true'] .system-picker-head > svg {
-  color: var(--accent-bright);
-}
-.system-picker button > strong {
-  display: block;
-  width: 100%;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: -0.15px;
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
 @media (max-width: 700px) {
   .stage-meta {
     flex-wrap: wrap;
@@ -3143,16 +2921,6 @@ a {
   .breadcrumbs button {
     white-space: nowrap;
   }
-}
-
-/* Build your own PC: the entry under Compare. The workspace it opens has
-   its own sheet, build.css. */
-.build-button {
-  --tint: light-dark(var(--light-amber), #e0a865);
-  margin-top: 6px;
-}
-.build-button + .scale-navigation {
-  margin-top: 10px;
 }
 
 /* ---------------------------------------------------------------------------

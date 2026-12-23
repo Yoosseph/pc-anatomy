@@ -87,7 +87,9 @@ test('the machine picker switches machines and closes on Escape', async ({
 }, testInfo) => {
   await openParts(page);
   const picker = page.getByRole('button', { name: 'Choose a machine' });
-  await picker.click();
+  // The name opens it, not only the arrow.
+  await picker.getByText('Desktop PC').click();
+  await expect(page.locator('.system-picker')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.locator('.system-picker')).toBeHidden();
   await expect(picker).toBeFocused();
@@ -99,4 +101,16 @@ test('the machine picker switches machines and closes on Escape', async ({
   await expect(page.locator('.parts-heading')).toContainText(
     'Parts in this laptop',
   );
+});
+
+test('choosing the machine you are in goes back to the whole of it', async ({
+  page,
+}) => {
+  await openParts(page, '?scale=gpc');
+  await page.getByRole('button', { name: 'Choose a machine' }).click();
+  await page
+    .locator('.system-picker')
+    .getByRole('button', { name: 'Desktop PC' })
+    .click();
+  await expect(page).not.toHaveURL(/scale=gpc/);
 });

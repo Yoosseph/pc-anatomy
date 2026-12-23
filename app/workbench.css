@@ -412,57 +412,45 @@ a {
   gap: 6px;
   padding: 16px 14px 0;
 }
-.machine-bar {
-  display: flex;
-  flex: 1;
-  min-width: 0;
-  height: 48px;
-  border-radius: 8px;
-  background: light-dark(var(--light-surface), #222529);
-}
-.machine-name {
+.machine-toggle {
   display: flex;
   flex: 1;
   align-items: center;
   gap: 12px;
   min-width: 0;
-  padding: 0 0 0 14px;
-  border-radius: 8px 0 0 8px;
+  height: 48px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: light-dark(var(--light-surface), #222529);
   color: light-dark(var(--light-ink), #f3f5f6);
   font-size: 14.5px;
   font-weight: 600;
   text-align: left;
+  transition: background 0.14s ease;
 }
-.machine-name > span,
+.machine-toggle:hover,
+.machine-toggle[aria-expanded='true'] {
+  background: light-dark(var(--light-hover), #2b2f34);
+  color: light-dark(var(--light-ink), #fff);
+}
+.machine-toggle > span,
 .system-picker span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.machine-name > svg {
+.machine-toggle > svg {
   color: light-dark(var(--light-muted), #8b9098);
 }
-.machine-bar.active .machine-name > svg {
+.machine-toggle.active > svg:first-child {
   color: var(--accent-bright);
 }
-.machine-toggle {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 44px;
-  border-radius: 0 8px 8px 0;
-  color: light-dark(var(--light-muted), #9a9fa7);
-}
-.machine-toggle svg {
+.machine-toggle > svg:last-child {
+  margin-left: auto;
   transition: transform 0.16s;
 }
-.machine-toggle[aria-expanded='true'] svg {
+.machine-toggle[aria-expanded='true'] > svg:last-child {
   transform: rotate(180deg);
-}
-.machine-name:hover,
-.machine-toggle:hover {
-  background: light-dark(var(--light-hover), #2b2f34);
-  color: light-dark(var(--light-ink), #fff);
 }
 .system-picker {
   position: absolute;

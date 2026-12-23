@@ -366,27 +366,17 @@ function MachinePicker({
   }, [open]);
   return (
     <div className="machine" ref={box}>
-      <div className={'machine-bar' + (whole ? ' active' : '')}>
-        <button
-          className="machine-name"
-          aria-current={whole ? 'true' : undefined}
-          title={`Show the whole ${machines[machine].thing}`}
-          onClick={() => onNavigate(machine)}
-        >
-          <Icon size={19} strokeWidth={1.7} />
-          <span>{levels[machine].name}</span>
-        </button>
-        <button
-          ref={toggle}
-          className="machine-toggle"
-          aria-expanded={open}
-          aria-label="Choose a machine"
-          title="Choose a machine"
-          onClick={() => setOpen(!open)}
-        >
-          <ChevronDown size={16} />
-        </button>
-      </div>
+      <button
+        ref={toggle}
+        className={'machine-toggle' + (whole ? ' active' : '')}
+        aria-expanded={open}
+        aria-label={`Choose a machine: ${levels[machine].name}`}
+        onClick={() => setOpen(!open)}
+      >
+        <Icon size={19} strokeWidth={1.7} />
+        <span>{levels[machine].name}</span>
+        <ChevronDown size={16} />
+      </button>
       <button
         className="mobile-close"
         aria-label="Close parts"
